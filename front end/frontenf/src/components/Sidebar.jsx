@@ -195,9 +195,9 @@ function Sidebar({ items, activeTab, onTabChange, userData, onLogout }) {
         </div>
       </div>
       
-      <div className="main-content-wrapper">
+      {/* <div className="main-content-wrapper">
         <Navbar userData={userData} onLogout={onLogout} />
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -1,4 +1,51 @@
 import React, { useState } from 'react';
+import {
+  LayoutDashboard,
+  Briefcase,
+  Users,
+  BarChart3,
+  FileText,
+  LogOut,
+  TrendingUp,
+  CheckCircle,
+  Clock,
+  MapPin,
+  DollarSign,
+  Calendar,
+  Edit,
+  Trash2,
+  Eye,
+  Search,
+  Filter,
+  X,
+  ChevronRight,
+  User,
+  Mail,
+  Star,
+  Award,
+  Target,
+  PieChart,
+  Download,
+  Bell,
+  Settings,
+  Plus,
+  ArrowLeft,
+  Check,
+  AlertCircle,
+  Link,
+  GraduationCap,
+  BriefcaseBusiness,
+  Building,
+  Map,
+  DollarSign as Dollar,
+  CalendarDays,
+  BookOpen,
+  Brain,
+  Sparkles,
+  Zap,
+  ThumbsUp,
+  TrendingDown
+} from 'lucide-react';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 
@@ -225,99 +272,173 @@ function DashboardHR({ userData, onLogout }) {
       <div className="dashboard-content">
         <div className="stats-grid">
           <div className="stat-card">
-            <div className="stat-icon">👥</div>
+            <div className="stat-icon">
+              <Users className="stat-icon-svg" />
+            </div>
             <div className="stat-content">
               <h3>Total Trainees</h3>
               <div className="stat-value">{stats.totalTrainees}</div>
-              <div className="stat-change">+3 this month</div>
+              <div className="stat-change">
+                <TrendingUp size={14} />
+                <span>+3 this month</span>
+              </div>
             </div>
           </div>
           
           <div className="stat-card">
-            <div className="stat-icon">💼</div>
+            <div className="stat-icon">
+              <BriefcaseBusiness className="stat-icon-svg" />
+            </div>
             <div className="stat-content">
-              <h3>Total Projects/Jobs</h3>
+              <h3>Total Jobs</h3>
               <div className="stat-value">{stats.totalJobs}</div>
-              <div className="stat-change">{stats.activeJobs} active</div>
+              <div className="stat-change">
+                <CheckCircle size={14} />
+                <span>{stats.activeJobs} active</span>
+              </div>
             </div>
           </div>
           
           <div className="stat-card">
-            <div className="stat-icon">✅</div>
+            <div className="stat-icon">
+              <CheckCircle className="stat-icon-svg" />
+            </div>
             <div className="stat-content">
               <h3>Mapped Trainees</h3>
               <div className="stat-value">{stats.mappedTrainees}</div>
-              <div className="stat-change">{Math.round((stats.mappedTrainees / stats.totalTrainees) * 100)}% mapped</div>
+              <div className="stat-change">
+                <PieChart size={14} />
+                <span>{Math.round((stats.mappedTrainees / stats.totalTrainees) * 100)}% mapped</span>
+              </div>
             </div>
           </div>
           
           <div className="stat-card">
-            <div className="stat-icon">⏳</div>
+            <div className="stat-icon">
+              <AlertCircle className="stat-icon-svg" />
+            </div>
             <div className="stat-content">
               <h3>Unmapped Trainees</h3>
               <div className="stat-value">{stats.unmappedTrainees}</div>
-              <div className="stat-change">Need attention</div>
+              <div className="stat-change">
+                <Clock size={14} />
+                <span>Needs attention</span>
+              </div>
             </div>
           </div>
           
           <div className="stat-card">
-            <div className="stat-icon">🎯</div>
+            <div className="stat-icon">
+              <Target className="stat-icon-svg" />
+            </div>
             <div className="stat-content">
               <h3>Job Ready</h3>
               <div className="stat-value">{stats.readyTrainees}</div>
-              <div className="stat-change">{stats.trainingTrainees} in training</div>
+              <div className="stat-change">
+                <GraduationCap size={14} />
+                <span>{stats.trainingTrainees} in training</span>
+              </div>
             </div>
           </div>
           
           <div className="stat-card">
-            <div className="stat-icon">📈</div>
+            <div className="stat-icon">
+              <TrendingUp className="stat-icon-svg" />
+            </div>
             <div className="stat-content">
               <h3>Fill Rate</h3>
               <div className="stat-value">{stats.fillRate}%</div>
-              <div className="stat-change">{stats.filledPositions}/{stats.totalOpenings} filled</div>
+              <div className="stat-change">
+                <BarChart3 size={14} />
+                <span>{stats.filledPositions}/{stats.totalOpenings} filled</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div className="content-grid">
           <div className="content-card">
-            <h3>Recent Job Matches</h3>
-            <table className="data-table">
-              <thead>
-                <tr>
-                  <th>Trainee</th>
-                  <th>Job Role</th>
-                  <th>Match Score</th>
-                  <th>Location</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {trainees.flatMap(trainee => 
-                  trainee.matchedJobs.map(job => ({
-                    trainee,
-                    job,
-                    jobDetails: jobs.find(j => j.id === job.id)
-                  }))
-                ).slice(0, 5).map((match, index) => (
-                  <tr key={index}>
-                    <td>{match.trainee.name}</td>
-                    <td>{match.jobDetails?.title || match.job.title}</td>
-                    <td><span className={`score-badge ${match.job.matchScore >= 90 ? 'score-high' : match.job.matchScore >= 75 ? 'score-medium' : 'score-low'}`}>
-                      {match.job.matchScore}%
-                    </span></td>
-                    <td>{match.trainee.location}</td>
-                    <td><span className={`status-badge ${match.job.matchScore >= 80 ? 'status-approved' : 'status-pending'}`}>
-                      {match.job.matchScore >= 80 ? 'High Match' : 'Review'}
-                    </span></td>
+            <div className="card-header">
+              <h3>
+                <Briefcase size={20} />
+                Recent Job Matches
+              </h3>
+              <button className="btn-text">
+                View All <ChevronRight size={16} />
+              </button>
+            </div>
+            <div className="table-container">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Trainee</th>
+                    <th>Job Role</th>
+                    <th>Match Score</th>
+                    <th>Location</th>
+                    <th>Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {trainees.flatMap(trainee => 
+                    trainee.matchedJobs.map(job => ({
+                      trainee,
+                      job,
+                      jobDetails: jobs.find(j => j.id === job.id)
+                    }))
+                  ).slice(0, 5).map((match, index) => (
+                    <tr key={index}>
+                      <td>
+                        <div className="user-cell">
+                          <div className="user-avatar-sm">
+                            {match.trainee.name.charAt(0)}
+                          </div>
+                          <span>{match.trainee.name}</span>
+                        </div>
+                      </td>
+                      <td>{match.jobDetails?.title || match.job.title}</td>
+                      <td>
+                        <div className={`score-badge ${match.job.matchScore >= 90 ? 'score-high' : match.job.matchScore >= 75 ? 'score-medium' : 'score-low'}`}>
+                          {match.job.matchScore}%
+                        </div>
+                      </td>
+                      <td>
+                        <div className="location-cell">
+                          <MapPin size={14} />
+                          {match.trainee.location}
+                        </div>
+                      </td>
+                      <td>
+                        <div className={`status-badge ${match.job.matchScore >= 80 ? 'status-approved' : 'status-pending'}`}>
+                          {match.job.matchScore >= 80 ? (
+                            <>
+                              <ThumbsUp size={14} />
+                              High Match
+                            </>
+                          ) : (
+                            <>
+                              <Clock size={14} />
+                              Review
+                            </>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="content-card">
-            <h3>Top Skills in Demand</h3>
+            <div className="card-header">
+              <h3>
+                <Brain size={20} />
+                Top Skills in Demand
+              </h3>
+              <button className="btn-text">
+                View All <ChevronRight size={16} />
+              </button>
+            </div>
             <div className="skills-list">
               {[
                 { name: 'React', demand: 95, jobs: 8 },
@@ -328,13 +449,18 @@ function DashboardHR({ userData, onLogout }) {
                 { name: 'DevOps', demand: 78, jobs: 4 },
               ].map(skill => (
                 <div key={skill.name} className="skill-item">
-                  <span className="skill-name">{skill.name}</span>
-                  <div className="skill-meta">
-                    <span className="skill-jobs">{skill.jobs} jobs</span>
-                    <span className="skill-demand">{skill.demand}% demand</span>
+                  <div className="skill-header">
+                    <span className="skill-name">{skill.name}</span>
+                    <div className="skill-stats">
+                      <span className="skill-jobs">{skill.jobs} jobs</span>
+                      <span className="skill-demand">{skill.demand}%</span>
+                    </div>
                   </div>
                   <div className="skill-bar">
-                    <div className="skill-fill" style={{ width: `${skill.demand}%` }}></div>
+                    <div 
+                      className="skill-fill" 
+                      style={{ width: `${skill.demand}%` }}
+                    ></div>
                   </div>
                 </div>
               ))}
@@ -342,36 +468,93 @@ function DashboardHR({ userData, onLogout }) {
           </div>
         </div>
 
-        <div className="content-card">
-          <h3>Trainee Status Distribution</h3>
-          <div className="distribution-grid">
-            <div className="distribution-item">
-              <div className="distribution-label">Job Ready</div>
-              <div className="distribution-bar">
-                <div className="distribution-fill" style={{ width: `${(stats.readyTrainees / stats.totalTrainees) * 100}%` }}></div>
-              </div>
-              <div className="distribution-value">{stats.readyTrainees} trainees</div>
+        <div className="content-grid">
+          <div className="content-card">
+            <div className="card-header">
+              <h3>
+                <PieChart size={20} />
+                Trainee Status Distribution
+              </h3>
             </div>
-            <div className="distribution-item">
-              <div className="distribution-label">In Training</div>
-              <div className="distribution-bar">
-                <div className="distribution-fill" style={{ width: `${(stats.trainingTrainees / stats.totalTrainees) * 100}%` }}></div>
-              </div>
-              <div className="distribution-value">{stats.trainingTrainees} trainees</div>
+            <div className="distribution-grid">
+              {[
+                { label: 'Job Ready', value: stats.readyTrainees, color: '#10b981', icon: CheckCircle },
+                { label: 'In Training', value: stats.trainingTrainees, color: '#f59e0b', icon: GraduationCap },
+                { label: 'Mapped', value: stats.mappedTrainees, color: '#3b82f6', icon: Link },
+                { label: 'Unmapped', value: stats.unmappedTrainees, color: '#ef4444', icon: AlertCircle }
+              ].map((item, index) => {
+                const Icon = item.icon;
+                return (
+                  <div key={index} className="distribution-item">
+                    <div className="distribution-header">
+                      <div className="distribution-label">
+                        <Icon size={16} />
+                        {item.label}
+                      </div>
+                      <div className="distribution-value">{item.value}</div>
+                    </div>
+                    <div className="distribution-bar">
+                      <div 
+                        className="distribution-fill" 
+                        style={{ 
+                          width: `${(item.value / stats.totalTrainees) * 100}%`,
+                          backgroundColor: item.color
+                        }}
+                      ></div>
+                    </div>
+                    <div className="distribution-percentage">
+                      {Math.round((item.value / stats.totalTrainees) * 100)}%
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-            <div className="distribution-item">
-              <div className="distribution-label">Mapped</div>
-              <div className="distribution-bar">
-                <div className="distribution-fill" style={{ width: `${(stats.mappedTrainees / stats.totalTrainees) * 100}%` }}></div>
-              </div>
-              <div className="distribution-value">{stats.mappedTrainees} trainees</div>
+          </div>
+
+          <div className="content-card">
+            <div className="card-header">
+              <h3>
+                <Sparkles size={20} />
+                AI Recommendations
+              </h3>
             </div>
-            <div className="distribution-item">
-              <div className="distribution-label">Unmapped</div>
-              <div className="distribution-bar">
-                <div className="distribution-fill" style={{ width: `${(stats.unmappedTrainees / stats.totalTrainees) * 100}%` }}></div>
+            <div className="recommendations-list">
+              <div className="recommendation-item">
+                <div className="recommendation-icon">
+                  <Zap size={20} />
+                </div>
+                <div className="recommendation-content">
+                  <h4>High Priority Match</h4>
+                  <p>John Smith to Frontend Developer - 92% match</p>
+                </div>
+                <button className="btn-icon">
+                  <ChevronRight size={16} />
+                </button>
               </div>
-              <div className="distribution-value">{stats.unmappedTrainees} trainees</div>
+              <div className="recommendation-item">
+                <div className="recommendation-icon">
+                  <Target size={20} />
+                </div>
+                <div className="recommendation-content">
+                  <h4>Skill Gap Identified</h4>
+                  <p>3 trainees need AWS certification training</p>
+                </div>
+                <button className="btn-icon">
+                  <ChevronRight size={16} />
+                </button>
+              </div>
+              <div className="recommendation-item">
+                <div className="recommendation-icon">
+                  <TrendingUp size={20} />
+                </div>
+                <div className="recommendation-content">
+                  <h4>Trend Alert</h4>
+                  <p>High demand for React developers in Q1</p>
+                </div>
+                <button className="btn-icon">
+                  <ChevronRight size={16} />
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -382,65 +565,117 @@ function DashboardHR({ userData, onLogout }) {
   const renderJobManagement = () => (
     <div className="job-management">
       <div className="section-header">
-        <h2>Job Profiles Management</h2>
-        <button className="btn-primary" onClick={() => {
-          setSelectedJob(null);
-          setIsEditMode(false);
-          setActiveTab('createJob');
-        }}>
-          + Create New Job
+        <div className="header-title">
+          <h2>
+            <Briefcase size={24} />
+            Job Profiles Management
+          </h2>
+          <p className="subtitle">Manage and track all job positions</p>
+        </div>
+        <button 
+          className="btn-primary"
+          onClick={() => {
+            setSelectedJob(null);
+            setIsEditMode(false);
+            setActiveTab('createJob');
+          }}
+        >
+          <Plus size={18} />
+          Create New Job
         </button>
       </div>
 
-      <table className="data-table">
-        <thead>
-          <tr>
-            <th>Job Title</th>
-            <th>Department</th>
-            <th>Location</th>
-            <th>Openings</th>
-            <th>Filled</th>
-            <th>Matches</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {jobs.map(job => (
-            <tr key={job.id}>
-              <td>{job.title}</td>
-              <td>{job.department}</td>
-              <td>{job.location}</td>
-              <td>{job.openings}</td>
-              <td>{job.filled}</td>
-              <td>{job.matches}</td>
-              <td>
-                <span className={`status-badge status-${job.status}`}>
-                  {job.status === 'active' ? 'Active' : 'Inactive'}
-                </span>
-              </td>
-              <td>
-                <button className="btn-action btn-view" onClick={() => {
-                  setSelectedJob(job);
-                  setIsEditMode(false);
-                }}>
-                  View
-                </button>
-                <button className="btn-action btn-edit" onClick={() => {
-                  setSelectedJob(job);
-                  setIsEditMode(true);
-                  setActiveTab('createJob');
-                }}>
-                  Edit
-                </button>
-                <button className="btn-action btn-delete" onClick={() => handleDeleteJob(job.id)}>
-                  Delete
-                </button>
-              </td>
+      <div className="table-container">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Department</th>
+              <th>Location</th>
+              <th>Openings</th>
+              <th>Filled</th>
+              <th>Matches</th>
+              <th>Status</th>
+              <th>Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {jobs.map(job => (
+              <tr key={job.id}>
+                <td>
+                  <div className="job-title-cell">
+                    <div className="job-icon">
+                      <BriefcaseBusiness size={16} />
+                    </div>
+                    <span className="font-medium">{job.title}</span>
+                  </div>
+                </td>
+                <td>
+                  <div className="department-cell">
+                    <Building size={14} />
+                    {job.department}
+                  </div>
+                </td>
+                <td>
+                  <div className="location-cell">
+                    <MapPin size={14} />
+                    {job.location}
+                  </div>
+                </td>
+                <td>
+                  <div className="openings-cell">
+                    {job.openings}
+                  </div>
+                </td>
+                <td>
+                  <div className={`filled-cell ${job.filled === job.openings ? 'filled-complete' : ''}`}>
+                    {job.filled}/{job.openings}
+                  </div>
+                </td>
+                <td>
+                  <div className="matches-cell">
+                    {job.matches}
+                  </div>
+                </td>
+                <td>
+                  <div className={`status-badge status-${job.status}`}>
+                    {job.status === 'active' ? 'Active' : 'Inactive'}
+                  </div>
+                </td>
+                <td>
+                  <div className="action-buttons">
+                    <button 
+                      className="btn-icon btn-icon-view"
+                      onClick={() => {
+                        setSelectedJob(job);
+                        setIsEditMode(false);
+                      }}
+                    >
+                      <Eye size={16} />
+                    </button>
+                    <button 
+                      className="btn-icon btn-icon-edit"
+                      onClick={() => {
+                        setSelectedJob(job);
+                        setIsEditMode(true);
+                        setActiveTab('createJob');
+                      }}
+                    >
+                      <Edit size={16} />
+                    </button>
+                    <button 
+                      className="btn-icon btn-icon-delete"
+                      onClick={() => handleDeleteJob(job.id)}
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 
@@ -451,24 +686,45 @@ function DashboardHR({ userData, onLogout }) {
     return (
       <div className="create-job">
         <div className="section-header">
-          <h2>{isEditing ? 'Edit Job Profile' : 'Create New Job Profile'}</h2>
-          <button className="btn-secondary" onClick={() => {
-            setSelectedJob(null);
-            setIsEditMode(false);
-            setActiveTab('jobs');
-            setNewJob({
-              title: '',
-              department: '',
-              location: '',
-              openings: 1,
-              requirements: '',
-              skills: [],
-              description: '',
-              salary: '',
-              expiryDate: ''
-            });
-          }}>
-            ← Back to Jobs
+          <div className="header-title">
+            <h2>
+              {isEditing ? (
+                <>
+                  <Edit size={24} />
+                  Edit Job Profile
+                </>
+              ) : (
+                <>
+                  <Plus size={24} />
+                  Create New Job Profile
+                </>
+              )}
+            </h2>
+            <p className="subtitle">
+              {isEditing ? 'Update existing job details' : 'Fill in the details to create a new job position'}
+            </p>
+          </div>
+          <button 
+            className="btn-secondary"
+            onClick={() => {
+              setSelectedJob(null);
+              setIsEditMode(false);
+              setActiveTab('jobs');
+              setNewJob({
+                title: '',
+                department: '',
+                location: '',
+                openings: 1,
+                requirements: '',
+                skills: [],
+                description: '',
+                salary: '',
+                expiryDate: ''
+              });
+            }}
+          >
+            <ArrowLeft size={18} />
+            Back to Jobs
           </button>
         </div>
 
@@ -481,170 +737,248 @@ function DashboardHR({ userData, onLogout }) {
               handleCreateJob();
             }
           }}>
-            <div className="form-row">
+            <div className="form-section">
+              <h3 className="form-section-title">
+                <Briefcase size={20} />
+                Basic Information
+              </h3>
+              <div className="form-row">
+                <div className="form-group">
+                  <label>
+                    <span className="required">*</span>
+                    Job Title
+                  </label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={jobToEdit.title}
+                    onChange={(e) => isEditing ? 
+                      setSelectedJob({...jobToEdit, title: e.target.value}) :
+                      setNewJob({...newJob, title: e.target.value})
+                    }
+                    required
+                    placeholder="e.g., Senior Frontend Developer"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>
+                    <span className="required">*</span>
+                    Department
+                  </label>
+                  <select
+                    className="form-control"
+                    value={jobToEdit.department}
+                    onChange={(e) => isEditing ? 
+                      setSelectedJob({...jobToEdit, department: e.target.value}) :
+                      setNewJob({...newJob, department: e.target.value})
+                    }
+                    required
+                  >
+                    <option value="">Select Department</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Analytics">Analytics</option>
+                    <option value="Design">Design</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>
+                    <span className="required">*</span>
+                    Location
+                  </label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={jobToEdit.location}
+                    onChange={(e) => isEditing ? 
+                      setSelectedJob({...jobToEdit, location: e.target.value}) :
+                      setNewJob({...newJob, location: e.target.value})
+                    }
+                    required
+                    placeholder="e.g., New York, Remote"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>
+                    <span className="required">*</span>
+                    Number of Openings
+                  </label>
+                  <input
+                    type="number"
+                    className="form-control"
+                    value={jobToEdit.openings}
+                    onChange={(e) => isEditing ? 
+                      setSelectedJob({...jobToEdit, openings: parseInt(e.target.value) || 1}) :
+                      setNewJob({...newJob, openings: parseInt(e.target.value) || 1})
+                    }
+                    min="1"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className="form-group">
+                  <label>
+                    <DollarSign size={16} />
+                    Salary Range
+                  </label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={jobToEdit.salary}
+                    onChange={(e) => isEditing ? 
+                      setSelectedJob({...jobToEdit, salary: e.target.value}) :
+                      setNewJob({...newJob, salary: e.target.value})
+                    }
+                    placeholder="e.g., $85,000 - $110,000"
+                  />
+                </div>
+                <div className="form-group">
+                  <label>
+                    <Calendar size={16} />
+                    Expiry Date
+                  </label>
+                  <input
+                    type="date"
+                    className="form-control"
+                    value={jobToEdit.expiryDate}
+                    onChange={(e) => isEditing ? 
+                      setSelectedJob({...jobToEdit, expiryDate: e.target.value}) :
+                      setNewJob({...newJob, expiryDate: e.target.value})
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="form-section">
+              <h3 className="form-section-title">
+                <BookOpen size={20} />
+                Requirements & Skills
+              </h3>
               <div className="form-group">
-                <label>Job Title *</label>
-                <input
-                  type="text"
+                <label>
+                  <span className="required">*</span>
+                  Required Skills
+                </label>
+                <div className="skills-input">
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Type skill and press Enter or use comma separation"
+                    value={Array.isArray(jobToEdit.skills) ? jobToEdit.skills.join(', ') : jobToEdit.skills}
+                    onChange={(e) => {
+                      const skillsArray = e.target.value.split(',').map(s => s.trim()).filter(s => s);
+                      if (isEditing) {
+                        setSelectedJob({...jobToEdit, skills: skillsArray});
+                      } else {
+                        setNewJob({...newJob, skills: skillsArray});
+                      }
+                    }}
+                    required
+                  />
+                  <div className="skills-tags">
+                    {Array.isArray(jobToEdit.skills) && jobToEdit.skills.map((skill, index) => (
+                      <span key={index} className="skill-tag">
+                        {skill}
+                        <button 
+                          type="button"
+                          className="tag-remove"
+                          onClick={() => {
+                            const newSkills = jobToEdit.skills.filter((_, i) => i !== index);
+                            if (isEditing) {
+                              setSelectedJob({...jobToEdit, skills: newSkills});
+                            } else {
+                              setNewJob({...newJob, skills: newSkills});
+                            }
+                          }}
+                        >
+                          <X size={12} />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>
+                  <span className="required">*</span>
+                  Job Description
+                </label>
+                <textarea
                   className="form-control"
-                  value={jobToEdit.title}
+                  rows="4"
+                  value={jobToEdit.description}
                   onChange={(e) => isEditing ? 
-                    setSelectedJob({...jobToEdit, title: e.target.value}) :
-                    setNewJob({...newJob, title: e.target.value})
+                    setSelectedJob({...jobToEdit, description: e.target.value}) :
+                    setNewJob({...newJob, description: e.target.value})
                   }
+                  placeholder="Describe the job role, responsibilities, and expectations..."
                   required
-                />
+                ></textarea>
               </div>
+
               <div className="form-group">
-                <label>Department *</label>
-                <select
+                <label>
+                  <span className="required">*</span>
+                  Requirements & Qualifications
+                </label>
+                <textarea
                   className="form-control"
-                  value={jobToEdit.department}
+                  rows="4"
+                  value={jobToEdit.requirements}
                   onChange={(e) => isEditing ? 
-                    setSelectedJob({...jobToEdit, department: e.target.value}) :
-                    setNewJob({...newJob, department: e.target.value})
+                    setSelectedJob({...jobToEdit, requirements: e.target.value}) :
+                    setNewJob({...newJob, requirements: e.target.value})
                   }
+                  placeholder="List the required experience, education, certifications, etc."
                   required
-                >
-                  <option value="">Select Department</option>
-                  <option value="Technology">Technology</option>
-                  <option value="Analytics">Analytics</option>
-                  <option value="Design">Design</option>
-                  <option value="Operations">Operations</option>
-                  <option value="Marketing">Marketing</option>
-                  <option value="Sales">Sales</option>
-                </select>
+                ></textarea>
               </div>
-            </div>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label>Location *</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={jobToEdit.location}
-                  onChange={(e) => isEditing ? 
-                    setSelectedJob({...jobToEdit, location: e.target.value}) :
-                    setNewJob({...newJob, location: e.target.value})
-                  }
-                  required
-                />
-              </div>
-              <div className="form-group">
-                <label>Number of Openings *</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  value={jobToEdit.openings}
-                  onChange={(e) => isEditing ? 
-                    setSelectedJob({...jobToEdit, openings: parseInt(e.target.value) || 1}) :
-                    setNewJob({...newJob, openings: parseInt(e.target.value) || 1})
-                  }
-                  min="1"
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="form-row">
-              <div className="form-group">
-                <label>Salary Range</label>
-                <input
-                  type="text"
-                  className="form-control"
-                  value={jobToEdit.salary}
-                  onChange={(e) => isEditing ? 
-                    setSelectedJob({...jobToEdit, salary: e.target.value}) :
-                    setNewJob({...newJob, salary: e.target.value})
-                  }
-                  placeholder="e.g., $85,000 - $110,000"
-                />
-              </div>
-              <div className="form-group">
-                <label>Expiry Date</label>
-                <input
-                  type="date"
-                  className="form-control"
-                  value={jobToEdit.expiryDate}
-                  onChange={(e) => isEditing ? 
-                    setSelectedJob({...jobToEdit, expiryDate: e.target.value}) :
-                    setNewJob({...newJob, expiryDate: e.target.value})
-                  }
-                />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>Required Skills (comma separated) *</label>
-              <input
-                type="text"
-                className="form-control"
-                placeholder="e.g., React, JavaScript, CSS, TypeScript"
-                value={Array.isArray(jobToEdit.skills) ? jobToEdit.skills.join(', ') : jobToEdit.skills}
-                onChange={(e) => {
-                  const skillsArray = e.target.value.split(',').map(s => s.trim()).filter(s => s);
-                  if (isEditing) {
-                    setSelectedJob({...jobToEdit, skills: skillsArray});
-                  } else {
-                    setNewJob({...newJob, skills: skillsArray});
-                  }
-                }}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Job Description *</label>
-              <textarea
-                className="form-control"
-                rows="3"
-                value={jobToEdit.description}
-                onChange={(e) => isEditing ? 
-                  setSelectedJob({...jobToEdit, description: e.target.value}) :
-                  setNewJob({...newJob, description: e.target.value})
-                }
-                placeholder="Describe the job role, responsibilities, and expectations..."
-                required
-              ></textarea>
-            </div>
-
-            <div className="form-group">
-              <label>Requirements & Qualifications *</label>
-              <textarea
-                className="form-control"
-                rows="3"
-                value={jobToEdit.requirements}
-                onChange={(e) => isEditing ? 
-                  setSelectedJob({...jobToEdit, requirements: e.target.value}) :
-                  setNewJob({...newJob, requirements: e.target.value})
-                }
-                placeholder="List the required experience, education, certifications, etc."
-                required
-              ></textarea>
             </div>
 
             <div className="form-actions">
-              <button type="button" className="btn-secondary" onClick={() => {
-                setSelectedJob(null);
-                setIsEditMode(false);
-                setActiveTab('jobs');
-                setNewJob({
-                  title: '',
-                  department: '',
-                  location: '',
-                  openings: 1,
-                  requirements: '',
-                  skills: [],
-                  description: '',
-                  salary: '',
-                  expiryDate: ''
-                });
-              }}>
+              <button 
+                type="button" 
+                className="btn-secondary"
+                onClick={() => {
+                  setSelectedJob(null);
+                  setIsEditMode(false);
+                  setActiveTab('jobs');
+                  setNewJob({
+                    title: '',
+                    department: '',
+                    location: '',
+                    openings: 1,
+                    requirements: '',
+                    skills: [],
+                    description: '',
+                    salary: '',
+                    expiryDate: ''
+                  });
+                }}
+              >
                 Cancel
               </button>
               <button type="submit" className="btn-primary">
-                {isEditing ? 'Update Job Profile' : 'Create Job Profile'}
+                {isEditing ? (
+                  <>
+                    <Check size={18} />
+                    Update Job Profile
+                  </>
+                ) : (
+                  <>
+                    <Plus size={18} />
+                    Create Job Profile
+                  </>
+                )}
               </button>
             </div>
           </form>
@@ -656,34 +990,60 @@ function DashboardHR({ userData, onLogout }) {
   const renderTraineesList = () => (
     <div className="trainees-list">
       <div className="section-header">
-        <h2>Trainees Management</h2>
+        <div className="header-title">
+          <h2>
+            <Users size={24} />
+            Trainees Management
+          </h2>
+          <p className="subtitle">Manage and track all trainees in the system</p>
+        </div>
         <div className="view-options">
-          <button className={`btn-view-option ${activeTab === 'trainees' ? 'active' : ''}`} 
-                  onClick={() => setActiveTab('trainees')}>
+          <button 
+            className={`btn-view-option ${activeTab === 'trainees' ? 'active' : ''}`}
+            onClick={() => setActiveTab('trainees')}
+          >
             All Trainees
           </button>
-          <button className={`btn-view-option ${activeTab === 'mapped' ? 'active' : ''}`} 
-                  onClick={() => setActiveTab('mapped')}>
+          <button 
+            className={`btn-view-option ${activeTab === 'mapped' ? 'active' : ''}`}
+            onClick={() => setActiveTab('mapped')}
+          >
+            <CheckCircle size={16} />
             Mapped ({stats.mappedTrainees})
           </button>
-          <button className={`btn-view-option ${activeTab === 'unmapped' ? 'active' : ''}`} 
-                  onClick={() => setActiveTab('unmapped')}>
+          <button 
+            className={`btn-view-option ${activeTab === 'unmapped' ? 'active' : ''}`}
+            onClick={() => setActiveTab('unmapped')}
+          >
+            <AlertCircle size={16} />
             Unmapped ({stats.unmappedTrainees})
           </button>
         </div>
       </div>
 
       <div className="search-filter">
-        <input 
-          type="text" 
-          className="search-input" 
-          placeholder="Search trainees by name, skills, or location..."
-        />
-        <select className="filter-select">
-          <option value="">All Status</option>
-          <option value="ready">Job Ready</option>
-          <option value="training">In Training</option>
-        </select>
+        <div className="search-box">
+          <Search size={18} />
+          <input 
+            type="text" 
+            className="search-input" 
+            placeholder="Search trainees by name, skills, or location..."
+          />
+        </div>
+        <div className="filter-group">
+          <button className="btn-filter">
+            <Filter size={18} />
+            Filter
+          </button>
+          <select className="filter-select">
+            <option value="">All Status</option>
+            <option value="ready">Job Ready</option>
+            <option value="training">In Training</option>
+          </select>
+          <button className="btn-icon">
+            <Download size={18} />
+          </button>
+        </div>
       </div>
 
       <div className="trainees-grid">
@@ -696,23 +1056,50 @@ function DashboardHR({ userData, onLogout }) {
           .map(trainee => (
             <div key={trainee.id} className="trainee-card">
               <div className="trainee-header">
-                <div className="trainee-avatar">
-                  {trainee.name.charAt(0)}
-                </div>
-                <div className="trainee-info">
-                  <h4>{trainee.name}</h4>
-                  <p className="trainee-email">{trainee.email}</p>
-                  <div className="trainee-location">{trainee.location}</div>
+                <div className="trainee-info-main">
+                  <div className="trainee-avatar">
+                    {trainee.name.charAt(0)}
+                  </div>
+                  <div className="trainee-info">
+                    <h4>{trainee.name}</h4>
+                    <div className="trainee-meta">
+                      <span className="trainee-email">
+                        <Mail size={14} />
+                        {trainee.email}
+                      </span>
+                      <span className="trainee-location">
+                        <MapPin size={14} />
+                        {trainee.location}
+                      </span>
+                    </div>
+                  </div>
                 </div>
                 <div className={`mapping-indicator ${trainee.matchedJobs.length > 0 ? 'mapped' : 'unmapped'}`}>
-                  {trainee.matchedJobs.length > 0 ? 'Mapped' : 'Unmapped'}
+                  {trainee.matchedJobs.length > 0 ? (
+                    <>
+                      <CheckCircle size={14} />
+                      Mapped
+                    </>
+                  ) : (
+                    <>
+                      <AlertCircle size={14} />
+                      Unmapped
+                    </>
+                  )}
                 </div>
               </div>
               
               <div className="trainee-skills">
-                {trainee.skills.map(skill => (
-                  <span key={skill} className="skill-tag">{skill}</span>
+                {trainee.skills.slice(0, 4).map(skill => (
+                  <span key={skill} className="skill-tag">
+                    {skill}
+                  </span>
                 ))}
+                {trainee.skills.length > 4 && (
+                  <span className="skill-tag-more">
+                    +{trainee.skills.length - 4}
+                  </span>
+                )}
               </div>
               
               <div className="trainee-stats">
@@ -720,7 +1107,10 @@ function DashboardHR({ userData, onLogout }) {
                   <span className="stat-label">Readiness Score</span>
                   <div className="score-progress">
                     <div className="progress-bar">
-                      <div className="progress-fill" style={{ width: `${trainee.score}%` }}></div>
+                      <div 
+                        className="progress-fill" 
+                        style={{ width: `${trainee.score}%` }}
+                      ></div>
                     </div>
                     <span className="score-value">{trainee.score}%</span>
                   </div>
@@ -731,6 +1121,7 @@ function DashboardHR({ userData, onLogout }) {
                     <span className="match-count">{trainee.matchedJobs.length}</span>
                     {trainee.matchedJobs.length > 0 && (
                       <span className="best-match">
+                        <Star size={12} />
                         Best: {Math.max(...trainee.matchedJobs.map(j => j.matchScore))}%
                       </span>
                     )}
@@ -743,14 +1134,17 @@ function DashboardHR({ userData, onLogout }) {
                   className="btn-action btn-profile"
                   onClick={() => setSelectedTrainee(trainee)}
                 >
+                  <User size={16} />
                   View Profile
                 </button>
                 {trainee.matchedJobs.length > 0 ? (
                   <button className="btn-action btn-view-matches">
+                    <Briefcase size={16} />
                     View Matches ({trainee.matchedJobs.length})
                   </button>
                 ) : (
                   <button className="btn-action btn-find-matches">
+                    <Sparkles size={16} />
                     Find Matches
                   </button>
                 )}
@@ -805,41 +1199,63 @@ function DashboardHR({ userData, onLogout }) {
       <div className="modal-overlay" onClick={() => setSelectedJob(null)}>
         <div className="modal-content" onClick={e => e.stopPropagation()}>
           <div className="modal-header">
-            <h2>{selectedJob.title}</h2>
-            <button className="modal-close" onClick={() => setSelectedJob(null)}>×</button>
+            <div className="modal-title">
+              <Briefcase size={24} />
+              <h2>{selectedJob.title}</h2>
+            </div>
+            <button className="modal-close" onClick={() => setSelectedJob(null)}>
+              <X size={24} />
+            </button>
           </div>
           
           <div className="modal-body">
             <div className="job-details-grid">
-              <div className="job-detail">
-                <span className="detail-label">Department:</span>
-                <span className="detail-value">{selectedJob.department}</span>
+              <div className="detail-item">
+                <Building size={16} />
+                <div>
+                  <span className="detail-label">Department</span>
+                  <span className="detail-value">{selectedJob.department}</span>
+                </div>
               </div>
-              <div className="job-detail">
-                <span className="detail-label">Location:</span>
-                <span className="detail-value">{selectedJob.location}</span>
+              <div className="detail-item">
+                <MapPin size={16} />
+                <div>
+                  <span className="detail-label">Location</span>
+                  <span className="detail-value">{selectedJob.location}</span>
+                </div>
               </div>
-              <div className="job-detail">
-                <span className="detail-label">Openings:</span>
-                <span className="detail-value">{selectedJob.openings} ({selectedJob.filled} filled)</span>
+              <div className="detail-item">
+                <BriefcaseBusiness size={16} />
+                <div>
+                  <span className="detail-label">Openings</span>
+                  <span className="detail-value">{selectedJob.openings} ({selectedJob.filled} filled)</span>
+                </div>
               </div>
-              <div className="job-detail">
-                <span className="detail-label">Salary:</span>
-                <span className="detail-value">{selectedJob.salary}</span>
+              <div className="detail-item">
+                <Dollar size={16} />
+                <div>
+                  <span className="detail-label">Salary</span>
+                  <span className="detail-value">{selectedJob.salary}</span>
+                </div>
               </div>
-              <div className="job-detail">
-                <span className="detail-label">Status:</span>
-                <span className={`detail-value status-${selectedJob.status}`}>
+              <div className="detail-item">
+                <div className={`status-badge status-${selectedJob.status}`}>
                   {selectedJob.status === 'active' ? 'Active' : 'Inactive'}
-                </span>
+                </div>
               </div>
-              <div className="job-detail">
-                <span className="detail-label">Posted:</span>
-                <span className="detail-value">{selectedJob.postedDate}</span>
+              <div className="detail-item">
+                <CalendarDays size={16} />
+                <div>
+                  <span className="detail-label">Posted</span>
+                  <span className="detail-value">{selectedJob.postedDate}</span>
+                </div>
               </div>
-              <div className="job-detail">
-                <span className="detail-label">Expires:</span>
-                <span className="detail-value">{selectedJob.expiryDate}</span>
+              <div className="detail-item">
+                <Calendar size={16} />
+                <div>
+                  <span className="detail-label">Expires</span>
+                  <span className="detail-value">{selectedJob.expiryDate}</span>
+                </div>
               </div>
             </div>
 
@@ -857,7 +1273,9 @@ function DashboardHR({ userData, onLogout }) {
               <h3>Required Skills</h3>
               <div className="skills-list">
                 {selectedJob.skills.map(skill => (
-                  <span key={skill} className="skill-tag">{skill}</span>
+                  <span key={skill} className="skill-tag">
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>
@@ -866,11 +1284,11 @@ function DashboardHR({ userData, onLogout }) {
               <h3>Statistics</h3>
               <div className="job-stats">
                 <div className="job-stat">
-                  <span className="stat-label">Total Matches:</span>
+                  <span className="stat-label">Total Matches</span>
                   <span className="stat-value">{selectedJob.matches}</span>
                 </div>
                 <div className="job-stat">
-                  <span className="stat-label">Fill Rate:</span>
+                  <span className="stat-label">Fill Rate</span>
                   <span className="stat-value">
                     {Math.round((selectedJob.filled / selectedJob.openings) * 100)}%
                   </span>
@@ -886,6 +1304,7 @@ function DashboardHR({ userData, onLogout }) {
                 setIsEditMode(true);
                 setActiveTab('createJob');
               }}>
+                <Edit size={18} />
                 Edit Job
               </button>
             </div>
@@ -902,112 +1321,152 @@ function DashboardHR({ userData, onLogout }) {
       <div className="modal-overlay" onClick={() => setSelectedTrainee(null)}>
         <div className="modal-content" onClick={e => e.stopPropagation()}>
           <div className="modal-header">
-            <h2>{selectedTrainee.name}'s Profile</h2>
-            <button className="modal-close" onClick={() => setSelectedTrainee(null)}>×</button>
+            <div className="modal-title">
+              <User size={24} />
+              <h2>{selectedTrainee.name}'s Profile</h2>
+            </div>
+            <button className="modal-close" onClick={() => setSelectedTrainee(null)}>
+              <X size={24} />
+            </button>
           </div>
           
           <div className="modal-body">
-            <div className="trainee-profile-grid">
-              <div className="profile-section">
-                <div className="profile-header">
-                  <div className="profile-avatar-large">
-                    {selectedTrainee.name.charAt(0)}
-                  </div>
-                  <div className="profile-info">
-                    <h3>{selectedTrainee.name}</h3>
-                    <p className="profile-email">{selectedTrainee.email}</p>
-                    <div className="profile-location">{selectedTrainee.location}</div>
-                    <div className={`status-badge status-${selectedTrainee.status}`}>
-                      {selectedTrainee.status === 'ready' ? 'Job Ready' : 'In Training'}
-                    </div>
-                  </div>
+            <div className="profile-header">
+              <div className="profile-avatar-large">
+                {selectedTrainee.name.charAt(0)}
+              </div>
+              <div className="profile-info">
+                <h3>{selectedTrainee.name}</h3>
+                <div className="profile-meta">
+                  <span className="profile-email">
+                    <Mail size={16} />
+                    {selectedTrainee.email}
+                  </span>
+                  <span className="profile-location">
+                    <MapPin size={16} />
+                    {selectedTrainee.location}
+                  </span>
                 </div>
+                <div className={`status-badge status-${selectedTrainee.status}`}>
+                  {selectedTrainee.status === 'ready' ? 'Job Ready' : 'In Training'}
+                </div>
+              </div>
+            </div>
 
-                <div className="profile-details">
-                  <div className="detail-row">
-                    <span className="detail-label">Experience:</span>
+            <div className="profile-details">
+              <div className="detail-row">
+                <div className="detail-item">
+                  <GraduationCap size={16} />
+                  <div>
+                    <span className="detail-label">Experience</span>
                     <span className="detail-value">{selectedTrainee.experience}</span>
                   </div>
-                  <div className="detail-row">
-                    <span className="detail-label">Education:</span>
+                </div>
+                <div className="detail-item">
+                  <BookOpen size={16} />
+                  <div>
+                    <span className="detail-label">Education</span>
                     <span className="detail-value">{selectedTrainee.education}</span>
                   </div>
-                  <div className="detail-row">
-                    <span className="detail-label">Preferred Location:</span>
+                </div>
+                <div className="detail-item">
+                  <Target size={16} />
+                  <div>
+                    <span className="detail-label">Preferred Location</span>
                     <span className="detail-value">{selectedTrainee.preferredLocation}</span>
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div className="profile-section">
-                <h3>Skills & Proficiencies</h3>
-                <div className="skills-grid">
-                  {selectedTrainee.skills.map(skill => (
-                    <div key={skill} className="skill-progress-item">
-                      <span className="skill-name">{skill}</span>
-                      <div className="skill-progress">
-                        <div className="progress-bar">
-                          <div className="progress-fill" style={{ width: `${selectedTrainee.score - 10 + Math.random() * 20}%` }}></div>
-                        </div>
+            <div className="profile-section">
+              <h3>Skills & Proficiencies</h3>
+              <div className="skills-grid">
+                {selectedTrainee.skills.map(skill => (
+                  <div key={skill} className="skill-progress-item">
+                    <span className="skill-name">{skill}</span>
+                    <div className="skill-progress">
+                      <div className="progress-bar">
+                        <div className="progress-fill" style={{ width: `${selectedTrainee.score - 10 + Math.random() * 20}%` }}></div>
                       </div>
+                      <span className="progress-value">
+                        {Math.round(selectedTrainee.score - 10 + Math.random() * 20)}%
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="profile-section">
-                <h3>Certifications</h3>
-                <div className="certifications-list">
-                  {selectedTrainee.certifications.map(cert => (
-                    <div key={cert} className="certification-item">
-                      {cert}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="profile-section">
-                <h3>Evaluation Scores</h3>
-                <div className="evaluations-list">
-                  {selectedTrainee.evaluations.map(evalItem => (
-                    <div key={`${evalItem.date}-${evalItem.type}`} className="evaluation-item">
-                      <div className="evaluation-header">
-                        <span className="evaluation-type">{evalItem.type}</span>
-                        <span className="evaluation-date">{evalItem.date}</span>
-                      </div>
-                      <div className="evaluation-score">
-                        <span className="score-value">{evalItem.score}%</span>
-                        <div className="score-bar">
-                          <div className="score-fill" style={{ width: `${evalItem.score}%` }}></div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="profile-section">
-                <h3>Matched Jobs ({selectedTrainee.matchedJobs.length})</h3>
-                {selectedTrainee.matchedJobs.length > 0 ? (
-                  <div className="matched-jobs-list">
-                    {selectedTrainee.matchedJobs.map(match => {
-                      const job = jobs.find(j => j.id === match.id);
-                      return (
-                        <div key={match.id} className="matched-job-item">
-                          <div className="job-title">{job?.title || match.title}</div>
-                          <div className="job-match-details">
-                            <span className="match-score">{match.matchScore}% Match</span>
-                            <span className="job-department">{job?.department}</span>
-                            <span className="job-location">{job?.location}</span>
-                          </div>
-                        </div>
-                      );
-                    })}
                   </div>
-                ) : (
-                  <p className="no-matches">No job matches yet</p>
-                )}
+                ))}
               </div>
+            </div>
+
+            <div className="profile-section">
+              <h3>Certifications</h3>
+              <div className="certifications-list">
+                {selectedTrainee.certifications.map(cert => (
+                  <div key={cert} className="certification-item">
+                    <Award size={16} />
+                    {cert}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="profile-section">
+              <h3>Evaluation Scores</h3>
+              <div className="evaluations-list">
+                {selectedTrainee.evaluations.map(evalItem => (
+                  <div key={`${evalItem.date}-${evalItem.type}`} className="evaluation-item">
+                    <div className="evaluation-header">
+                      <span className="evaluation-type">{evalItem.type}</span>
+                      <span className="evaluation-date">{evalItem.date}</span>
+                    </div>
+                    <div className="evaluation-score">
+                      <div className="score-bar">
+                        <div className="score-fill" style={{ width: `${evalItem.score}%` }}></div>
+                      </div>
+                      <span className="score-value">{evalItem.score}%</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="profile-section">
+              <h3>Matched Jobs ({selectedTrainee.matchedJobs.length})</h3>
+              {selectedTrainee.matchedJobs.length > 0 ? (
+                <div className="matched-jobs-list">
+                  {selectedTrainee.matchedJobs.map(match => {
+                    const job = jobs.find(j => j.id === match.id);
+                    return (
+                      <div key={match.id} className="matched-job-item">
+                        <div className="job-title">{job?.title || match.title}</div>
+                        <div className="job-match-details">
+                          <span className="match-score">
+                            <Star size={14} />
+                            {match.matchScore}% Match
+                          </span>
+                          <span className="job-department">
+                            <Building size={14} />
+                            {job?.department}
+                          </span>
+                          <span className="job-location">
+                            <MapPin size={14} />
+                            {job?.location}
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="no-matches">
+                  <AlertCircle size={48} />
+                  <p>No job matches yet</p>
+                  <button className="btn-primary">
+                    <Sparkles size={18} />
+                    Generate AI Recommendations
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="modal-actions">
@@ -1015,6 +1474,7 @@ function DashboardHR({ userData, onLogout }) {
                 Close
               </button>
               <button className="btn-primary">
+                <Sparkles size={18} />
                 Generate AI Recommendations
               </button>
             </div>
@@ -1042,619 +1502,939 @@ function DashboardHR({ userData, onLogout }) {
   };
 
   const sidebarItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: '📊' },
-    { id: 'jobs', label: 'Job Management', icon: '💼' },
-    { id: 'trainees', label: 'Trainees List', icon: '👥' },
-    { id: 'analytics', label: 'Analytics', icon: '📈' },
-    { id: 'reports', label: 'Reports', icon: '📋' },
+    { id: 'dashboard', label: 'Dashboard', icon: <LayoutDashboard size={20} /> },
+    { id: 'jobs', label: 'Job Management', icon: <Briefcase size={20} /> },
+    { id: 'trainees', label: 'Trainees List', icon: <Users size={20} /> },
+  
   ];
 
   return (
     <div className="dashboard">
       <style>{`
+        :root {
+          --primary: #3b82f6;
+          --primary-light: #eff6ff;
+          --secondary: #6b7280;
+          --success: #10b981;
+          --warning: #f59e0b;
+          --danger: #ef4444;
+          --background: #f9fafb;
+          --card: #ffffff;
+          --border: #e5e7eb;
+          --text: #111827;
+          --text-light: #6b7280;
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          color: var(--text);
+          background: var(--background);
+        }
+
         .dashboard {
           display: flex;
           min-height: 100vh;
-          background: #f5f7fa;
         }
-        
+
         .main-content {
           flex: 1;
-          padding: 30px;
+          padding: 2rem;
           overflow-y: auto;
+          background: var(--background);
         }
-        
+
         .dashboard-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 30px;
-          padding-bottom: 20px;
-          border-bottom: 1px solid #e5e7eb;
+          margin-bottom: 2rem;
+          padding-bottom: 1.5rem;
+          border-bottom: 1px solid var(--border);
         }
-        
+
         .header-title h1 {
-          font-size: 28px;
-          color: #111827;
-          margin-bottom: 8px;
-        }
-        
-        .header-subtitle {
-          color: #6b7280;
-          font-size: 14px;
-        }
-        
-        .stats-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          gap: 20px;
-          margin-bottom: 30px;
-        }
-        
-        .stat-card {
-          background: white;
-          padding: 24px;
-          border-radius: 12px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          font-size: 1.875rem;
+          font-weight: 700;
+          color: var(--text);
+          margin-bottom: 0.5rem;
           display: flex;
           align-items: center;
-          gap: 20px;
-          border-left: 4px solid #667eea;
+          gap: 0.75rem;
         }
-        
+
+        .header-subtitle {
+          color: var(--text-light);
+          font-size: 0.875rem;
+        }
+
+        .header-actions {
+          display: flex;
+          gap: 1rem;
+          align-items: center;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 2rem;
+        }
+
+        .stat-card {
+          background: var(--card);
+          padding: 1.5rem;
+          border-radius: 1rem;
+          border: 1px solid var(--border);
+          display: flex;
+          align-items: center;
+          gap: 1.25rem;
+          transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
         .stat-icon {
-          font-size: 32px;
-          width: 60px;
-          height: 60px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          border-radius: 12px;
+          width: 3.5rem;
+          height: 3.5rem;
+          border-radius: 0.75rem;
+          background: var(--primary-light);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
         }
-        
+
+        .stat-icon-svg {
+          width: 1.75rem;
+          height: 1.75rem;
+          color: var(--primary);
+        }
+
+        .stat-content {
+          flex: 1;
+        }
+
         .stat-content h3 {
-          font-size: 14px;
-          color: #6b7280;
-          margin-bottom: 8px;
+          font-size: 0.875rem;
+          color: var(--text-light);
+          margin-bottom: 0.5rem;
           font-weight: 500;
         }
-        
+
         .stat-value {
-          font-size: 32px;
+          font-size: 2rem;
           font-weight: 700;
-          color: #111827;
-          margin-bottom: 4px;
+          color: var(--text);
+          margin-bottom: 0.25rem;
+          line-height: 1;
         }
-        
+
         .stat-change {
-          font-size: 12px;
-          color: #10b981;
+          display: flex;
+          align-items: center;
+          gap: 0.375rem;
+          font-size: 0.75rem;
+          color: var(--success);
           font-weight: 500;
         }
-        
+
+        .stat-change svg {
+          width: 0.875rem;
+          height: 0.875rem;
+        }
+
+        /* Content Grid */
         .content-grid {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 30px;
-          margin-bottom: 30px;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
         }
-        
+
         .content-card {
-          background: white;
-          padding: 24px;
-          border-radius: 12px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          background: var(--card);
+          padding: 1.5rem;
+          border-radius: 1rem;
+          border: 1px solid var(--border);
         }
-        
-        .content-card h3 {
-          font-size: 18px;
-          color: #111827;
-          margin-bottom: 20px;
+
+        .card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1.5rem;
+        }
+
+        .card-header h3 {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-size: 1.125rem;
           font-weight: 600;
+          color: var(--text);
         }
-        
+
+        .btn-text {
+          display: flex;
+          align-items: center;
+          gap: 0.375rem;
+          background: none;
+          border: none;
+          color: var(--primary);
+          font-size: 0.875rem;
+          font-weight: 500;
+          cursor: pointer;
+          padding: 0.5rem;
+          border-radius: 0.375rem;
+        }
+
+        .btn-text:hover {
+          background: var(--primary-light);
+        }
+
+        /* Tables */
+        .table-container {
+          overflow-x: auto;
+          border-radius: 0.75rem;
+          border: 1px solid var(--border);
+        }
+
         .data-table {
           width: 100%;
           border-collapse: collapse;
-          margin-top: 10px;
+          font-size: 0.875rem;
         }
-        
+
         .data-table th {
           text-align: left;
-          padding: 12px 16px;
-          background: #f9fafb;
-          color: #6b7280;
-          font-size: 12px;
+          padding: 1rem;
+          background: var(--primary-light);
+          color: var(--text-light);
           font-weight: 600;
+          font-size: 0.75rem;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          border-bottom: 1px solid #e5e7eb;
+          border-bottom: 1px solid var(--border);
         }
-        
+
         .data-table td {
-          padding: 16px;
-          border-bottom: 1px solid #f3f4f6;
-          color: #374151;
-          font-size: 14px;
+          padding: 1rem;
+          border-bottom: 1px solid var(--border);
+          color: var(--text);
         }
-        
+
+        .data-table tr:last-child td {
+          border-bottom: none;
+        }
+
         .data-table tr:hover {
-          background: #f9fafb;
+          background: var(--primary-light);
         }
-        
-        .score-badge {
-          padding: 4px 12px;
-          border-radius: 20px;
-          font-size: 12px;
+
+        /* Cell Styles */
+        .user-cell {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+        }
+
+        .user-avatar-sm {
+          width: 2rem;
+          height: 2rem;
+          border-radius: 50%;
+          background: var(--primary);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           font-weight: 600;
+          font-size: 0.875rem;
         }
-        
+
+        .location-cell, .department-cell {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          color: var(--text-light);
+        }
+
+        /* Score Badges */
+        .score-badge {
+          padding: 0.25rem 0.75rem;
+          border-radius: 9999px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.25rem;
+        }
+
         .score-high {
           background: #d1fae5;
           color: #065f46;
         }
-        
+
         .score-medium {
           background: #fef3c7;
           color: #92400e;
         }
-        
+
         .score-low {
           background: #fee2e2;
           color: #991b1b;
         }
-        
+
+        /* Status Badges */
         .status-badge {
-          padding: 6px 12px;
-          border-radius: 20px;
-          font-size: 12px;
+          padding: 0.375rem 0.75rem;
+          border-radius: 9999px;
+          font-size: 0.75rem;
           font-weight: 600;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.375rem;
         }
-        
-        .status-pending {
-          background: #fef3c7;
-          color: #92400e;
-        }
-        
+
         .status-approved {
           background: #d1fae5;
           color: #065f46;
         }
-        
-        .status-rejected {
-          background: #fee2e2;
-          color: #991b1b;
+
+        .status-pending {
+          background: #fef3c7;
+          color: #92400e;
         }
-        
+
         .status-active {
           background: #dbeafe;
           color: #1e40af;
         }
-        
+
         .status-inactive {
           background: #e5e7eb;
           color: #6b7280;
         }
-        
+
         .status-ready {
           background: #d1fae5;
           color: #065f46;
         }
-        
+
         .status-training {
           background: #fef3c7;
           color: #92400e;
         }
-        
+
+        /* Action Buttons */
+        .action-buttons {
+          display: flex;
+          gap: 0.5rem;
+        }
+
+        .btn-icon {
+          width: 2rem;
+          height: 2rem;
+          border-radius: 0.5rem;
+          border: 1px solid var(--border);
+          background: var(--card);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          color: var(--text-light);
+          transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+          background: var(--primary-light);
+          color: var(--primary);
+          border-color: var(--primary);
+        }
+
+        .btn-icon-view:hover {
+          background: #dbeafe;
+          color: #1e40af;
+          border-color: #1e40af;
+        }
+
+        .btn-icon-edit:hover {
+          background: #fef3c7;
+          color: #92400e;
+          border-color: #92400e;
+        }
+
+        .btn-icon-delete:hover {
+          background: #fee2e2;
+          color: #991b1b;
+          border-color: #991b1b;
+        }
+
+        /* Skills */
         .skills-list {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: 1rem;
         }
-        
+
         .skill-item {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 0.5rem;
         }
-        
-        .skill-name {
-          font-size: 14px;
-          color: #374151;
-          font-weight: 500;
-        }
-        
-        .skill-meta {
+
+        .skill-header {
           display: flex;
           justify-content: space-between;
-          font-size: 12px;
-          color: #6b7280;
+          align-items: center;
         }
-        
+
+        .skill-name {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: var(--text);
+        }
+
+        .skill-stats {
+          display: flex;
+          gap: 1rem;
+          font-size: 0.75rem;
+          color: var(--text-light);
+        }
+
         .skill-bar {
-          height: 8px;
-          background: #e5e7eb;
-          border-radius: 4px;
+          height: 0.5rem;
+          background: var(--border);
+          border-radius: 0.25rem;
           overflow: hidden;
         }
-        
+
         .skill-fill {
           height: 100%;
-          background: linear-gradient(90deg, #667eea, #764ba2);
-          border-radius: 4px;
+          background: linear-gradient(90deg, var(--primary), #8b5cf6);
+          border-radius: 0.25rem;
         }
-        
-        .skill-demand {
-          width: 60px;
-          text-align: right;
-          font-size: 12px;
-          font-weight: 600;
-          color: #6b7280;
-        }
-        
+
+        /* Distribution */
         .distribution-grid {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 20px;
-          margin-top: 20px;
+          gap: 1.5rem;
         }
-        
+
         .distribution-item {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 0.75rem;
         }
-        
+
+        .distribution-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+
         .distribution-label {
-          font-size: 14px;
-          color: #374151;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.875rem;
           font-weight: 500;
+          color: var(--text);
         }
-        
+
+        .distribution-value {
+          font-size: 1.25rem;
+          font-weight: 700;
+          color: var(--text);
+        }
+
         .distribution-bar {
-          height: 8px;
-          background: #e5e7eb;
-          border-radius: 4px;
+          height: 0.5rem;
+          background: var(--border);
+          border-radius: 0.25rem;
           overflow: hidden;
         }
-        
+
         .distribution-fill {
           height: 100%;
-          background: linear-gradient(90deg, #10b981, #34d399);
-          border-radius: 4px;
+          border-radius: 0.25rem;
         }
-        
-        .distribution-value {
-          font-size: 14px;
-          color: #6b7280;
+
+        .distribution-percentage {
+          font-size: 0.875rem;
+          color: var(--text-light);
+          text-align: right;
         }
-        
+
+        /* Section Header */
         .section-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 30px;
+          margin-bottom: 2rem;
         }
-        
+
         .section-header h2 {
-          font-size: 24px;
-          color: #111827;
-          font-weight: 600;
-        }
-        
-        .btn-action {
-          padding: 6px 12px;
-          border-radius: 6px;
-          font-size: 12px;
-          font-weight: 500;
-          cursor: pointer;
-          border: none;
-          margin-right: 8px;
-        }
-        
-        .btn-view {
-          background: #dbeafe;
-          color: #1e40af;
-        }
-        
-        .btn-edit {
-          background: #fef3c7;
-          color: #92400e;
-        }
-        
-        .btn-delete {
-          background: #fee2e2;
-          color: #991b1b;
-        }
-        
-        .btn-match {
-          background: #a7f3d0;
-          color: #065f46;
-        }
-        
-        .btn-profile {
-          background: #e0e7ff;
-          color: #3730a3;
-        }
-        
-        .btn-find-matches {
-          background: #dbeafe;
-          color: #1e40af;
-        }
-        
-        .btn-view-matches {
-          background: #a7f3d0;
-          color: #065f46;
-        }
-        
-        .form-card {
-          background: white;
-          padding: 32px;
-          border-radius: 12px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-        
-        .form-row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 20px;
-          margin-bottom: 20px;
-        }
-        
-        .form-group {
-          margin-bottom: 20px;
-        }
-        
-        .form-group label {
-          display: block;
-          margin-bottom: 8px;
-          font-weight: 500;
-          color: #374151;
-          font-size: 14px;
-        }
-        
-        .form-control {
-          width: 100%;
-          padding: 12px;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          font-size: 14px;
-        }
-        
-        .form-control:focus {
-          outline: none;
-          border-color: #667eea;
-          box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-        
-        .form-actions {
           display: flex;
-          gap: 12px;
-          justify-content: flex-end;
-          margin-top: 30px;
-          padding-top: 20px;
-          border-top: 1px solid #e5e7eb;
+          align-items: center;
+          gap: 0.75rem;
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--text);
         }
-        
+
+        .subtitle {
+          color: var(--text-light);
+          font-size: 0.875rem;
+          margin-top: 0.25rem;
+        }
+
+        /* Buttons */
         .btn-primary {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: var(--primary);
           color: white;
-          padding: 12px 24px;
+          padding: 0.75rem 1.5rem;
           border: none;
-          border-radius: 8px;
+          border-radius: 0.75rem;
           font-weight: 600;
           cursor: pointer;
+          transition: all 0.2s ease;
         }
-        
+
+        .btn-primary:hover {
+          background: #2563eb;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
         .btn-secondary {
-          background: white;
-          color: #374151;
-          padding: 12px 24px;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: var(--card);
+          color: var(--text);
+          padding: 0.75rem 1.5rem;
+          border: 1px solid var(--border);
+          border-radius: 0.75rem;
           font-weight: 600;
           cursor: pointer;
+          transition: all 0.2s ease;
         }
-        
+
+        .btn-secondary:hover {
+          background: var(--primary-light);
+          border-color: var(--primary);
+        }
+
+        /* Trainees */
+        .search-filter {
+          display: flex;
+          gap: 1rem;
+          margin-bottom: 2rem;
+        }
+
+        .search-box {
+          flex: 1;
+          position: relative;
+        }
+
+        .search-box svg {
+          position: absolute;
+          left: 1rem;
+          top: 50%;
+          transform: translateY(-50%);
+          color: var(--text-light);
+        }
+
+        .search-input {
+          width: 100%;
+          padding: 0.75rem 1rem 0.75rem 3rem;
+          border: 1px solid var(--border);
+          border-radius: 0.75rem;
+          font-size: 0.875rem;
+          background: var(--card);
+        }
+
+        .search-input:focus {
+          outline: none;
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .filter-group {
+          display: flex;
+          gap: 0.5rem;
+          align-items: center;
+        }
+
+        .btn-filter {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.75rem 1rem;
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 0.75rem;
+          color: var(--text);
+          font-size: 0.875rem;
+          cursor: pointer;
+        }
+
+        .filter-select {
+          padding: 0.75rem;
+          border: 1px solid var(--border);
+          border-radius: 0.75rem;
+          background: var(--card);
+          color: var(--text);
+          font-size: 0.875rem;
+          min-width: 120px;
+        }
+
+        /* View Options */
+        .view-options {
+          display: flex;
+          gap: 0.5rem;
+          background: var(--card);
+          padding: 0.25rem;
+          border-radius: 0.75rem;
+          border: 1px solid var(--border);
+        }
+
+        .btn-view-option {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.5rem 1rem;
+          background: none;
+          border: none;
+          border-radius: 0.5rem;
+          color: var(--text-light);
+          font-size: 0.875rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .btn-view-option.active {
+          background: var(--primary);
+          color: white;
+        }
+
+        /* Trainee Cards */
         .trainees-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-          gap: 24px;
+          gap: 1.5rem;
         }
-        
+
         .trainee-card {
-          background: white;
-          padding: 24px;
-          border-radius: 12px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          background: var(--card);
+          padding: 1.5rem;
+          border-radius: 1rem;
+          border: 1px solid var(--border);
+          transition: all 0.3s ease;
         }
-        
+
+        .trainee-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
         .trainee-header {
           display: flex;
-          align-items: center;
-          margin-bottom: 20px;
-          gap: 16px;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 1.5rem;
         }
-        
+
+        .trainee-info-main {
+          display: flex;
+          gap: 1rem;
+          align-items: center;
+        }
+
         .trainee-avatar {
-          width: 48px;
-          height: 48px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          width: 3rem;
+          height: 3rem;
           border-radius: 50%;
+          background: linear-gradient(135deg, var(--primary), #8b5cf6);
+          color: white;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
           font-weight: 600;
-          font-size: 18px;
+          font-size: 1rem;
         }
-        
-        .trainee-info {
-          flex: 1;
-        }
-        
+
         .trainee-info h4 {
-          font-size: 16px;
-          color: #111827;
-          margin-bottom: 4px;
+          font-size: 1rem;
           font-weight: 600;
+          color: var(--text);
+          margin-bottom: 0.25rem;
         }
-        
-        .trainee-email {
-          color: #6b7280;
-          font-size: 14px;
-          margin-bottom: 4px;
+
+        .trainee-meta {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+          font-size: 0.75rem;
+          color: var(--text-light);
         }
-        
-        .trainee-location {
-          font-size: 14px;
-          color: #374151;
-          font-weight: 500;
+
+        .trainee-email, .trainee-location {
+          display: flex;
+          align-items: center;
+          gap: 0.375rem;
         }
-        
+
         .mapping-indicator {
-          padding: 6px 12px;
-          border-radius: 20px;
-          font-size: 12px;
+          padding: 0.375rem 0.75rem;
+          border-radius: 9999px;
+          font-size: 0.75rem;
           font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 0.375rem;
         }
-        
+
         .mapping-indicator.mapped {
           background: #d1fae5;
           color: #065f46;
         }
-        
+
         .mapping-indicator.unmapped {
           background: #fee2e2;
           color: #991b1b;
         }
-        
+
         .trainee-skills {
           display: flex;
           flex-wrap: wrap;
-          gap: 8px;
-          margin-bottom: 20px;
+          gap: 0.5rem;
+          margin-bottom: 1.5rem;
         }
-        
+
         .skill-tag {
-          padding: 4px 12px;
-          background: #f3f4f6;
-          border-radius: 20px;
-          font-size: 12px;
-          color: #374151;
+          padding: 0.375rem 0.75rem;
+          background: var(--primary-light);
+          border-radius: 9999px;
+          font-size: 0.75rem;
+          color: var(--primary);
+          font-weight: 500;
         }
-        
+
+        .skill-tag-more {
+          padding: 0.375rem 0.75rem;
+          background: var(--border);
+          border-radius: 9999px;
+          font-size: 0.75rem;
+          color: var(--text-light);
+        }
+
         .trainee-stats {
-          margin-bottom: 20px;
+          margin-bottom: 1.5rem;
         }
-        
+
         .trainee-stat {
-          margin-bottom: 16px;
+          margin-bottom: 1rem;
         }
-        
+
         .stat-label {
           display: block;
-          font-size: 12px;
-          color: #6b7280;
-          margin-bottom: 8px;
+          font-size: 0.75rem;
+          color: var(--text-light);
+          margin-bottom: 0.5rem;
+          font-weight: 500;
         }
-        
+
         .score-progress {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 1rem;
         }
-        
+
         .progress-bar {
           flex: 1;
-          height: 8px;
-          background: #e5e7eb;
-          border-radius: 4px;
+          height: 0.5rem;
+          background: var(--border);
+          border-radius: 0.25rem;
           overflow: hidden;
         }
-        
+
         .progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, #667eea, #764ba2);
-          border-radius: 4px;
+          background: linear-gradient(90deg, var(--primary), #8b5cf6);
+          border-radius: 0.25rem;
         }
-        
+
         .score-value {
-          font-size: 14px;
+          font-size: 0.875rem;
           font-weight: 600;
-          color: #111827;
-          min-width: 40px;
+          color: var(--text);
+          min-width: 2.5rem;
+          text-align: right;
         }
-        
+
         .matched-jobs-count {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 1rem;
         }
-        
+
         .match-count {
-          font-size: 24px;
+          font-size: 1.25rem;
           font-weight: 700;
-          color: #111827;
+          color: var(--text);
         }
-        
+
         .best-match {
-          font-size: 12px;
-          color: #10b981;
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+          font-size: 0.75rem;
+          color: var(--success);
           font-weight: 600;
         }
-        
+
         .trainee-actions {
           display: flex;
-          gap: 12px;
+          gap: 0.75rem;
         }
-        
-        .search-filter {
-          display: flex;
-          gap: 12px;
-          margin-bottom: 24px;
-        }
-        
-        .search-input {
+
+        .btn-action {
           flex: 1;
-          padding: 12px 16px;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          font-size: 14px;
-        }
-        
-        .filter-select {
-          padding: 12px 16px;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          font-size: 14px;
-          background: white;
-          color: #374151;
-        }
-        
-        .view-options {
           display: flex;
-          gap: 8px;
-        }
-        
-        .btn-view-option {
-          padding: 8px 16px;
-          background: white;
-          border: 1px solid #d1d5db;
-          border-radius: 6px;
-          font-size: 14px;
-          color: #374151;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          padding: 0.75rem;
+          border: 1px solid var(--border);
+          border-radius: 0.75rem;
+          background: var(--card);
+          color: var(--text);
+          font-size: 0.875rem;
+          font-weight: 500;
           cursor: pointer;
+          transition: all 0.2s ease;
         }
-        
-        .btn-view-option.active {
-          background: #667eea;
-          color: white;
-          border-color: #667eea;
+
+        .btn-action:hover {
+          background: var(--primary-light);
+          color: var(--primary);
+          border-color: var(--primary);
         }
-        
+
+        .btn-profile:hover {
+          background: #e0e7ff;
+          color: #3730a3;
+          border-color: #3730a3;
+        }
+
+        .btn-find-matches:hover {
+          background: #dbeafe;
+          color: #1e40af;
+          border-color: #1e40af;
+        }
+
+        .btn-view-matches:hover {
+          background: #a7f3d0;
+          color: #065f46;
+          border-color: #065f46;
+        }
+
+        /* Form Styles */
+        .form-card {
+          background: var(--card);
+          padding: 2rem;
+          border-radius: 1rem;
+          border: 1px solid var(--border);
+        }
+
+        .form-section {
+          margin-bottom: 2rem;
+          padding-bottom: 2rem;
+          border-bottom: 1px solid var(--border);
+        }
+
+        .form-section:last-child {
+          margin-bottom: 0;
+          padding-bottom: 0;
+          border-bottom: none;
+        }
+
+        .form-section-title {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-size: 1.125rem;
+          font-weight: 600;
+          color: var(--text);
+          margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+          margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+          display: flex;
+          align-items: center;
+          gap: 0.375rem;
+          margin-bottom: 0.5rem;
+          font-weight: 500;
+          color: var(--text);
+          font-size: 0.875rem;
+        }
+
+        .required {
+          color: var(--danger);
+        }
+
+        .form-control {
+          width: 100%;
+          padding: 0.75rem 1rem;
+          border: 1px solid var(--border);
+          border-radius: 0.75rem;
+          font-size: 0.875rem;
+          background: var(--card);
+          transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+          outline: none;
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-actions {
+          display: flex;
+          gap: 1rem;
+          justify-content: flex-end;
+          margin-top: 2rem;
+          padding-top: 2rem;
+          border-top: 1px solid var(--border);
+        }
+
+        /* Modal */
         .modal-overlay {
           position: fixed;
           top: 0;
@@ -1666,264 +2446,386 @@ function DashboardHR({ userData, onLogout }) {
           justify-content: center;
           align-items: center;
           z-index: 1000;
+          backdrop-filter: blur(4px);
         }
-        
+
         .modal-content {
-          background: white;
-          border-radius: 12px;
+          background: var(--card);
+          border-radius: 1rem;
           width: 90%;
           max-width: 900px;
           max-height: 90vh;
           overflow-y: auto;
           box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+          animation: slideIn 0.3s ease;
         }
-        
+
+        @keyframes slideIn {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
         .modal-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 24px;
-          border-bottom: 1px solid #e5e7eb;
+          padding: 1.5rem;
+          border-bottom: 1px solid var(--border);
         }
-        
-        .modal-header h2 {
-          font-size: 24px;
-          color: #111827;
-          font-weight: 600;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
         }
-        
+
+        .modal-title h2 {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: var(--text);
+        }
+
         .modal-close {
           background: none;
           border: none;
-          font-size: 28px;
-          color: #6b7280;
+          color: var(--text-light);
           cursor: pointer;
-          line-height: 1;
+          padding: 0.5rem;
+          border-radius: 0.5rem;
         }
-        
+
+        .modal-close:hover {
+          background: var(--border);
+        }
+
         .modal-body {
-          padding: 24px;
+          padding: 1.5rem;
         }
-        
-        .job-details-grid, .trainee-profile-grid {
+
+        /* Job Details */
+        .job-details-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-          gap: 24px;
-          margin-bottom: 30px;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 2rem;
         }
-        
-        .job-detail, .detail-row {
+
+        .detail-item {
           display: flex;
-          justify-content: space-between;
-          padding: 12px 0;
-          border-bottom: 1px solid #f3f4f6;
+          align-items: center;
+          gap: 0.75rem;
         }
-        
+
         .detail-label {
-          font-size: 14px;
-          color: #6b7280;
-          font-weight: 500;
+          display: block;
+          font-size: 0.75rem;
+          color: var(--text-light);
+          margin-bottom: 0.25rem;
         }
-        
+
         .detail-value {
-          font-size: 14px;
-          color: #111827;
+          font-size: 0.875rem;
+          color: var(--text);
           font-weight: 500;
         }
-        
-        .job-section, .profile-section {
-          margin-bottom: 24px;
+
+        .job-section {
+          margin-bottom: 2rem;
         }
-        
-        .job-section h3, .profile-section h3 {
-          font-size: 18px;
-          color: #111827;
-          margin-bottom: 16px;
+
+        .job-section h3 {
+          font-size: 1.125rem;
           font-weight: 600;
+          color: var(--text);
+          margin-bottom: 1rem;
         }
-        
+
         .job-section p {
-          color: #6b7280;
+          color: var(--text-light);
           line-height: 1.6;
-          margin-bottom: 12px;
+          margin-bottom: 1rem;
         }
-        
+
         .job-stats {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-          gap: 20px;
+          gap: 2rem;
         }
-        
+
         .job-stat {
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: 0.5rem;
         }
-        
+
         .job-stat .stat-label {
-          font-size: 12px;
-          color: #6b7280;
+          font-size: 0.875rem;
+          color: var(--text-light);
         }
-        
+
         .job-stat .stat-value {
-          font-size: 24px;
+          font-size: 2rem;
           font-weight: 700;
-          color: #111827;
+          color: var(--text);
         }
-        
+
         .modal-actions {
           display: flex;
-          gap: 12px;
+          gap: 1rem;
           justify-content: flex-end;
-          padding-top: 24px;
-          border-top: 1px solid #e5e7eb;
+          padding-top: 1.5rem;
+          border-top: 1px solid var(--border);
         }
-        
+
+        /* Profile */
         .profile-header {
           display: flex;
           align-items: center;
-          gap: 20px;
-          margin-bottom: 24px;
+          gap: 2rem;
+          margin-bottom: 2rem;
         }
-        
+
         .profile-avatar-large {
-          width: 80px;
-          height: 80px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          width: 5rem;
+          height: 5rem;
           border-radius: 50%;
+          background: linear-gradient(135deg, var(--primary), #8b5cf6);
+          color: white;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: white;
-          font-size: 32px;
+          font-size: 2rem;
           font-weight: 600;
         }
-        
+
         .profile-info h3 {
-          font-size: 24px;
-          color: #111827;
-          margin-bottom: 8px;
-          font-weight: 600;
+          font-size: 1.5rem;
+          color: var(--text);
+          margin-bottom: 0.5rem;
+          font-weight: 700;
         }
-        
-        .profile-email {
-          color: #6b7280;
-          margin-bottom: 8px;
+
+        .profile-meta {
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
+          margin-bottom: 1rem;
         }
-        
-        .profile-location {
-          color: #374151;
-          font-weight: 500;
-          margin-bottom: 12px;
+
+        .profile-email, .profile-location {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          color: var(--text-light);
+          font-size: 0.875rem;
         }
-        
+
+        .profile-details {
+          margin-bottom: 2rem;
+        }
+
+        .detail-row {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 2rem;
+        }
+
+        /* Skills Grid */
         .skills-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-          gap: 16px;
+          gap: 1.5rem;
         }
-        
+
         .skill-progress-item {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 0.5rem;
         }
-        
+
+        .skill-name {
+          font-size: 0.875rem;
+          font-weight: 500;
+          color: var(--text);
+        }
+
         .skill-progress {
-          height: 8px;
-          background: #e5e7eb;
-          border-radius: 4px;
-          overflow: hidden;
+          display: flex;
+          align-items: center;
+          gap: 1rem;
         }
-        
+
+        .progress-value {
+          font-size: 0.875rem;
+          color: var(--text-light);
+          min-width: 3rem;
+          text-align: right;
+        }
+
+        /* Certifications */
         .certifications-list, .evaluations-list, .matched-jobs-list {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          gap: 0.75rem;
         }
-        
+
         .certification-item {
-          padding: 12px;
-          background: #f9fafb;
-          border-radius: 8px;
-          color: #374151;
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          padding: 1rem;
+          background: var(--primary-light);
+          border-radius: 0.75rem;
+          color: var(--primary);
+          font-weight: 500;
         }
-        
+
         .evaluation-item {
-          padding: 16px;
-          background: #f9fafb;
-          border-radius: 8px;
+          padding: 1rem;
+          background: var(--background);
+          border-radius: 0.75rem;
         }
-        
+
         .evaluation-header {
           display: flex;
           justify-content: space-between;
-          margin-bottom: 12px;
+          margin-bottom: 0.75rem;
         }
-        
+
         .evaluation-type {
           font-weight: 600;
-          color: #111827;
+          color: var(--text);
+          font-size: 0.875rem;
         }
-        
+
         .evaluation-date {
-          color: #6b7280;
-          font-size: 12px;
+          color: var(--text-light);
+          font-size: 0.75rem;
         }
-        
+
         .evaluation-score {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 1rem;
         }
-        
+
         .score-bar {
           flex: 1;
-          height: 8px;
-          background: #e5e7eb;
-          border-radius: 4px;
+          height: 0.5rem;
+          background: var(--border);
+          border-radius: 0.25rem;
           overflow: hidden;
         }
-        
+
         .score-fill {
           height: 100%;
-          background: linear-gradient(90deg, #10b981, #34d399);
-          border-radius: 4px;
+          background: linear-gradient(90deg, var(--success), #34d399);
+          border-radius: 0.25rem;
         }
-        
+
+        .score-value {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: var(--text);
+          min-width: 3rem;
+          text-align: right;
+        }
+
+        /* Matched Jobs */
         .matched-job-item {
-          padding: 16px;
-          background: #f9fafb;
-          border-radius: 8px;
-          border-left: 4px solid #667eea;
+          padding: 1rem;
+          background: var(--background);
+          border-radius: 0.75rem;
+          border-left: 4px solid var(--primary);
         }
-        
+
         .job-title {
           font-weight: 600;
-          color: #111827;
-          margin-bottom: 8px;
+          color: var(--text);
+          margin-bottom: 0.5rem;
+          font-size: 0.875rem;
         }
-        
+
         .job-match-details {
           display: flex;
-          gap: 16px;
-          font-size: 12px;
-          color: #6b7280;
+          gap: 1rem;
+          font-size: 0.75rem;
+          color: var(--text-light);
         }
-        
+
         .match-score {
-          color: #10b981;
+          display: flex;
+          align-items: center;
+          gap: 0.25rem;
+          color: var(--success);
           font-weight: 600;
         }
-        
+
         .no-matches {
-          color: #6b7280;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1rem;
+          color: var(--text-light);
           text-align: center;
-          padding: 24px;
-          background: #f9fafb;
-          border-radius: 8px;
+          padding: 3rem;
         }
-        
+
+        /* Recommendations */
+        .recommendations-list {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .recommendation-item {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1rem;
+          background: var(--background);
+          border-radius: 0.75rem;
+          transition: all 0.2s ease;
+        }
+
+        .recommendation-item:hover {
+          background: var(--primary-light);
+        }
+
+        .recommendation-icon {
+          width: 2.5rem;
+          height: 2.5rem;
+          border-radius: 0.75rem;
+          background: var(--primary-light);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--primary);
+        }
+
+        .recommendation-content {
+          flex: 1;
+        }
+
+        .recommendation-content h4 {
+          font-size: 0.875rem;
+          font-weight: 600;
+          color: var(--text);
+          margin-bottom: 0.25rem;
+        }
+
+        .recommendation-content p {
+          font-size: 0.75rem;
+          color: var(--text-light);
+        }
+
+        /* Responsive */
         @media (max-width: 1024px) {
           .content-grid,
           .form-row,
@@ -1931,37 +2833,64 @@ function DashboardHR({ userData, onLogout }) {
           .trainee-profile-grid {
             grid-template-columns: 1fr;
           }
-          
-          .trainees-grid {
-            grid-template-columns: 1fr;
-          }
         }
-        
+
         @media (max-width: 768px) {
           .main-content {
-            padding: 20px;
+            padding: 1rem;
           }
-          
+
           .stats-grid {
             grid-template-columns: 1fr;
           }
-          
+
           .section-header {
             flex-direction: column;
-            gap: 16px;
+            gap: 1rem;
             align-items: stretch;
           }
-          
+
           .search-filter {
             flex-direction: column;
           }
-          
+
+          .trainees-grid {
+            grid-template-columns: 1fr;
+          }
+
           .trainee-actions {
             flex-direction: column;
           }
-          
+
           .modal-content {
             width: 95%;
+          }
+
+          .header-actions {
+            flex-direction: column;
+            align-items: stretch;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .content-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .action-buttons {
+            flex-wrap: wrap;
+          }
+
+          .btn-action {
+            min-height: 3rem;
+          }
+
+          .form-actions {
+            flex-direction: column;
+          }
+
+          .modal-actions {
+            flex-direction: column;
           }
         }
       `}</style>
@@ -1977,16 +2906,19 @@ function DashboardHR({ userData, onLogout }) {
       <div className="main-content">
         <div className="dashboard-header">
           <div className="header-title">
-            <h1>HR Dashboard</h1>
+            <h1>
+              <LayoutDashboard size={28} />
+              HR Dashboard
+            </h1>
             <div className="header-subtitle">
               Welcome back, {userData?.name || 'HR Manager'} | Talent Management & Job Allocation
             </div>
           </div>
           <div className="header-actions">
             <button className="btn-primary" onClick={() => {
-              // Generate report functionality
               alert('Report generation started. Check reports section.');
             }}>
+              <Download size={18} />
               Generate Report
             </button>
           </div>

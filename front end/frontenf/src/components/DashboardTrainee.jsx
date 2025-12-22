@@ -1,6 +1,24 @@
 import React, { useState } from 'react';
 import Sidebar from './Sidebar';
 
+// Icons - In a real app, use lucide-react
+const Icons = {
+  BookOpen: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>,
+  CheckCircle: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>,
+  Clock: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+  Award: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>,
+  Upload: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>,
+  MessageSquare: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>,
+  BarChart: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
+  Users: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+  User: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>,
+  ExternalLink: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>,
+  Download: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>,
+  Eye: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>,
+  Edit: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>,
+  XCircle: () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+};
+
 function DashboardTrainee({ userData, onLogout }) {
   const [activeTab, setActiveTab] = useState('progress');
   const [newRequest, setNewRequest] = useState({
@@ -10,350 +28,203 @@ function DashboardTrainee({ userData, onLogout }) {
     justification: '',
     urgency: 'medium'
   });
-  const [requests, setRequests] = useState([]);
+  const [showCompletionModal, setShowCompletionModal] = useState(false);
+  const [selectedCourseForCompletion, setSelectedCourseForCompletion] = useState(null);
+  const [screenshotFile, setScreenshotFile] = useState(null);
 
-  // Comprehensive trainee data
+  // Initial data
+  const [taRecommendedCourses, setTaRecommendedCourses] = useState([
+    {
+      id: 1,
+      title: 'Advanced Node.js Development',
+      taName: 'Sarah Johnson',
+      dateRecommended: '2024-02-01',
+      description: 'Comprehensive Node.js course covering backend development with Express, MongoDB, and API design',
+      status: 'in_progress',
+      progress: 45,
+      startDate: '2024-02-05',
+      expectedCompletion: '2024-03-15',
+      courseUrl: 'https://nodejs-course.com',
+      notes: 'Focus on building RESTful APIs and database integration',
+      screenshot: null,
+      completionDate: null,
+      taFeedback: null
+    },
+    {
+      id: 2,
+      title: 'AWS Solutions Architect Certification Prep',
+      taName: 'Sarah Johnson',
+      dateRecommended: '2024-01-20',
+      description: 'Prepare for AWS Solutions Architect Associate certification exam',
+      status: 'pending',
+      progress: 0,
+      startDate: null,
+      expectedCompletion: null,
+      courseUrl: 'https://aws.training/certification',
+      notes: 'Required for upcoming cloud projects',
+      screenshot: null,
+      completionDate: null,
+      taFeedback: null
+    },
+    {
+      id: 3,
+      title: 'React Testing with Jest and React Testing Library',
+      taName: 'Sarah Johnson',
+      dateRecommended: '2024-01-15',
+      description: 'Master testing React applications with modern testing tools',
+      status: 'completed',
+      progress: 100,
+      startDate: '2024-01-20',
+      expectedCompletion: '2024-02-10',
+      courseUrl: 'https://react-testing-course.com',
+      notes: 'Important for improving code quality',
+      screenshot: 'react_testing_cert.png',
+      completionDate: '2024-02-08',
+      taFeedback: 'Great work! Screenshot verified and course marked as completed.'
+    },
+    {
+      id: 4,
+      title: 'Docker & Kubernetes Fundamentals',
+      taName: 'Sarah Johnson',
+      dateRecommended: '2024-02-10',
+      description: 'Learn containerization and orchestration with Docker and Kubernetes',
+      status: 'in_progress',
+      progress: 25,
+      startDate: '2024-02-12',
+      expectedCompletion: '2024-03-30',
+      courseUrl: 'https://docker-course.com',
+      notes: 'Essential for DevOps practices',
+      screenshot: null,
+      completionDate: null,
+      taFeedback: null
+    }
+  ]);
+
+  const [upskillingRequests, setUpskillingRequests] = useState([
+    {
+      id: 1,
+      type: 'course',
+      title: 'Advanced TypeScript Mastery',
+      description: 'In-depth TypeScript course covering advanced types, generics, and type safety',
+      justification: 'Need to improve TypeScript skills for better code quality and team collaboration',
+      urgency: 'high',
+      dateSubmitted: '2024-02-05',
+      status: 'pending',
+      taResponse: null,
+      responseDate: null
+    },
+    {
+      id: 2,
+      type: 'certification',
+      title: 'Google Cloud Professional Certification',
+      description: 'Google Cloud Professional Data Engineer certification',
+      justification: 'Required for upcoming data engineering projects and cloud migration',
+      urgency: 'medium',
+      dateSubmitted: '2024-01-25',
+      status: 'approved',
+      taResponse: 'Approved. Please complete AWS course first, then start this certification.',
+      responseDate: '2024-01-28'
+    },
+    {
+      id: 3,
+      type: 'workshop',
+      title: 'Advanced SQL and Database Design Workshop',
+      description: '3-day intensive workshop on database design and optimization',
+      justification: 'Need to improve database skills for full-stack development role',
+      urgency: 'medium',
+      dateSubmitted: '2024-01-20',
+      status: 'rejected',
+      taResponse: 'Rejected. Please focus on current courses first. We can revisit this later.',
+      responseDate: '2024-01-22'
+    }
+  ]);
+
+  const [certifications, setCertifications] = useState([
+    {
+      id: 1,
+      name: 'React Professional Certification',
+      issuer: 'Meta',
+      dateCompleted: '2024-01-15',
+      status: 'completed',
+      certificateId: 'CERT-REACT-001',
+      credentialUrl: 'https://meta.com/certificate/react',
+      screenshot: 'react_cert.png',
+      taVerified: true,
+      verificationDate: '2024-01-20'
+    },
+    {
+      id: 2,
+      name: 'Frontend Development Specialization',
+      issuer: 'Coursera',
+      dateCompleted: '2023-12-10',
+      status: 'completed',
+      certificateId: 'CERT-FRONTEND-001',
+      credentialUrl: 'https://coursera.org/certificate/frontend',
+      screenshot: 'frontend_cert.png',
+      taVerified: true,
+      verificationDate: '2023-12-15'
+    },
+    {
+      id: 3,
+      name: 'AWS Cloud Practitioner',
+      issuer: 'Amazon',
+      dateCompleted: null,
+      status: 'in_progress',
+      progress: 60,
+      expectedCompletion: '2024-03-30',
+      taApproved: true,
+      approvedDate: '2024-01-10'
+    }
+  ]);
+
   const traineeData = {
     id: 1,
-    name: 'John Doe',
-    email: 'john.doe@example.com',
-    phone: '+1 (555) 123-4567',
-    location: 'New York, NY',
-    department: 'Technology',
+    name: 'John Smith',
+    email: 'john.smith@example.com',
     currentRole: 'Software Engineering Trainee',
+    department: 'Technology',
+    teamLead: 'Sarah Johnson',
+    teamLeadEmail: 'sarah.j@example.com',
     overallScore: 85,
-    readiness: 'Job Ready',
+    readiness: 'Ready for Development',
     
-    // Personal Information
-    personalInfo: {
-      dateOfBirth: '1995-08-15',
-      gender: 'Male',
-      nationality: 'American',
-      maritalStatus: 'Single'
-    },
-    
-    // Education
-    education: [
-      {
-        degree: 'Bachelor of Science in Computer Science',
-        university: 'New York University',
-        graduationYear: 2020,
-        gpa: 3.8,
-        honors: 'Cum Laude'
-      },
-      {
-        degree: 'High School Diploma',
-        school: 'Brooklyn Technical High School',
-        graduationYear: 2016
-      }
-    ],
-    
-    // Work Experience
-    experience: [
-      {
-        company: 'Tech Solutions Inc.',
-        role: 'Junior Developer',
-        duration: '2021-2023',
-        responsibilities: [
-          'Developed and maintained web applications using React.js',
-          'Collaborated with design team to implement UI/UX designs',
-          'Participated in code reviews and team meetings'
-        ]
-      },
-      {
-        company: 'Digital Innovations',
-        role: 'Web Development Intern',
-        duration: '2020-2021',
-        responsibilities: [
-          'Assisted in building responsive websites',
-          'Learned modern web development practices',
-          'Contributed to team projects'
-        ]
-      }
-    ],
-    
-    // Skills Analysis
     skills: [
-      { name: 'React', score: 88, category: 'Frontend', isStrength: true },
-      { name: 'JavaScript', score: 92, category: 'Frontend', isStrength: true },
-      { name: 'HTML/CSS', score: 85, category: 'Frontend', isStrength: true },
-      { name: 'TypeScript', score: 75, category: 'Frontend', isStrength: false },
-      { name: 'Node.js', score: 70, category: 'Backend', isStrength: false },
-      { name: 'Python', score: 65, category: 'Backend', isStrength: false },
-      { name: 'SQL', score: 78, category: 'Database', isStrength: true },
-      { name: 'Git', score: 82, category: 'Tools', isStrength: true },
-      { name: 'Docker', score: 60, category: 'DevOps', isStrength: false },
-      { name: 'AWS', score: 55, category: 'Cloud', isStrength: false }
+      { name: 'React', score: 88, category: 'Frontend' },
+      { name: 'JavaScript', score: 92, category: 'Frontend' },
+      { name: 'HTML/CSS', score: 85, category: 'Frontend' },
+      { name: 'Node.js', score: 70, category: 'Backend' },
+      { name: 'SQL', score: 78, category: 'Database' },
+      { name: 'AWS', score: 55, category: 'Cloud' },
+      { name: 'Docker', score: 60, category: 'DevOps' },
+      { name: 'Git', score: 82, category: 'Tools' }
     ],
     
-    // Strengths & Weaknesses
     strengths: [
-      'Strong problem-solving abilities',
-      'Excellent team collaboration',
-      'Fast learner and adaptable',
-      'Good communication skills',
+      'Strong frontend development skills',
+      'Quick learner and adaptable',
+      'Good team collaboration',
       'Attention to detail'
     ],
     
-    weaknesses: [
-      'Limited backend development experience',
-      'Need more practice with cloud services',
-      'Could improve system design knowledge'
-    ],
-    
-    // Certifications
-    certifications: [
-      { 
-        id: 1,
-        name: 'Frontend Development Specialization', 
-        issuer: 'Coursera', 
-        date: '2023-11-15', 
-        status: 'completed',
-        certificateId: 'CERT-001',
-        credentialUrl: 'https://coursera.org/certificate/frontend',
-        skillsCovered: ['React', 'JavaScript', 'CSS', 'HTML5']
-      },
-      { 
-        id: 2,
-        name: 'React Advanced Concepts', 
-        issuer: 'React Academy', 
-        date: '2024-01-20', 
-        status: 'in-progress',
-        progress: 60,
-        expectedCompletion: '2024-03-20',
-        skillsCovered: ['React Hooks', 'Context API', 'Performance Optimization']
-      },
-      { 
-        id: 3,
-        name: 'AWS Cloud Practitioner', 
-        issuer: 'Amazon', 
-        date: '2024-02-01', 
-        status: 'pending',
-        startDate: '2024-03-01',
-        duration: '2 months',
-        skillsCovered: ['AWS Fundamentals', 'Cloud Computing']
-      },
-      { 
-        id: 4,
-        name: 'JavaScript Algorithms and Data Structures', 
-        issuer: 'freeCodeCamp', 
-        date: '2023-09-10', 
-        status: 'completed',
-        certificateId: 'CERT-002',
-        credentialUrl: 'https://freecodecamp.org/certificate/js-algorithms',
-        skillsCovered: ['JavaScript', 'Algorithms', 'Data Structures']
-      }
-    ],
-    
-    // Current Courses
-    currentCourses: [
-      {
-        id: 1,
-        title: 'Advanced TypeScript Mastery',
-        provider: 'Udemy',
-        progress: 45,
-        startDate: '2024-01-15',
-        endDate: '2024-03-15',
-        instructor: 'John Smith',
-        weeklyHours: 10,
-        lastAccessed: '2 days ago'
-      },
-      {
-        id: 2,
-        title: 'System Design for Developers',
-        provider: 'Educative',
-        progress: 30,
-        startDate: '2024-02-01',
-        endDate: '2024-04-01',
-        instructor: 'Sarah Johnson',
-        weeklyHours: 8,
-        lastAccessed: '1 day ago'
-      }
-    ],
-    
-    // Completed Courses
-    completedCourses: [
-      {
-        id: 3,
-        title: 'Modern React with Redux',
-        provider: 'Udemy',
-        completionDate: '2023-12-20',
-        finalScore: 95,
-        certificateUrl: 'https://udemy.com/certificate/react-redux',
-        skillsLearned: ['React', 'Redux', 'State Management']
-      },
-      {
-        id: 4,
-        title: 'Web Development Bootcamp',
-        provider: 'Coursera',
-        completionDate: '2023-10-15',
-        finalScore: 92,
-        certificateUrl: 'https://coursera.org/certificate/web-dev',
-        skillsLearned: ['HTML', 'CSS', 'JavaScript', 'Node.js']
-      }
-    ],
-    
-    // Recommended Courses (AI-generated)
-    recommendedCourses: [
-      {
-        id: 5,
-        title: 'AWS Certification Prep - Solutions Architect',
-        provider: 'AWS Training',
-        duration: '6 weeks',
-        priority: 'High',
-        matchScore: 92,
-        description: 'Comprehensive course to prepare for AWS Solutions Architect certification. Covers all major AWS services, architecture patterns, and best practices.',
-        skillsCovered: ['AWS', 'Cloud Architecture', 'Infrastructure', 'Security'],
-        estimatedImpact: '+25% job match for cloud roles',
-        cost: '$299',
-        externalUrl: 'https://aws.training/certification',
-        recommendedBy: 'AI Matching Engine',
-        reason: 'To address your cloud computing skill gap and increase employability for DevOps roles'
-      },
-      {
-        id: 6,
-        title: 'Advanced Docker and Kubernetes',
-        provider: 'Pluralsight',
-        duration: '4 weeks',
-        priority: 'Medium',
-        matchScore: 85,
-        description: 'Master containerization and orchestration with Docker and Kubernetes. Learn to deploy, scale, and manage containerized applications.',
-        skillsCovered: ['Docker', 'Kubernetes', 'Containerization', 'CI/CD'],
-        estimatedImpact: '+20% match for DevOps positions',
-        cost: '$199',
-        externalUrl: 'https://pluralsight.com/docker-kubernetes',
-        recommendedBy: 'AI Matching Engine',
-        reason: 'Improve your DevOps skills which are in high demand'
-      },
-      {
-        id: 7,
-        title: 'Full Stack Development with Node.js',
-        provider: 'Codecademy',
-        duration: '8 weeks',
-        priority: 'Medium',
-        matchScore: 78,
-        description: 'Complete full stack development course covering Node.js, Express, MongoDB, and React.',
-        skillsCovered: ['Node.js', 'Express', 'MongoDB', 'API Development'],
-        estimatedImpact: '+15% overall job readiness',
-        cost: '$149',
-        externalUrl: 'https://codecademy.com/full-stack',
-        recommendedBy: 'Team Lead Recommendation',
-        reason: 'To strengthen your backend development capabilities'
-      }
-    ],
-    
-    // Job Recommendations
-    recommendedJobs: [
-      { 
-        id: 1,
-        title: 'Frontend Developer', 
-        company: 'Tech Corp', 
-        location: 'New York', 
-        match: 92, 
-        salary: '$85k - $100k',
-        jobType: 'Full-time',
-        postedDate: '2024-02-15',
-        description: 'Looking for a React developer with strong JavaScript skills to join our frontend team.',
-        requiredSkills: ['React', 'JavaScript', 'TypeScript', 'CSS'],
-        companyRating: 4.5,
-        applicationStatus: 'Not Applied'
-      },
-      { 
-        id: 2,
-        title: 'React Developer', 
-        company: 'Startup Inc', 
-        location: 'Remote', 
-        match: 88, 
-        salary: '$90k - $110k',
-        jobType: 'Remote',
-        postedDate: '2024-02-10',
-        description: 'Remote position for React developer with experience in modern frontend frameworks.',
-        requiredSkills: ['React', 'Redux', 'JavaScript', 'HTML/CSS'],
-        companyRating: 4.2,
-        applicationStatus: 'Not Applied'
-      },
-      { 
-        id: 3,
-        title: 'UI Engineer', 
-        company: 'Design Studio', 
-        location: 'Boston', 
-        match: 85, 
-        salary: '$80k - $95k',
-        jobType: 'Hybrid',
-        postedDate: '2024-02-12',
-        description: 'Join our design-focused engineering team to build beautiful user interfaces.',
-        requiredSkills: ['React', 'CSS', 'UI/UX', 'Figma'],
-        companyRating: 4.7,
-        applicationStatus: 'Not Applied'
-      }
-    ],
-    
-    // Resume Information
-    resume: {
-      fileName: 'John_Doe_Resume.pdf',
-      uploadDate: '2024-01-10',
-      fileSize: '2.4 MB',
-      downloadUrl: '#',
-      lastUpdated: '2024-01-10'
-    },
-    
-    // Team Lead Information
-    teamLead: {
-      name: 'Sarah Johnson',
-      email: 'sarah.j@example.com',
-      phone: '+1 (555) 987-6543',
-      department: 'Technology',
-      nextMeeting: '2024-02-20'
-    },
-    
-    // Performance Metrics
-    performance: {
-      attendance: 98,
-      assignmentCompletion: 95,
-      participation: 90,
-      peerReview: 4.2
-    },
-    
-    // Goals
-    goals: [
-      {
-        id: 1,
-        title: 'Complete AWS Certification',
-        description: 'Obtain AWS Cloud Practitioner certification',
-        deadline: '2024-04-30',
-        progress: 40,
-        status: 'in-progress'
-      },
-      {
-        id: 2,
-        title: 'Improve Backend Skills',
-        description: 'Reach 80% proficiency in Node.js and Python',
-        deadline: '2024-06-30',
-        progress: 60,
-        status: 'in-progress'
-      },
-      {
-        id: 3,
-        title: 'Get Job Offer',
-        description: 'Secure full-time position as Frontend Developer',
-        deadline: '2024-08-31',
-        progress: 30,
-        status: 'pending'
-      }
+    areasToImprove: [
+      'Backend development experience',
+      'Cloud computing knowledge',
+      'DevOps practices'
     ]
   };
 
-  // Handle new course request
+  // Handle new upskilling request
   const handleRequestSubmit = (e) => {
     e.preventDefault();
     const newRequestObj = {
-      id: requests.length + 1,
+      id: upskillingRequests.length + 1,
       ...newRequest,
-      date: new Date().toISOString().split('T')[0],
+      dateSubmitted: new Date().toISOString().split('T')[0],
       status: 'pending',
-      traineeName: traineeData.name
+      taResponse: null,
+      responseDate: null
     };
-    setRequests([newRequestObj, ...requests]);
+    setUpskillingRequests([newRequestObj, ...upskillingRequests]);
     setNewRequest({
       type: 'course',
       title: '',
@@ -361,34 +232,71 @@ function DashboardTrainee({ userData, onLogout }) {
       justification: '',
       urgency: 'medium'
     });
-    alert('Request submitted successfully! Your Team Lead will review it.');
+    alert('Upskilling request submitted! Your TA will review it.');
   };
 
-  // Handle job application
-  const handleApplyJob = (jobId) => {
-    alert(`Application submitted for Job ID: ${jobId}`);
-    // In real app, this would update the job application status
+  // Handle course completion with screenshot
+  const handleCourseCompletion = (courseId) => {
+    if (!screenshotFile) {
+      alert('Please upload a screenshot as proof of completion');
+      return;
+    }
+
+    const updatedCourses = taRecommendedCourses.map(course => {
+      if (course.id === courseId) {
+        return {
+          ...course,
+          status: 'completed',
+          progress: 100,
+          screenshot: screenshotFile.name,
+          completionDate: new Date().toISOString().split('T')[0],
+          taFeedback: 'Pending TA verification'
+        };
+      }
+      return course;
+    });
+
+    setTaRecommendedCourses(updatedCourses);
+    setShowCompletionModal(false);
+    setScreenshotFile(null);
+    setSelectedCourseForCompletion(null);
+    
+    alert('Course marked as completed! Screenshot submitted for TA verification.');
   };
 
-  // Handle course enrollment
-  const handleEnrollCourse = (courseId) => {
-    alert(`Enrolled in Course ID: ${courseId}`);
-    // In real app, this would add the course to current courses
+  // Handle starting a course
+  const handleStartCourse = (courseId) => {
+    const updatedCourses = taRecommendedCourses.map(course => {
+      if (course.id === courseId) {
+        return {
+          ...course,
+          status: 'in_progress',
+          progress: 0,
+          startDate: new Date().toISOString().split('T')[0]
+        };
+      }
+      return course;
+    });
+
+    setTaRecommendedCourses(updatedCourses);
+    alert('Course started! Remember to submit screenshot when completed.');
   };
 
   const renderProgressDashboard = () => {
-    // Calculate statistics
-    const totalSkills = traineeData.skills.length;
-    const strongSkills = traineeData.skills.filter(s => s.isStrength).length;
-    const avgSkillScore = Math.round(traineeData.skills.reduce((sum, skill) => sum + skill.score, 0) / totalSkills);
+    const inProgressCourses = taRecommendedCourses.filter(c => c.status === 'in_progress');
+    const completedCourses = taRecommendedCourses.filter(c => c.status === 'completed');
+    const pendingCourses = taRecommendedCourses.filter(c => c.status === 'pending');
     
+    const totalSkills = traineeData.skills.length;
+    const avgSkillScore = Math.round(traineeData.skills.reduce((sum, skill) => sum + skill.score, 0) / totalSkills);
+
     return (
       <div className="progress-section">
         <div className="overview-card">
           <div className="overview-header">
             <div className="welcome-message">
               <h2>Welcome back, {traineeData.name}!</h2>
-              <p>{traineeData.currentRole} | {traineeData.department} Department</p>
+              <p>{traineeData.currentRole} | TA: {traineeData.teamLead}</p>
             </div>
             <div className="readiness-badge">
               <span className="badge-text">{traineeData.readiness}</span>
@@ -398,35 +306,35 @@ function DashboardTrainee({ userData, onLogout }) {
 
           <div className="progress-stats">
             <div className="progress-stat">
-              <div className="stat-icon">📚</div>
+              <div className="stat-icon"><Icons.BookOpen /></div>
               <div className="stat-content">
-                <h3>Active Courses</h3>
-                <div className="stat-value">{traineeData.currentCourses.length}</div>
-                <div className="stat-desc">In Progress</div>
+                <h3>TA Recommended Courses</h3>
+                <div className="stat-value">{taRecommendedCourses.length}</div>
+                <div className="stat-desc">{inProgressCourses.length} in progress</div>
               </div>
             </div>
             <div className="progress-stat">
-              <div className="stat-icon">✅</div>
+              <div className="stat-icon"><Icons.Award /></div>
               <div className="stat-content">
                 <h3>Certifications</h3>
-                <div className="stat-value">{traineeData.certifications.filter(c => c.status === 'completed').length}</div>
-                <div className="stat-desc">Completed</div>
+                <div className="stat-value">{certifications.filter(c => c.status === 'completed').length}</div>
+                <div className="stat-desc">{certifications.filter(c => c.status === 'in_progress').length} in progress</div>
               </div>
             </div>
             <div className="progress-stat">
-              <div className="stat-icon">🎯</div>
+              <div className="stat-icon"><Icons.CheckCircle /></div>
               <div className="stat-content">
-                <h3>Job Matches</h3>
-                <div className="stat-value">{traineeData.recommendedJobs.length}</div>
-                <div className="stat-desc">Available</div>
+                <h3>Completed Courses</h3>
+                <div className="stat-value">{completedCourses.length}</div>
+                <div className="stat-desc">Verified by TA</div>
               </div>
             </div>
             <div className="progress-stat">
-              <div className="stat-icon">📈</div>
+              <div className="stat-icon"><Icons.MessageSquare /></div>
               <div className="stat-content">
-                <h3>Skill Growth</h3>
-                <div className="stat-value">+{Math.floor(Math.random() * 20) + 10}%</div>
-                <div className="stat-desc">Last 30 days</div>
+                <h3>Pending Requests</h3>
+                <div className="stat-value">{upskillingRequests.filter(r => r.status === 'pending').length}</div>
+                <div className="stat-desc">Awaiting TA review</div>
               </div>
             </div>
           </div>
@@ -434,173 +342,278 @@ function DashboardTrainee({ userData, onLogout }) {
 
         <div className="content-grid">
           <div className="content-card">
-            <h3>Skill Analysis</h3>
-            <div className="skills-summary">
-              <div className="skill-metrics">
-                <div className="metric">
-                  <span className="metric-label">Total Skills:</span>
-                  <span className="metric-value">{totalSkills}</span>
-                </div>
-                <div className="metric">
-                  <span className="metric-label">Strong Areas:</span>
-                  <span className="metric-value">{strongSkills}</span>
-                </div>
-                <div className="metric">
-                  <span className="metric-label">Avg Score:</span>
-                  <span className="metric-value">{avgSkillScore}%</span>
-                </div>
-              </div>
-              
-              <div className="skill-categories">
-                {['Frontend', 'Backend', 'Database', 'Tools', 'DevOps', 'Cloud'].map(category => {
-                  const categorySkills = traineeData.skills.filter(s => s.category === category);
-                  const avgScore = categorySkills.length > 0 
-                    ? Math.round(categorySkills.reduce((sum, s) => sum + s.score, 0) / categorySkills.length)
-                    : 0;
-                  
-                  return (
-                    <div key={category} className="category-item">
-                      <span className="category-name">{category}</span>
-                      <div className="category-bar">
-                        <div className="bar-fill" style={{ width: `${avgScore}%` }}></div>
-                      </div>
-                      <span className="category-score">{avgScore}%</span>
+            <h3>Current Courses</h3>
+            {inProgressCourses.length > 0 ? (
+              <div className="current-courses-list">
+                {inProgressCourses.map(course => (
+                  <div key={course.id} className="course-item">
+                    <div className="course-header">
+                      <h4>{course.title}</h4>
+                      <span className="course-ta">TA: {course.taName}</span>
                     </div>
-                  );
-                })}
+                    <div className="course-progress">
+                      <div className="progress-info">
+                        <span className="progress-label">Progress:</span>
+                        <span className="progress-value">{course.progress}%</span>
+                      </div>
+                      <div className="progress-bar">
+                        <div className="progress-fill" style={{ width: `${course.progress}%` }}></div>
+                      </div>
+                    </div>
+                    <div className="course-details">
+                      <span className="detail-item">
+                        <Icons.Clock /> Started: {course.startDate}
+                      </span>
+                      <span className="detail-item">
+                        Due: {course.expectedCompletion}
+                      </span>
+                    </div>
+                    <div className="course-actions">
+                      <button 
+                        className="btn-continue"
+                        onClick={() => window.open(course.courseUrl, '_blank')}
+                      >
+                        <Icons.ExternalLink /> Continue Course
+                      </button>
+                      <button 
+                        className="btn-complete"
+                        onClick={() => {
+                          setSelectedCourseForCompletion(course);
+                          setShowCompletionModal(true);
+                        }}
+                      >
+                        <Icons.Upload /> Submit Completion
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
+            ) : (
+              <p className="no-courses">No active courses. Check TA Recommended Courses tab.</p>
+            )}
           </div>
 
           <div className="content-card">
-            <h3>Upcoming Deadlines</h3>
-            <div className="deadlines-list">
-              {traineeData.currentCourses.map(course => (
-                <div key={course.id} className="deadline-item">
-                  <div className="deadline-title">{course.title}</div>
-                  <div className="deadline-details">
-                    <span className="deadline-date">Due: {course.endDate}</span>
-                    <span className="deadline-progress">{course.progress}% complete</span>
-                  </div>
-                  <div className="progress-bar">
-                    <div className="progress-fill" style={{ width: `${course.progress}%` }}></div>
-                  </div>
+            <h3>Skill Overview</h3>
+            <div className="skills-summary">
+              <div className="skill-metrics">
+                <div className="metric">
+                  <span className="metric-label">Total Skills</span>
+                  <span className="metric-value">{totalSkills}</span>
                 </div>
-              ))}
+                <div className="metric">
+                  <span className="metric-label">Average Score</span>
+                  <span className="metric-value">{avgSkillScore}%</span>
+                </div>
+                <div className="metric">
+                  <span className="metric-label">Strengths</span>
+                  <span className="metric-value">{traineeData.strengths.length}</span>
+                </div>
+              </div>
+              
+              <div className="strengths-list">
+                <h4>Your Strengths:</h4>
+                <ul>
+                  {traineeData.strengths.map((strength, idx) => (
+                    <li key={idx}>✓ {strength}</li>
+                  ))}
+                </ul>
+              </div>
+              
+              <div className="improvement-list">
+                <h4>Areas to Improve:</h4>
+                <ul>
+                  {traineeData.areasToImprove.map((area, idx) => (
+                    <li key={idx}>⚠️ {area}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="goals-section">
-          <h3>My Goals</h3>
-          <div className="goals-grid">
-            {traineeData.goals.map(goal => (
-              <div key={goal.id} className="goal-card">
-                <div className="goal-header">
-                  <h4>{goal.title}</h4>
-                  <span className={`goal-status status-${goal.status}`}>
-                    {goal.status}
-                  </span>
+        <div className="completed-courses-section">
+          <h3>Recently Completed</h3>
+          <div className="completed-courses-grid">
+            {taRecommendedCourses
+              .filter(c => c.status === 'completed')
+              .slice(0, 3)
+              .map(course => (
+                <div key={course.id} className="completed-course-card">
+                  <div className="completed-course-header">
+                    <h4>{course.title}</h4>
+                    <span className="completion-status verified">
+                      <Icons.CheckCircle /> TA Verified
+                    </span>
+                  </div>
+                  <div className="completed-course-details">
+                    <span>Completed: {course.completionDate}</span>
+                    <span>TA: {course.taName}</span>
+                  </div>
+                  {course.taFeedback && (
+                    <div className="ta-feedback">
+                      <strong>TA Feedback:</strong> {course.taFeedback}
+                    </div>
+                  )}
+                  {course.screenshot && (
+                    <button className="btn-view-proof">
+                      <Icons.Eye /> View Screenshot
+                    </button>
+                  )}
                 </div>
-                <p className="goal-description">{goal.description}</p>
-                <div className="goal-progress">
-                  <div className="progress-info">
-                    <span className="progress-label">Progress:</span>
-                    <span className="progress-value">{goal.progress}%</span>
-                  </div>
-                  <div className="progress-bar">
-                    <div className="progress-fill" style={{ width: `${goal.progress}%` }}></div>
-                  </div>
-                  <div className="goal-deadline">
-                    Deadline: {goal.deadline}
-                  </div>
-                </div>
-              </div>
-            ))}
+              ))}
           </div>
         </div>
       </div>
     );
   };
 
-  const renderRecommendedCourses = () => (
-    <div className="courses-section">
+  const renderTARecommendedCourses = () => (
+    <div className="ta-courses-section">
       <div className="section-header">
-        <h2>Recommended Learning Path</h2>
-        <p className="section-subtitle">AI-powered course recommendations based on your skill gaps and career goals</p>
+        <h2>TA Recommended Courses</h2>
+        <p className="section-subtitle">
+          Courses recommended by your TA. Start learning and submit screenshots for completion.
+        </p>
+      </div>
+
+      <div className="courses-tabs">
+        <button className="tab-btn active">All Courses</button>
+        <button className="tab-btn">In Progress</button>
+        <button className="tab-btn">Pending</button>
+        <button className="tab-btn">Completed</button>
       </div>
 
       <div className="courses-grid">
-        {traineeData.recommendedCourses.map(course => (
+        {taRecommendedCourses.map(course => (
           <div key={course.id} className="course-card">
-            <div className="course-header">
+            <div className="course-card-header">
               <div className="course-title-section">
                 <h3>{course.title}</h3>
-                <span className={`priority-badge priority-${course.priority.toLowerCase()}`}>
-                  {course.priority} Priority
+                <span className={`status-badge status-${course.status}`}>
+                  {course.status === 'in_progress' ? 'In Progress' : 
+                   course.status === 'completed' ? 'Completed' : 'Pending Start'}
                 </span>
               </div>
-              <div className="course-match-score">
-                <span className="match-value">{course.matchScore}%</span>
-                <span className="match-label">Match</span>
+              <div className="course-ta-info">
+                <span className="ta-label">Recommended by:</span>
+                <span className="ta-name">{course.taName}</span>
+                <span className="ta-date">{course.dateRecommended}</span>
               </div>
             </div>
-            
-            <div className="course-provider">
-              <span className="provider-label">Provider:</span>
-              <span className="provider-name">{course.provider}</span>
+
+            <div className="course-description">
+              <h4>Description</h4>
+              <p>{course.description}</p>
             </div>
-            
-            <p className="course-description">{course.description}</p>
-            
+
             <div className="course-details">
               <div className="detail-row">
-                <span className="detail-label">Duration:</span>
-                <span className="detail-value">{course.duration}</span>
+                <span className="detail-label">Course URL:</span>
+                <a href={course.courseUrl} target="_blank" rel="noopener noreferrer" className="course-link">
+                  <Icons.ExternalLink /> Visit Course
+                </a>
               </div>
-              <div className="detail-row">
-                <span className="detail-label">Estimated Impact:</span>
-                <span className="detail-value">{course.estimatedImpact}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">Cost:</span>
-                <span className="detail-value">{course.cost}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">Recommended By:</span>
-                <span className="detail-value">{course.recommendedBy}</span>
-              </div>
+              
+              {course.notes && (
+                <div className="detail-row">
+                  <span className="detail-label">TA Notes:</span>
+                  <span className="detail-value">{course.notes}</span>
+                </div>
+              )}
+              
+              {course.startDate && (
+                <div className="detail-row">
+                  <span className="detail-label">Start Date:</span>
+                  <span className="detail-value">{course.startDate}</span>
+                </div>
+              )}
+              
+              {course.expectedCompletion && (
+                <div className="detail-row">
+                  <span className="detail-label">Expected Completion:</span>
+                  <span className="detail-value">{course.expectedCompletion}</span>
+                </div>
+              )}
             </div>
-            
-            <div className="course-skills">
-              <h4>Skills Covered:</h4>
-              <div className="skills-tags">
-                {course.skillsCovered.map(skill => (
-                  <span key={skill} className="skill-tag">{skill}</span>
-                ))}
+
+            {course.status === 'in_progress' && (
+              <div className="course-progress-section">
+                <div className="progress-info">
+                  <span className="progress-label">Your Progress:</span>
+                  <span className="progress-value">{course.progress}%</span>
+                </div>
+                <div className="progress-bar">
+                  <div className="progress-fill" style={{ width: `${course.progress}%` }}></div>
+                </div>
               </div>
-            </div>
-            
-            <div className="course-reason">
-              <h4>Why this course?</h4>
-              <p>{course.reason}</p>
-            </div>
-            
+            )}
+
+            {course.status === 'completed' && (
+              <div className="completion-info">
+                <div className="completion-details">
+                  <span className="detail-item">
+                    <Icons.CheckCircle /> Completed: {course.completionDate}
+                  </span>
+                  {course.screenshot && (
+                    <span className="detail-item">
+                      <Icons.Eye /> Screenshot Submitted
+                    </span>
+                  )}
+                </div>
+                {course.taFeedback && (
+                  <div className="ta-feedback-box">
+                    <h5>TA Feedback:</h5>
+                    <p>{course.taFeedback}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="course-actions">
-              <button 
-                className="btn-enroll"
-                onClick={() => handleEnrollCourse(course.id)}
-              >
-                Enroll Now
-              </button>
-              <button 
-                className="btn-preview"
-                onClick={() => window.open(course.externalUrl, '_blank')}
-              >
-                View Details
-              </button>
-              <button className="btn-save">
-                Save for Later
+              {course.status === 'pending' ? (
+                <button 
+                  className="btn-start-course"
+                  onClick={() => handleStartCourse(course.id)}
+                >
+                  <Icons.BookOpen /> Start Course
+                </button>
+              ) : course.status === 'in_progress' ? (
+                <>
+                  <button 
+                    className="btn-continue-course"
+                    onClick={() => window.open(course.courseUrl, '_blank')}
+                  >
+                    <Icons.ExternalLink /> Continue Learning
+                  </button>
+                  <button 
+                    className="btn-complete-course"
+                    onClick={() => {
+                      setSelectedCourseForCompletion(course);
+                      setShowCompletionModal(true);
+                    }}
+                  >
+                    <Icons.Upload /> Mark Complete
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button 
+                    className="btn-view-certificate"
+                    onClick={() => window.open(course.courseUrl, '_blank')}
+                  >
+                    <Icons.Eye /> View Certificate
+                  </button>
+                  {course.screenshot && (
+                    <button className="btn-view-screenshot">
+                      <Icons.Download /> View Screenshot
+                    </button>
+                  )}
+                </>
+              )}
+              
+              <button className="btn-contact-ta">
+                <Icons.MessageSquare /> Contact TA
               </button>
             </div>
           </div>
@@ -609,37 +622,202 @@ function DashboardTrainee({ userData, onLogout }) {
     </div>
   );
 
+  const renderUpskillingRequests = () => (
+    <div className="requests-section">
+      <div className="section-header">
+        <h2>Upskilling Requests</h2>
+        <p className="section-subtitle">
+          Request new courses, certifications, or workshops from your TA
+        </p>
+      </div>
+
+      <div className="request-form-card">
+        <h3>Submit New Request</h3>
+        <form onSubmit={handleRequestSubmit}>
+          <div className="form-row">
+            <div className="form-group">
+              <label>Request Type *</label>
+              <select
+                className="form-control"
+                value={newRequest.type}
+                onChange={(e) => setNewRequest({...newRequest, type: e.target.value})}
+                required
+              >
+                <option value="course">Course</option>
+                <option value="certification">Certification</option>
+                <option value="workshop">Workshop/Training</option>
+                <option value="conference">Conference</option>
+                <option value="tool">Software/Tool Access</option>
+              </select>
+            </div>
+            <div className="form-group">
+              <label>Urgency Level *</label>
+              <select
+                className="form-control"
+                value={newRequest.urgency}
+                onChange={(e) => setNewRequest({...newRequest, urgency: e.target.value})}
+                required
+              >
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label>Title/Name *</label>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="e.g., 'Advanced Docker Course', 'AWS Solutions Architect Certification'"
+              value={newRequest.title}
+              onChange={(e) => setNewRequest({...newRequest, title: e.target.value})}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Description *</label>
+            <textarea
+              className="form-control"
+              rows="3"
+              placeholder="Describe what you want to learn and what the course/certification includes..."
+              value={newRequest.description}
+              onChange={(e) => setNewRequest({...newRequest, description: e.target.value})}
+              required
+            ></textarea>
+          </div>
+
+          <div className="form-group">
+            <label>Justification/Business Need *</label>
+            <textarea
+              className="form-control"
+              rows="3"
+              placeholder="Explain why this is important for your role, career growth, or current projects..."
+              value={newRequest.justification}
+              onChange={(e) => setNewRequest({...newRequest, justification: e.target.value})}
+              required
+            ></textarea>
+          </div>
+
+          <div className="form-actions">
+            <button 
+              type="button" 
+              className="btn-secondary"
+              onClick={() => setNewRequest({
+                type: 'course',
+                title: '',
+                description: '',
+                justification: '',
+                urgency: 'medium'
+              })}
+            >
+              <Icons.XCircle /> Clear Form
+            </button>
+            <button type="submit" className="btn-primary">
+              <Icons.MessageSquare /> Submit to TA
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div className="requests-history">
+        <h3>Request History</h3>
+        <div className="requests-list">
+          {upskillingRequests.map(request => (
+            <div key={request.id} className="request-item">
+              <div className="request-header">
+                <div className="request-title-section">
+                  <h4>{request.title}</h4>
+                  <span className={`urgency-badge urgency-${request.urgency}`}>
+                    {request.urgency} priority
+                  </span>
+                  <span className={`status-badge status-${request.status}`}>
+                    {request.status}
+                  </span>
+                </div>
+                <div className="request-meta">
+                  <span className="request-type">{request.type}</span>
+                  <span className="request-date">Submitted: {request.dateSubmitted}</span>
+                </div>
+              </div>
+              
+              <div className="request-content">
+                <div className="request-description">
+                  <strong>Description:</strong> {request.description}
+                </div>
+                <div className="request-justification">
+                  <strong>Justification:</strong> {request.justification}
+                </div>
+              </div>
+              
+              {request.taResponse && (
+                <div className="ta-response">
+                  <div className="response-header">
+                    <Icons.MessageSquare />
+                    <span className="response-title">TA Response:</span>
+                    <span className="response-date">{request.responseDate}</span>
+                  </div>
+                  <p className="response-text">{request.taResponse}</p>
+                </div>
+              )}
+              
+              {request.status === 'approved' && (
+                <div className="request-actions">
+                  <button className="btn-start-learning">
+                    <Icons.BookOpen /> Start Learning
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
   const renderCertifications = () => (
     <div className="certifications-section">
       <div className="section-header">
-        <h2>My Certifications</h2>
-        <div className="certification-filters">
-          <button className="filter-btn active">All</button>
-          <button className="filter-btn">Completed</button>
-          <button className="filter-btn">In Progress</button>
-          <button className="filter-btn">Pending</button>
-        </div>
+        <h2>Certifications</h2>
+        <p className="section-subtitle">
+          View your certifications and submit screenshots for TA verification
+        </p>
+      </div>
+
+      <div className="certifications-tabs">
+        <button className="tab-btn active">All</button>
+        <button className="tab-btn">Completed</button>
+        <button className="tab-btn">In Progress</button>
+        <button className="tab-btn">Pending Verification</button>
       </div>
 
       <div className="certifications-grid">
-        {traineeData.certifications.map(cert => (
+        {certifications.map(cert => (
           <div key={cert.id} className="certification-card">
             <div className="cert-header">
               <div className="cert-title-section">
                 <h3>{cert.name}</h3>
                 <span className={`status-badge status-${cert.status}`}>
-                  {cert.status === 'completed' ? 'Completed' : 
-                   cert.status === 'in-progress' ? 'In Progress' : 'Pending'}
+                  {cert.status === 'completed' ? 'Completed' : 'In Progress'}
                 </span>
+                {cert.taVerified && (
+                  <span className="verification-badge">
+                    <Icons.CheckCircle /> TA Verified
+                  </span>
+                )}
               </div>
               <div className="cert-issuer">{cert.issuer}</div>
             </div>
-            
+
             <div className="cert-details">
-              <div className="detail-row">
-                <span className="detail-label">Date:</span>
-                <span className="detail-value">{cert.date}</span>
-              </div>
+              {cert.dateCompleted && (
+                <div className="detail-row">
+                  <span className="detail-label">Date Completed:</span>
+                  <span className="detail-value">{cert.dateCompleted}</span>
+                </div>
+              )}
               
               {cert.certificateId && (
                 <div className="detail-row">
@@ -666,182 +844,57 @@ function DashboardTrainee({ userData, onLogout }) {
                   <span className="detail-value">{cert.expectedCompletion}</span>
                 </div>
               )}
+              
+              {cert.taVerified && cert.verificationDate && (
+                <div className="detail-row">
+                  <span className="detail-label">Verified by TA:</span>
+                  <span className="detail-value">{cert.verificationDate}</span>
+                </div>
+              )}
             </div>
-            
-            <div className="cert-skills">
-              <h4>Skills Validated:</h4>
-              <div className="skills-tags">
-                {cert.skillsCovered.map(skill => (
-                  <span key={skill} className="skill-tag">{skill}</span>
-                ))}
-              </div>
-            </div>
-            
+
             <div className="cert-actions">
-              {cert.status === 'completed' && cert.credentialUrl && (
-                <button 
-                  className="btn-view-cert"
-                  onClick={() => window.open(cert.credentialUrl, '_blank')}
-                >
-                  View Certificate
-                </button>
+              {cert.status === 'completed' ? (
+                <>
+                  {cert.credentialUrl && (
+                    <button 
+                      className="btn-view-cert"
+                      onClick={() => window.open(cert.credentialUrl, '_blank')}
+                    >
+                      <Icons.Eye /> View Certificate
+                    </button>
+                  )}
+                  {cert.screenshot && (
+                    <button className="btn-view-screenshot">
+                      <Icons.Download /> View Screenshot
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  <button className="btn-submit-proof">
+                    <Icons.Upload /> Submit Completion Proof
+                  </button>
+                  <button className="btn-track-progress">
+                    <Icons.Edit /> Update Progress
+                  </button>
+                </>
               )}
-              
-              {cert.status === 'in-progress' && (
-                <button className="btn-continue">
-                  Continue Learning
-                </button>
-              )}
-              
-              {cert.status === 'pending' && (
-                <button className="btn-start">
-                  Start Preparation
-                </button>
-              )}
-              
-              <button className="btn-share">
-                Share
-              </button>
             </div>
           </div>
         ))}
       </div>
-    </div>
-  );
 
-  const renderRequests = () => (
-    <div className="requests-section">
-      <div className="section-header">
-        <h2>Upskilling Requests</h2>
-        <p className="section-subtitle">Request new courses, certifications, or skill development opportunities</p>
+      <div className="certification-instructions">
+        <h3>How to Submit Certification Completion</h3>
+        <ol>
+          <li>Complete the certification exam/course</li>
+          <li>Take a screenshot of your completion certificate</li>
+          <li>Click "Submit Completion Proof" on the certification card</li>
+          <li>Upload the screenshot and fill in completion details</li>
+          <li>Your TA will verify and mark it as completed</li>
+        </ol>
       </div>
-
-      <div className="request-form-card">
-        <h3>Submit New Request</h3>
-        <form onSubmit={handleRequestSubmit}>
-          <div className="form-row">
-            <div className="form-group">
-              <label>Request Type *</label>
-              <select
-                className="form-control"
-                value={newRequest.type}
-                onChange={(e) => setNewRequest({...newRequest, type: e.target.value})}
-                required
-              >
-                <option value="course">New Course</option>
-                <option value="certification">Certification</option>
-                <option value="workshop">Workshop/Training</option>
-                <option value="tool">Software/Tool Access</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <label>Urgency Level *</label>
-              <select
-                className="form-control"
-                value={newRequest.urgency}
-                onChange={(e) => setNewRequest({...newRequest, urgency: e.target.value})}
-                required
-              >
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-                <option value="critical">Critical</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="form-group">
-            <label>Title/Name of Request *</label>
-            <input
-              type="text"
-              className="form-control"
-              placeholder="e.g., Advanced Docker Course, AWS Certification, etc."
-              value={newRequest.title}
-              onChange={(e) => setNewRequest({...newRequest, title: e.target.value})}
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label>Description *</label>
-            <textarea
-              className="form-control"
-              rows="3"
-              placeholder="Describe what you want to learn or achieve..."
-              value={newRequest.description}
-              onChange={(e) => setNewRequest({...newRequest, description: e.target.value})}
-              required
-            ></textarea>
-          </div>
-
-          <div className="form-group">
-            <label>Justification/Business Need *</label>
-            <textarea
-              className="form-control"
-              rows="3"
-              placeholder="Explain why this is important for your role/career development..."
-              value={newRequest.justification}
-              onChange={(e) => setNewRequest({...newRequest, justification: e.target.value})}
-              required
-            ></textarea>
-          </div>
-
-          <div className="form-actions">
-            <button type="reset" className="btn-secondary" onClick={() => setNewRequest({
-              type: 'course',
-              title: '',
-              description: '',
-              justification: '',
-              urgency: 'medium'
-            })}>
-              Clear Form
-            </button>
-            <button type="submit" className="btn-primary">
-              Submit Request
-            </button>
-          </div>
-        </form>
-      </div>
-
-      {requests.length > 0 && (
-        <div className="request-history">
-          <h3>Request History</h3>
-          <div className="requests-list">
-            {requests.map(request => (
-              <div key={request.id} className="request-item">
-                <div className="request-header">
-                  <div className="request-title-section">
-                    <h4>{request.title}</h4>
-                    <span className={`urgency-badge urgency-${request.urgency}`}>
-                      {request.urgency}
-                    </span>
-                  </div>
-                  <div className="request-meta">
-                    <span className="request-type">{request.type}</span>
-                    <span className="request-date">{request.date}</span>
-                  </div>
-                </div>
-                
-                <div className="request-content">
-                  <p><strong>Description:</strong> {request.description}</p>
-                  <p><strong>Justification:</strong> {request.justification}</p>
-                </div>
-                
-                <div className="request-footer">
-                  <span className={`status-badge status-${request.status}`}>
-                    {request.status}
-                  </span>
-                  <div className="request-actions">
-                    <button className="btn-view">View Details</button>
-                    <button className="btn-edit">Edit</button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 
@@ -850,12 +903,11 @@ function DashboardTrainee({ userData, onLogout }) {
       <div className="section-header">
         <h2>My Profile</h2>
         <button className="btn-primary">
-          Edit Profile
+          <Icons.Edit /> Edit Profile
         </button>
       </div>
 
       <div className="profile-grid">
-        {/* Personal Information */}
         <div className="profile-card">
           <h3>Personal Information</h3>
           <div className="info-grid">
@@ -868,245 +920,212 @@ function DashboardTrainee({ userData, onLogout }) {
               <span className="info-value">{traineeData.email}</span>
             </div>
             <div className="info-item">
-              <span className="info-label">Phone:</span>
-              <span className="info-value">{traineeData.phone}</span>
-            </div>
-            <div className="info-item">
-              <span className="info-label">Location:</span>
-              <span className="info-value">{traineeData.location}</span>
+              <span className="info-label">Current Role:</span>
+              <span className="info-value">{traineeData.currentRole}</span>
             </div>
             <div className="info-item">
               <span className="info-label">Department:</span>
               <span className="info-value">{traineeData.department}</span>
             </div>
             <div className="info-item">
-              <span className="info-label">Current Role:</span>
-              <span className="info-value">{traineeData.currentRole}</span>
+              <span className="info-label">Team Lead:</span>
+              <span className="info-value">{traineeData.teamLead}</span>
+            </div>
+            <div className="info-item">
+              <span className="info-label">Team Lead Email:</span>
+              <span className="info-value">{traineeData.teamLeadEmail}</span>
             </div>
           </div>
         </div>
 
-        {/* Education */}
         <div className="profile-card">
-          <h3>Education</h3>
-          {traineeData.education.map((edu, index) => (
-            <div key={index} className="education-item">
-              <h4>{edu.degree}</h4>
-              <div className="education-details">
-                <span className="institution">{edu.university || edu.school}</span>
-                <span className="graduation-year">{edu.graduationYear}</span>
-                {edu.gpa && <span className="gpa">GPA: {edu.gpa}</span>}
-                {edu.honors && <span className="honors">{edu.honors}</span>}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Experience */}
-        <div className="profile-card">
-          <h3>Work Experience</h3>
-          {traineeData.experience.map((exp, index) => (
-            <div key={index} className="experience-item">
-              <div className="experience-header">
-                <h4>{exp.role}</h4>
-                <span className="company">{exp.company}</span>
-                <span className="duration">{exp.duration}</span>
-              </div>
-              <ul className="responsibilities">
-                {exp.responsibilities.map((resp, i) => (
-                  <li key={i}>{resp}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Resume */}
-        <div className="profile-card">
-          <h3>Resume</h3>
-          <div className="resume-info">
-            <div className="resume-details">
-              <div className="detail-row">
-                <span className="detail-label">File Name:</span>
-                <span className="detail-value">{traineeData.resume.fileName}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">Uploaded:</span>
-                <span className="detail-value">{traineeData.resume.uploadDate}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">File Size:</span>
-                <span className="detail-value">{traineeData.resume.fileSize}</span>
-              </div>
-            </div>
-            <div className="resume-actions">
-              <button className="btn-download">Download Resume</button>
-              <button className="btn-upload">Upload New</button>
-              <button className="btn-preview">Preview</button>
-            </div>
-          </div>
-        </div>
-
-        {/* Team Lead Info */}
-        <div className="profile-card">
-          <h3>Team Lead Information</h3>
-          <div className="team-lead-info">
-            <div className="team-lead-details">
-              <div className="detail-row">
-                <span className="detail-label">Name:</span>
-                <span className="detail-value">{traineeData.teamLead.name}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">Email:</span>
-                <span className="detail-value">{traineeData.teamLead.email}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">Phone:</span>
-                <span className="detail-value">{traineeData.teamLead.phone}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">Department:</span>
-                <span className="detail-value">{traineeData.teamLead.department}</span>
-              </div>
-              <div className="detail-row">
-                <span className="detail-label">Next Meeting:</span>
-                <span className="detail-value">{traineeData.teamLead.nextMeeting}</span>
-              </div>
-            </div>
-            <div className="team-lead-actions">
-              <button className="btn-contact">Send Message</button>
-              <button className="btn-schedule">Schedule Meeting</button>
-            </div>
-          </div>
-        </div>
-
-        {/* Performance Metrics */}
-        <div className="profile-card">
-          <h3>Performance Metrics</h3>
-          <div className="performance-metrics">
-            {Object.entries(traineeData.performance).map(([key, value]) => (
-              <div key={key} className="metric-item">
-                <span className="metric-label">
-                  {key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1')}:
-                </span>
-                <div className="metric-value">
-                  {typeof value === 'number' ? `${value}%` : value}
+          <h3>Skills Summary</h3>
+          <div className="skills-chart">
+            {traineeData.skills.map(skill => (
+              <div key={skill.name} className="skill-row">
+                <div className="skill-info">
+                  <span className="skill-name">{skill.name}</span>
+                  <span className="skill-category">{skill.category}</span>
+                </div>
+                <div className="skill-progress">
+                  <div className="progress-bar">
+                    <div className="progress-fill" style={{ width: `${skill.score}%` }}></div>
+                  </div>
+                  <span className="skill-score">{skill.score}%</span>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        <div className="profile-card">
+          <h3>Current Statistics</h3>
+          <div className="stats-grid">
+            <div className="stat-card">
+              <div className="stat-value">
+                {taRecommendedCourses.filter(c => c.status === 'in_progress').length}
+              </div>
+              <div className="stat-label">Active Courses</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-value">
+                {taRecommendedCourses.filter(c => c.status === 'completed').length}
+              </div>
+              <div className="stat-label">Completed Courses</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-value">
+                {certifications.filter(c => c.status === 'completed').length}
+              </div>
+              <div className="stat-label">Certifications</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-value">
+                {upskillingRequests.filter(r => r.status === 'approved').length}
+              </div>
+              <div className="stat-label">Approved Requests</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="profile-card">
+          <h3>TA Communication</h3>
+          <div className="ta-communication">
+            <div className="ta-info">
+              <h4>Your Team Lead</h4>
+              <p><strong>{traineeData.teamLead}</strong></p>
+              <p>Email: {traineeData.teamLeadEmail}</p>
+              <p>Available for questions about courses, certifications, and requests</p>
+            </div>
+            <div className="communication-actions">
+              <button className="btn-contact-ta">
+                <Icons.MessageSquare /> Send Message
+              </button>
+              <button className="btn-request-meeting">
+                <Icons.Users /> Request Meeting
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   );
 
-  const renderSkillsAnalysis = () => (
-    <div className="skills-section">
-      <div className="section-header">
-        <h2>Skills Analysis</h2>
-        <div className="skill-filters">
-          <button className="filter-btn active">All Skills</button>
-          <button className="filter-btn">Strengths</button>
-          <button className="filter-btn">Areas to Improve</button>
-          <button className="filter-btn">By Category</button>
-        </div>
-      </div>
+  const renderCompletionModal = () => {
+    if (!selectedCourseForCompletion) return null;
 
-      <div className="skills-summary-card">
-        <div className="summary-header">
-          <h3>Skill Overview</h3>
-          <div className="summary-stats">
-            <div className="stat">
-              <span className="stat-label">Total Skills:</span>
-              <span className="stat-value">{traineeData.skills.length}</span>
+    return (
+      <div className="modal-overlay" onClick={() => setShowCompletionModal(false)}>
+        <div className="modal-content modal-sm" onClick={e => e.stopPropagation()}>
+          <div className="modal-header">
+            <h2>Submit Course Completion</h2>
+            <button className="modal-close" onClick={() => setShowCompletionModal(false)}>×</button>
+          </div>
+          
+          <div className="modal-body">
+            <div className="course-info">
+              <h4>{selectedCourseForCompletion.title}</h4>
+              <p>TA: {selectedCourseForCompletion.taName}</p>
             </div>
-            <div className="stat">
-              <span className="stat-label">Strengths:</span>
-              <span className="stat-value">{traineeData.skills.filter(s => s.isStrength).length}</span>
+
+            <div className="form-group">
+              <label>Upload Completion Proof (Screenshot)*</label>
+              <div 
+                className="upload-area"
+                onClick={() => document.getElementById('screenshot-upload').click()}
+              >
+                <Icons.Upload />
+                <div className="upload-text">
+                  <p>Click to upload screenshot</p>
+                  <p className="upload-hint">PNG, JPG up to 5MB</p>
+                </div>
+                <input 
+                  type="file" 
+                  id="screenshot-upload"
+                  accept="image/*"
+                  className="file-input"
+                  onChange={(e) => {
+                    if (e.target.files[0]) {
+                      setScreenshotFile(e.target.files[0]);
+                    }
+                  }}
+                />
+              </div>
+              {screenshotFile && (
+                <div className="file-preview">
+                  <span className="file-name">{screenshotFile.name}</span>
+                  <button 
+                    className="btn-remove"
+                    onClick={() => setScreenshotFile(null)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              )}
             </div>
-            <div className="stat">
-              <span className="stat-label">Avg Score:</span>
-              <span className="stat-value">
-                {Math.round(traineeData.skills.reduce((sum, s) => sum + s.score, 0) / traineeData.skills.length)}%
-              </span>
+
+            <div className="form-group">
+              <label>Completion Date</label>
+              <input 
+                type="date" 
+                className="form-input"
+                defaultValue={new Date().toISOString().split('T')[0]}
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Final Score/Grade (if applicable)</label>
+              <input 
+                type="text" 
+                className="form-input"
+                placeholder="e.g., 95%, A, Pass"
+              />
+            </div>
+
+            <div className="form-group">
+              <label>Additional Notes for TA</label>
+              <textarea 
+                className="form-textarea" 
+                placeholder="Any notes about your completion, difficulties faced, or key learnings..."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div className="important-note">
+              <strong>Important:</strong> Your TA will verify the screenshot before marking the course as completed. 
+              Ensure the screenshot clearly shows your name, course name, and completion status.
             </div>
           </div>
-        </div>
-
-        <div className="skills-grid">
-          {traineeData.skills.map(skill => (
-            <div key={skill.name} className="skill-card">
-              <div className="skill-header">
-                <h4>{skill.name}</h4>
-                <span className={`strength-indicator ${skill.isStrength ? 'strength' : 'weakness'}`}>
-                  {skill.isStrength ? 'Strength' : 'Needs Improvement'}
-                </span>
-              </div>
-              <div className="skill-category">{skill.category}</div>
-              <div className="skill-score">
-                <span className="score-value">{skill.score}%</span>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: `${skill.score}%` }}></div>
-                </div>
-              </div>
-              <div className="skill-actions">
-                <button className="btn-improve">Improve</button>
-                <button className="btn-certify">Get Certified</button>
-              </div>
-            </div>
-          ))}
+          
+          <div className="modal-actions">
+            <button 
+              className="btn-primary"
+              onClick={() => handleCourseCompletion(selectedCourseForCompletion.id)}
+              disabled={!screenshotFile}
+            >
+              <Icons.Upload /> Submit for TA Verification
+            </button>
+            <button 
+              className="btn-secondary"
+              onClick={() => setShowCompletionModal(false)}
+            >
+              Cancel
+            </button>
+          </div>
         </div>
       </div>
-
-      <div className="strengths-weaknesses">
-        <div className="strengths-card">
-          <h3>Strengths</h3>
-          <ul className="strengths-list">
-            {traineeData.strengths.map((strength, index) => (
-              <li key={index}>{strength}</li>
-            ))}
-          </ul>
-        </div>
-        
-        <div className="weaknesses-card">
-          <h3>Areas for Improvement</h3>
-          <ul className="weaknesses-list">
-            {traineeData.weaknesses.map((weakness, index) => (
-              <li key={index}>{weakness}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </div>
-  );
+    );
+  };
 
   const sidebarItems = [
-    { id: 'progress', label: 'Progress Dashboard', icon: '📊' },
-    { id: 'skills', label: 'Skills Analysis', icon: '🎯' },
-    { id: 'courses', label: 'Recommended Courses', icon: '📚' },
-    { id: 'certifications', label: 'Certifications', icon: '✅' },
-    { id: 'requests', label: 'Request Upskilling', icon: '➕' },
-    { id: 'profile', label: 'My Profile', icon: '👤' },
+    { id: 'progress', label: 'Progress Dashboard', icon: <Icons.BarChart /> },
+    { id: 'ta-courses', label: 'TA Recommended Courses', icon: <Icons.BookOpen />, 
+      badge: taRecommendedCourses.filter(c => c.status === 'pending').length },
+    { id: 'upskilling', label: 'Request Upskilling', icon: <Icons.MessageSquare />,
+      badge: upskillingRequests.filter(r => r.status === 'pending').length },
+    { id: 'certifications', label: 'Certifications', icon: <Icons.Award /> },
+    { id: 'profile', label: 'My Profile', icon: <Icons.User /> },
   ];
-
-  const renderContent = () => {
-    switch (activeTab) {
-      case 'progress':
-        return renderProgressDashboard();
-      case 'skills':
-        return renderSkillsAnalysis();
-      case 'courses':
-        return renderRecommendedCourses();
-      case 'certifications':
-        return renderCertifications();
-      case 'requests':
-        return renderRequests();
-      case 'profile':
-        return renderProfile();
-      default:
-        return renderProgressDashboard();
-    }
-  };
 
   return (
     <div className="dashboard">
@@ -1114,7 +1133,8 @@ function DashboardTrainee({ userData, onLogout }) {
         .dashboard {
           display: flex;
           min-height: 100vh;
-          background: #f5f7fa;
+          background: #f8fafc;
+          font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
         }
         
         .main-content {
@@ -1129,47 +1149,59 @@ function DashboardTrainee({ userData, onLogout }) {
           align-items: center;
           margin-bottom: 30px;
           padding-bottom: 20px;
-          border-bottom: 1px solid #e5e7eb;
+          border-bottom: 1px solid #e2e8f0;
         }
         
         .header-title h1 {
           font-size: 28px;
-          color: #111827;
+          color: #1a202c;
           margin-bottom: 8px;
+          font-weight: 700;
         }
         
         .header-subtitle {
-          color: #6b7280;
+          color: #718096;
           font-size: 14px;
         }
         
         .btn-primary {
+          padding: 10px 20px;
           background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
           color: white;
-          padding: 12px 24px;
           border: none;
           border-radius: 8px;
+          font-size: 14px;
           font-weight: 600;
           cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
         }
         
         .btn-secondary {
+          padding: 10px 20px;
           background: white;
-          color: #374151;
-          padding: 12px 24px;
-          border: 1px solid #d1d5db;
+          color: #4a5568;
+          border: 1px solid #e2e8f0;
           border-radius: 8px;
+          font-size: 14px;
           font-weight: 600;
           cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
         }
         
-        /* Progress Dashboard Styles */
+        /* Progress Dashboard */
         .overview-card {
           background: white;
           border-radius: 12px;
           padding: 30px;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
           margin-bottom: 30px;
+          border: 1px solid #e2e8f0;
         }
         
         .overview-header {
@@ -1181,13 +1213,13 @@ function DashboardTrainee({ userData, onLogout }) {
         
         .welcome-message h2 {
           font-size: 24px;
-          color: #111827;
-          margin-bottom: 4px;
+          color: #2d3748;
+          margin-bottom: 8px;
           font-weight: 600;
         }
         
         .welcome-message p {
-          color: #6b7280;
+          color: #718096;
           font-size: 16px;
         }
         
@@ -1199,6 +1231,7 @@ function DashboardTrainee({ userData, onLogout }) {
           padding: 16px 24px;
           border-radius: 12px;
           color: white;
+          min-width: 120px;
         }
         
         .badge-text {
@@ -1223,14 +1256,14 @@ function DashboardTrainee({ userData, onLogout }) {
           align-items: center;
           gap: 16px;
           padding: 20px;
-          background: #f9fafb;
+          background: #f7fafc;
           border-radius: 8px;
+          border: 1px solid #e2e8f0;
         }
         
         .stat-icon {
-          font-size: 24px;
-          width: 50px;
-          height: 50px;
+          width: 40px;
+          height: 40px;
           background: white;
           border-radius: 8px;
           display: flex;
@@ -1241,7 +1274,7 @@ function DashboardTrainee({ userData, onLogout }) {
         
         .stat-content h3 {
           font-size: 14px;
-          color: #6b7280;
+          color: #718096;
           margin-bottom: 4px;
           font-weight: 500;
         }
@@ -1249,13 +1282,13 @@ function DashboardTrainee({ userData, onLogout }) {
         .stat-value {
           font-size: 20px;
           font-weight: 700;
-          color: #111827;
+          color: #2d3748;
           margin-bottom: 2px;
         }
         
         .stat-desc {
           font-size: 12px;
-          color: #9ca3af;
+          color: #a0aec0;
         }
         
         .content-grid {
@@ -1265,257 +1298,40 @@ function DashboardTrainee({ userData, onLogout }) {
           margin-bottom: 30px;
         }
         
+        @media (max-width: 768px) {
+          .content-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        
         .content-card {
           background: white;
-          padding: 24px;
           border-radius: 12px;
+          padding: 24px;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e2e8f0;
         }
         
         .content-card h3 {
           font-size: 18px;
-          color: #111827;
+          color: #2d3748;
           margin-bottom: 20px;
           font-weight: 600;
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 12px;
         }
         
-        .skills-summary {
+        .current-courses-list {
           display: flex;
           flex-direction: column;
           gap: 20px;
         }
         
-        .skill-metrics {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 16px;
-        }
-        
-        .metric {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          padding: 16px;
-          background: #f9fafb;
-          border-radius: 8px;
-        }
-        
-        .metric-label {
-          font-size: 12px;
-          color: #6b7280;
-          margin-bottom: 4px;
-        }
-        
-        .metric-value {
-          font-size: 20px;
-          font-weight: 700;
-          color: #111827;
-        }
-        
-        .skill-categories {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-        
-        .category-item {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-        
-        .category-name {
-          width: 100px;
-          font-size: 14px;
-          color: #374151;
-          font-weight: 500;
-        }
-        
-        .category-bar {
-          flex: 1;
-          height: 8px;
-          background: #e5e7eb;
-          border-radius: 4px;
-          overflow: hidden;
-        }
-        
-        .bar-fill {
-          height: 100%;
-          background: linear-gradient(90deg, #667eea, #764ba2);
-          border-radius: 4px;
-        }
-        
-        .category-score {
-          width: 50px;
-          text-align: right;
-          font-size: 14px;
-          font-weight: 600;
-          color: #111827;
-        }
-        
-        .deadlines-list {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-        
-        .deadline-item {
-          padding: 16px;
-          background: #f9fafb;
-          border-radius: 8px;
-        }
-        
-        .deadline-title {
-          font-weight: 600;
-          color: #111827;
-          margin-bottom: 8px;
-        }
-        
-        .deadline-details {
-          display: flex;
-          justify-content: space-between;
-          font-size: 12px;
-          color: #6b7280;
-          margin-bottom: 12px;
-        }
-        
-        .progress-bar {
-          height: 6px;
-          background: #e5e7eb;
-          border-radius: 3px;
-          overflow: hidden;
-        }
-        
-        .progress-fill {
-          height: 100%;
-          background: linear-gradient(90deg, #10b981, #34d399);
-          border-radius: 3px;
-        }
-        
-        .goals-section {
-          background: white;
-          border-radius: 12px;
-          padding: 30px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-        
-        .goals-section h3 {
-          font-size: 20px;
-          color: #111827;
-          margin-bottom: 24px;
-          font-weight: 600;
-        }
-        
-        .goals-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-          gap: 24px;
-        }
-        
-        .goal-card {
+        .course-item {
           padding: 20px;
-          background: #f9fafb;
+          background: #f7fafc;
           border-radius: 8px;
-          border-left: 4px solid #667eea;
-        }
-        
-        .goal-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 12px;
-        }
-        
-        .goal-header h4 {
-          font-size: 16px;
-          color: #111827;
-          font-weight: 600;
-        }
-        
-        .goal-status {
-          padding: 4px 12px;
-          border-radius: 20px;
-          font-size: 12px;
-          font-weight: 600;
-        }
-        
-        .status-in-progress {
-          background: #fef3c7;
-          color: #92400e;
-        }
-        
-        .status-pending {
-          background: #e5e7eb;
-          color: #6b7280;
-        }
-        
-        .goal-description {
-          color: #6b7280;
-          margin-bottom: 16px;
-          font-size: 14px;
-        }
-        
-        .goal-progress {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
-        
-        .progress-info {
-          display: flex;
-          justify-content: space-between;
-          font-size: 12px;
-          color: #6b7280;
-        }
-        
-        .progress-value {
-          font-weight: 600;
-          color: #111827;
-        }
-        
-        .goal-deadline {
-          font-size: 12px;
-          color: #6b7280;
-        }
-        
-        /* Recommended Courses Styles */
-        .courses-section {
-          display: flex;
-          flex-direction: column;
-          gap: 30px;
-        }
-        
-        .section-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 24px;
-        }
-        
-        .section-header h2 {
-          font-size: 24px;
-          color: #111827;
-          font-weight: 600;
-        }
-        
-        .section-subtitle {
-          color: #6b7280;
-          margin-top: 8px;
-          font-size: 14px;
-        }
-        
-        .courses-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-          gap: 24px;
-        }
-        
-        .course-card {
-          background: white;
-          border-radius: 12px;
-          padding: 24px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-          border-top: 4px solid #667eea;
+          border: 1px solid #e2e8f0;
         }
         
         .course-header {
@@ -1525,131 +1341,474 @@ function DashboardTrainee({ userData, onLogout }) {
           margin-bottom: 16px;
         }
         
+        .course-header h4 {
+          font-size: 16px;
+          color: #2d3748;
+          font-weight: 600;
+          flex: 1;
+        }
+        
+        .course-ta {
+          font-size: 12px;
+          color: #718096;
+          background: #ebf8ff;
+          padding: 4px 8px;
+          border-radius: 4px;
+        }
+        
+        .course-progress {
+          margin-bottom: 16px;
+        }
+        
+        .progress-info {
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 8px;
+          font-size: 14px;
+        }
+        
+        .progress-label {
+          color: #718096;
+        }
+        
+        .progress-value {
+          font-weight: 600;
+          color: #2d3748;
+        }
+        
+        .progress-bar {
+          height: 6px;
+          background: #e2e8f0;
+          border-radius: 3px;
+          overflow: hidden;
+        }
+        
+        .progress-fill {
+          height: 100%;
+          background: linear-gradient(90deg, #4299e1, #667eea);
+          border-radius: 3px;
+        }
+        
+        .course-details {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 20px;
+          font-size: 14px;
+          color: #718096;
+        }
+        
+        .detail-item {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+        
+        .course-actions {
+          display: flex;
+          gap: 12px;
+        }
+        
+        .btn-continue, .btn-complete {
+          flex: 1;
+          padding: 10px;
+          border: none;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+        }
+        
+        .btn-continue {
+          background: #ebf8ff;
+          color: #3182ce;
+          border: 1px solid #bee3f8;
+        }
+        
+        .btn-complete {
+          background: #c6f6d5;
+          color: #22543d;
+          border: 1px solid #9ae6b4;
+        }
+        
+        .no-courses {
+          text-align: center;
+          color: #a0aec0;
+          padding: 40px 20px;
+          font-style: italic;
+        }
+        
+        .skills-summary {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+        }
+        
+        .skill-metrics {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+        
+        .metric {
+          text-align: center;
+          padding: 16px;
+          background: #f7fafc;
+          border-radius: 8px;
+          border: 1px solid #e2e8f0;
+        }
+        
+        .metric-label {
+          display: block;
+          font-size: 12px;
+          color: #718096;
+          margin-bottom: 4px;
+          font-weight: 500;
+        }
+        
+        .metric-value {
+          font-size: 20px;
+          font-weight: 700;
+          color: #2d3748;
+        }
+        
+        .strengths-list, .improvement-list {
+          padding: 16px;
+          background: #f7fafc;
+          border-radius: 8px;
+          border: 1px solid #e2e8f0;
+        }
+        
+        .strengths-list h4, .improvement-list h4 {
+          font-size: 14px;
+          color: #2d3748;
+          margin-bottom: 12px;
+          font-weight: 600;
+        }
+        
+        .strengths-list ul, .improvement-list ul {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+        
+        .strengths-list li {
+          color: #22543d;
+          margin-bottom: 8px;
+          font-size: 14px;
+        }
+        
+        .improvement-list li {
+          color: #c53030;
+          margin-bottom: 8px;
+          font-size: 14px;
+        }
+        
+        .completed-courses-section {
+          background: white;
+          border-radius: 12px;
+          padding: 30px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e2e8f0;
+        }
+        
+        .completed-courses-section h3 {
+          font-size: 18px;
+          color: #2d3748;
+          margin-bottom: 24px;
+          font-weight: 600;
+        }
+        
+        .completed-courses-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 20px;
+        }
+        
+        .completed-course-card {
+          padding: 20px;
+          background: #f0fff4;
+          border-radius: 8px;
+          border: 1px solid #c6f6d5;
+        }
+        
+        .completed-course-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 12px;
+        }
+        
+        .completed-course-header h4 {
+          font-size: 16px;
+          color: #22543d;
+          font-weight: 600;
+          flex: 1;
+        }
+        
+        .completion-status {
+          font-size: 12px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+        
+        .completion-status.verified {
+          color: #22543d;
+        }
+        
+        .completed-course-details {
+          display: flex;
+          justify-content: space-between;
+          font-size: 14px;
+          color: #718096;
+          margin-bottom: 12px;
+        }
+        
+        .ta-feedback {
+          font-size: 14px;
+          color: #4a5568;
+          margin-bottom: 16px;
+          padding: 12px;
+          background: white;
+          border-radius: 6px;
+          border: 1px solid #e2e8f0;
+        }
+        
+        .btn-view-proof {
+          width: 100%;
+          padding: 10px;
+          background: #ebf8ff;
+          color: #3182ce;
+          border: 1px solid #bee3f8;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+        }
+        
+        /* TA Recommended Courses */
+        .section-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 30px;
+        }
+        
+        .section-header h2 {
+          font-size: 24px;
+          color: #2d3748;
+          font-weight: 600;
+          margin-bottom: 8px;
+        }
+        
+        .section-subtitle {
+          color: #718096;
+          font-size: 14px;
+          max-width: 600px;
+        }
+        
+        .courses-tabs {
+          display: flex;
+          gap: 8px;
+          margin-bottom: 30px;
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 8px;
+        }
+        
+        .tab-btn {
+          padding: 10px 20px;
+          background: none;
+          border: none;
+          border-bottom: 3px solid transparent;
+          font-size: 14px;
+          font-weight: 600;
+          color: #718096;
+          cursor: pointer;
+        }
+        
+        .tab-btn.active {
+          color: #4299e1;
+          border-bottom-color: #4299e1;
+        }
+        
+        .courses-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+          gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+          .courses-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+        
+        .course-card {
+          background: white;
+          border-radius: 12px;
+          padding: 24px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e2e8f0;
+          border-top: 4px solid #4299e1;
+        }
+        
+        .course-card-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 20px;
+        }
+        
         .course-title-section {
           flex: 1;
         }
         
         .course-title-section h3 {
           font-size: 18px;
-          color: #111827;
+          color: #2d3748;
           margin-bottom: 8px;
           font-weight: 600;
         }
         
-        .priority-badge {
-          padding: 4px 12px;
+        .status-badge {
+          padding: 6px 12px;
           border-radius: 20px;
           font-size: 12px;
           font-weight: 600;
+          display: inline-block;
         }
         
-        .priority-high {
-          background: #fee2e2;
-          color: #991b1b;
+        .status-pending {
+          background: #feebc8;
+          color: #744210;
+          border: 1px solid #fbd38d;
         }
         
-        .priority-medium {
-          background: #fef3c7;
-          color: #92400e;
+        .status-in_progress {
+          background: #bee3f8;
+          color: #2c5282;
+          border: 1px solid #90cdf4;
         }
         
-        .priority-low {
-          background: #d1fae5;
-          color: #065f46;
+        .status-completed {
+          background: #c6f6d5;
+          color: #22543d;
+          border: 1px solid #9ae6b4;
         }
         
-        .course-match-score {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          padding: 8px 12px;
-          background: #d1fae5;
-          border-radius: 8px;
-          color: #065f46;
-        }
-        
-        .match-value {
-          font-size: 18px;
-          font-weight: 700;
-        }
-        
-        .match-label {
-          font-size: 12px;
-        }
-        
-        .course-provider {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 16px;
-        }
-        
-        .provider-label {
-          font-size: 12px;
-          color: #6b7280;
-        }
-        
-        .provider-name {
+        .course-ta-info {
+          text-align: right;
           font-size: 14px;
+        }
+        
+        .ta-label {
+          display: block;
+          color: #718096;
+          font-size: 12px;
+        }
+        
+        .ta-name {
           font-weight: 600;
-          color: #111827;
+          color: #2d3748;
+        }
+        
+        .ta-date {
+          display: block;
+          font-size: 12px;
+          color: #a0aec0;
         }
         
         .course-description {
-          color: #6b7280;
           margin-bottom: 20px;
+        }
+        
+        .course-description h4 {
+          font-size: 14px;
+          color: #4a5568;
+          margin-bottom: 8px;
+          font-weight: 600;
+        }
+        
+        .course-description p {
+          color: #718096;
+          font-size: 14px;
           line-height: 1.6;
         }
         
         .course-details {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
           margin-bottom: 20px;
         }
         
         .detail-row {
           display: flex;
           justify-content: space-between;
+          align-items: center;
+          margin-bottom: 12px;
+          font-size: 14px;
         }
         
         .detail-label {
-          font-size: 12px;
-          color: #6b7280;
+          color: #4a5568;
+          font-weight: 500;
         }
         
         .detail-value {
-          font-size: 14px;
-          color: #111827;
+          color: #2d3748;
+        }
+        
+        .course-link {
+          color: #4299e1;
+          text-decoration: none;
           font-weight: 500;
-        }
-        
-        .course-skills h4 {
-          font-size: 14px;
-          color: #374151;
-          margin-bottom: 8px;
-          font-weight: 600;
-        }
-        
-        .skills-tags {
           display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
+          align-items: center;
+          gap: 4px;
+        }
+        
+        .course-progress-section {
           margin-bottom: 20px;
         }
         
-        .skill-tag {
-          padding: 4px 12px;
-          background: #e0e7ff;
-          color: #3730a3;
-          border-radius: 20px;
-          font-size: 12px;
-          font-weight: 500;
+        .completion-info {
+          padding: 16px;
+          background: #f0fff4;
+          border-radius: 8px;
+          margin-bottom: 20px;
+          border: 1px solid #c6f6d5;
         }
         
-        .course-reason h4 {
+        .completion-details {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 12px;
           font-size: 14px;
-          color: #374151;
+        }
+        
+        .detail-item {
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        }
+        
+        .ta-feedback-box {
+          padding: 12px;
+          background: white;
+          border-radius: 6px;
+          border: 1px solid #e2e8f0;
+        }
+        
+        .ta-feedback-box h5 {
+          font-size: 14px;
+          color: #4a5568;
           margin-bottom: 8px;
           font-weight: 600;
         }
@@ -1657,129 +1816,78 @@ function DashboardTrainee({ userData, onLogout }) {
         .course-actions {
           display: flex;
           gap: 12px;
-          margin-top: 24px;
+          flex-wrap: wrap;
         }
         
-        .btn-enroll {
+        .btn-start-course, .btn-continue-course, .btn-complete-course,
+        .btn-view-certificate, .btn-view-screenshot, .btn-contact-ta {
           flex: 1;
-          padding: 12px;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          color: white;
-          border: none;
-          border-radius: 8px;
-          font-weight: 600;
-          cursor: pointer;
-        }
-        
-        .btn-preview, .btn-save {
-          padding: 12px 16px;
-          background: white;
-          color: #374151;
-          border: 1px solid #d1d5db;
-          border-radius: 8px;
-          font-weight: 600;
-          cursor: pointer;
-        }
-        
-        /* Certifications Styles */
-        .certifications-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-          gap: 24px;
-        }
-        
-        .certification-card {
-          background: white;
-          border-radius: 12px;
-          padding: 24px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-        
-        .cert-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: flex-start;
-          margin-bottom: 20px;
-        }
-        
-        .cert-title-section h3 {
-          font-size: 18px;
-          color: #111827;
-          margin-bottom: 8px;
-          font-weight: 600;
-        }
-        
-        .cert-issuer {
-          font-size: 14px;
-          color: #6b7280;
-        }
-        
-        .cert-details {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          margin-bottom: 20px;
-        }
-        
-        .progress-container {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-        
-        .progress-value {
-          font-size: 14px;
-          font-weight: 600;
-          color: #111827;
-        }
-        
-        .cert-actions {
-          display: flex;
-          gap: 12px;
-        }
-        
-        .btn-view-cert, .btn-continue, .btn-start, .btn-share {
-          padding: 10px 16px;
+          padding: 10px;
           border: none;
           border-radius: 6px;
+          font-size: 14px;
           font-weight: 600;
           cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          min-width: 120px;
         }
         
-        .btn-view-cert {
-          background: #dbeafe;
-          color: #1e40af;
-        }
-        
-        .btn-continue {
-          background: #fef3c7;
-          color: #92400e;
-        }
-        
-        .btn-start {
+        .btn-start-course {
           background: #e0e7ff;
           color: #3730a3;
+          border: 1px solid #c7d2fe;
         }
         
-        .btn-share {
+        .btn-continue-course {
+          background: #ebf8ff;
+          color: #3182ce;
+          border: 1px solid #bee3f8;
+        }
+        
+        .btn-complete-course {
+          background: #c6f6d5;
+          color: #22543d;
+          border: 1px solid #9ae6b4;
+        }
+        
+        .btn-view-certificate {
+          background: #fef3c7;
+          color: #92400e;
+          border: 1px solid #fde68a;
+        }
+        
+        .btn-view-screenshot {
           background: #f3f4f6;
-          color: #374151;
+          color: #4a5568;
+          border: 1px solid #e5e7eb;
         }
         
-        /* Requests Styles */
+        .btn-contact-ta {
+          background: #e0e7ff;
+          color: #3730a3;
+          border: 1px solid #c7d2fe;
+        }
+        
+        /* Upskilling Requests */
         .request-form-card {
           background: white;
           border-radius: 12px;
           padding: 30px;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-          margin-bottom: 30px;
+          margin-bottom: 40px;
+          border: 1px solid #e2e8f0;
         }
         
         .request-form-card h3 {
           font-size: 20px;
-          color: #111827;
-          margin-bottom: 24px;
+          color: #2d3748;
+          margin-bottom: 30px;
           font-weight: 600;
+          border-bottom: 1px solid #e2e8f0;
+          padding-bottom: 16px;
         }
         
         .form-row {
@@ -1789,30 +1897,38 @@ function DashboardTrainee({ userData, onLogout }) {
           margin-bottom: 20px;
         }
         
+        @media (max-width: 768px) {
+          .form-row {
+            grid-template-columns: 1fr;
+          }
+        }
+        
         .form-group {
           margin-bottom: 20px;
         }
         
         .form-group label {
           display: block;
+          font-size: 14px;
+          color: #4a5568;
           margin-bottom: 8px;
           font-weight: 500;
-          color: #374151;
-          font-size: 14px;
         }
         
         .form-control {
           width: 100%;
           padding: 12px;
-          border: 1px solid #d1d5db;
+          border: 1px solid #e2e8f0;
           border-radius: 8px;
           font-size: 14px;
+          color: #4a5568;
+          background: white;
         }
         
         .form-control:focus {
           outline: none;
-          border-color: #667eea;
-          box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+          border-color: #4299e1;
+          box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
         }
         
         .form-actions {
@@ -1822,25 +1938,32 @@ function DashboardTrainee({ userData, onLogout }) {
           margin-top: 30px;
         }
         
-        .request-history {
+        .requests-history {
           background: white;
           border-radius: 12px;
           padding: 30px;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e2e8f0;
+        }
+        
+        .requests-history h3 {
+          font-size: 20px;
+          color: #2d3748;
+          margin-bottom: 24px;
+          font-weight: 600;
         }
         
         .requests-list {
           display: flex;
           flex-direction: column;
           gap: 20px;
-          margin-top: 24px;
         }
         
         .request-item {
-          padding: 20px;
-          background: #f9fafb;
+          padding: 24px;
+          background: #f7fafc;
           border-radius: 8px;
-          border-left: 4px solid #667eea;
+          border: 1px solid #e2e8f0;
         }
         
         .request-header {
@@ -1856,91 +1979,250 @@ function DashboardTrainee({ userData, onLogout }) {
         
         .request-title-section h4 {
           font-size: 16px;
-          color: #111827;
+          color: #2d3748;
           margin-bottom: 8px;
           font-weight: 600;
         }
         
-        .urgency-badge {
-          padding: 4px 12px;
-          border-radius: 20px;
+        .urgency-badge, .status-badge {
+          display: inline-block;
+          padding: 4px 8px;
+          border-radius: 12px;
           font-size: 12px;
           font-weight: 600;
+          margin-right: 8px;
         }
         
         .urgency-high {
-          background: #fee2e2;
-          color: #991b1b;
+          background: #fed7d7;
+          color: #c53030;
+          border: 1px solid #fc8181;
         }
         
         .urgency-medium {
-          background: #fef3c7;
-          color: #92400e;
+          background: #feebc8;
+          color: #744210;
+          border: 1px solid #fbd38d;
         }
         
         .urgency-low {
-          background: #d1fae5;
-          color: #065f46;
+          background: #c6f6d5;
+          color: #22543d;
+          border: 1px solid #9ae6b4;
         }
         
         .request-meta {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
           text-align: right;
+          font-size: 14px;
         }
         
         .request-type {
-          font-size: 12px;
-          color: #6b7280;
+          display: block;
+          color: #718096;
+          margin-bottom: 4px;
         }
         
         .request-date {
+          color: #a0aec0;
           font-size: 12px;
-          color: #9ca3af;
         }
         
-        .request-content p {
-          color: #6b7280;
+        .request-content {
+          margin-bottom: 20px;
+        }
+        
+        .request-description, .request-justification {
           margin-bottom: 12px;
+          font-size: 14px;
+          color: #718096;
           line-height: 1.6;
         }
         
-        .request-footer {
+        .ta-response {
+          padding: 16px;
+          background: white;
+          border-radius: 8px;
+          margin-bottom: 20px;
+          border: 1px solid #e2e8f0;
+        }
+        
+        .response-header {
           display: flex;
-          justify-content: space-between;
           align-items: center;
-          margin-top: 20px;
+          gap: 8px;
+          margin-bottom: 12px;
+          font-size: 14px;
+        }
+        
+        .response-title {
+          font-weight: 600;
+          color: #2d3748;
+        }
+        
+        .response-date {
+          color: #a0aec0;
+          font-size: 12px;
+          margin-left: auto;
+        }
+        
+        .response-text {
+          color: #4a5568;
+          font-size: 14px;
+          line-height: 1.6;
         }
         
         .request-actions {
           display: flex;
+          gap: 12px;
+        }
+        
+        .btn-start-learning {
+          padding: 10px 20px;
+          background: #e0e7ff;
+          color: #3730a3;
+          border: 1px solid #c7d2fe;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
           gap: 8px;
         }
         
-        .btn-view, .btn-edit {
-          padding: 6px 12px;
+        /* Certifications */
+        .certifications-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+          gap: 30px;
+          margin-bottom: 40px;
+        }
+        
+        .certification-card {
+          background: white;
+          border-radius: 12px;
+          padding: 24px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e2e8f0;
+        }
+        
+        .cert-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          margin-bottom: 20px;
+        }
+        
+        .cert-title-section {
+          flex: 1;
+        }
+        
+        .cert-title-section h3 {
+          font-size: 18px;
+          color: #2d3748;
+          margin-bottom: 8px;
+          font-weight: 600;
+        }
+        
+        .verification-badge {
           font-size: 12px;
+          color: #22543d;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+          margin-top: 4px;
+        }
+        
+        .cert-issuer {
+          font-size: 14px;
+          color: #718096;
+          text-align: right;
+        }
+        
+        .cert-details {
+          margin-bottom: 20px;
+        }
+        
+        .progress-container {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        
+        .progress-value {
+          font-size: 14px;
+          font-weight: 600;
+          color: #2d3748;
+          min-width: 40px;
+        }
+        
+        .cert-actions {
+          display: flex;
+          gap: 12px;
+        }
+        
+        .btn-view-cert, .btn-view-screenshot, .btn-submit-proof, .btn-track-progress {
+          flex: 1;
+          padding: 10px;
           border: none;
-          border-radius: 4px;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 600;
           cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
         }
         
-        .btn-view {
-          background: #dbeafe;
-          color: #1e40af;
+        .btn-view-cert {
+          background: #ebf8ff;
+          color: #3182ce;
+          border: 1px solid #bee3f8;
         }
         
-        .btn-edit {
-          background: #f3f4f6;
-          color: #374151;
+        .btn-submit-proof {
+          background: #c6f6d5;
+          color: #22543d;
+          border: 1px solid #9ae6b4;
         }
         
-        /* Profile Styles */
+        .btn-track-progress {
+          background: #fef3c7;
+          color: #92400e;
+          border: 1px solid #fde68a;
+        }
+        
+        .certification-instructions {
+          background: white;
+          border-radius: 12px;
+          padding: 30px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e2e8f0;
+        }
+        
+        .certification-instructions h3 {
+          font-size: 18px;
+          color: #2d3748;
+          margin-bottom: 20px;
+          font-weight: 600;
+        }
+        
+        .certification-instructions ol {
+          padding-left: 20px;
+          color: #4a5568;
+          line-height: 1.8;
+        }
+        
+        .certification-instructions li {
+          margin-bottom: 12px;
+        }
+        
+        /* Profile */
         .profile-grid {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-          gap: 24px;
+          gap: 30px;
         }
         
         .profile-card {
@@ -1948,20 +2230,21 @@ function DashboardTrainee({ userData, onLogout }) {
           border-radius: 12px;
           padding: 24px;
           box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e2e8f0;
         }
         
         .profile-card h3 {
           font-size: 18px;
-          color: #111827;
+          color: #2d3748;
           margin-bottom: 20px;
           font-weight: 600;
+          border-bottom: 1px solid #e2e8f0;
           padding-bottom: 12px;
-          border-bottom: 1px solid #e5e7eb;
         }
         
         .info-grid {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: 1fr 1fr;
           gap: 16px;
         }
         
@@ -1973,350 +2256,294 @@ function DashboardTrainee({ userData, onLogout }) {
         
         .info-label {
           font-size: 12px;
-          color: #6b7280;
+          color: #718096;
           font-weight: 500;
         }
         
         .info-value {
           font-size: 14px;
-          color: #111827;
+          color: #2d3748;
           font-weight: 500;
         }
         
-        .education-item, .experience-item {
-          margin-bottom: 20px;
-          padding-bottom: 20px;
-          border-bottom: 1px solid #f3f4f6;
-        }
-        
-        .education-item:last-child, .experience-item:last-child {
-          margin-bottom: 0;
-          padding-bottom: 0;
-          border-bottom: none;
-        }
-        
-        .education-item h4 {
-          font-size: 16px;
-          color: #111827;
-          margin-bottom: 8px;
-          font-weight: 600;
-        }
-        
-        .education-details {
+        .skills-chart {
           display: flex;
-          flex-wrap: wrap;
+          flex-direction: column;
           gap: 12px;
-          font-size: 14px;
-          color: #6b7280;
         }
         
-        .experience-header {
+        .skill-row {
           display: flex;
-          flex-wrap: wrap;
-          gap: 12px;
-          margin-bottom: 12px;
           align-items: center;
+          gap: 12px;
         }
         
-        .experience-header h4 {
-          font-size: 16px;
-          color: #111827;
-          font-weight: 600;
+        .skill-info {
+          width: 100px;
         }
         
-        .company {
-          color: #374151;
+        .skill-name {
+          font-size: 14px;
+          color: #2d3748;
           font-weight: 500;
         }
         
-        .duration {
+        .skill-category {
           font-size: 12px;
-          color: #9ca3af;
+          color: #718096;
         }
         
-        .responsibilities {
-          padding-left: 20px;
-          color: #6b7280;
+        .skill-progress {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        
+        .skill-score {
+          width: 40px;
+          text-align: right;
           font-size: 14px;
-        }
-        
-        .responsibilities li {
-          margin-bottom: 8px;
-        }
-        
-        .resume-info, .team-lead-info {
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-        }
-        
-        .resume-details, .team-lead-details {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-        
-        .resume-actions, .team-lead-actions {
-          display: flex;
-          gap: 12px;
-        }
-        
-        .btn-download, .btn-upload, .btn-preview, .btn-contact, .btn-schedule {
-          padding: 10px 16px;
-          border: none;
-          border-radius: 6px;
           font-weight: 600;
-          cursor: pointer;
+          color: #2d3748;
         }
         
-        .btn-download {
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-          color: white;
-        }
-        
-        .btn-upload {
-          background: #f3f4f6;
-          color: #374151;
-        }
-        
-        .btn-preview {
-          background: #dbeafe;
-          color: #1e40af;
-        }
-        
-        .btn-contact {
-          background: #e0e7ff;
-          color: #3730a3;
-        }
-        
-        .btn-schedule {
-          background: #f3f4f6;
-          color: #374151;
-        }
-        
-        .performance-metrics {
+        .stats-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
           gap: 16px;
         }
         
-        .metric-item {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 12px;
-          background: #f9fafb;
+        .stat-card {
+          text-align: center;
+          padding: 20px;
+          background: #f7fafc;
           border-radius: 8px;
+          border: 1px solid #e2e8f0;
         }
         
-        .metric-label {
-          font-size: 14px;
-          color: #6b7280;
-        }
-        
-        /* Skills Analysis Styles */
-        .skills-summary-card {
-          background: white;
-          border-radius: 12px;
-          padding: 30px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-          margin-bottom: 30px;
-        }
-        
-        .summary-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 30px;
-        }
-        
-        .summary-header h3 {
-          font-size: 20px;
-          color: #111827;
-          font-weight: 600;
-        }
-        
-        .summary-stats {
-          display: flex;
-          gap: 24px;
-        }
-        
-        .stat {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-        
-        .stat-label {
-          font-size: 12px;
-          color: #6b7280;
+        .stat-card .stat-value {
+          font-size: 24px;
+          font-weight: 700;
+          color: #2d3748;
           margin-bottom: 4px;
         }
         
-        .stat-value {
-          font-size: 20px;
-          font-weight: 700;
-          color: #111827;
+        .stat-card .stat-label {
+          font-size: 12px;
+          color: #718096;
         }
         
-        .skills-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        .ta-communication {
+          display: flex;
+          flex-direction: column;
           gap: 20px;
         }
         
-        .skill-card {
-          padding: 20px;
-          background: #f9fafb;
-          border-radius: 8px;
+        .ta-info h4 {
+          font-size: 16px;
+          color: #2d3748;
+          margin-bottom: 12px;
+          font-weight: 600;
         }
         
-        .skill-header {
+        .ta-info p {
+          color: #718096;
+          margin-bottom: 8px;
+          font-size: 14px;
+        }
+        
+        .communication-actions {
+          display: flex;
+          gap: 12px;
+        }
+        
+        .btn-contact-ta, .btn-request-meeting {
+          flex: 1;
+          padding: 10px;
+          border: none;
+          border-radius: 6px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+        }
+        
+        .btn-request-meeting {
+          background: #fef3c7;
+          color: #92400e;
+          border: 1px solid #fde68a;
+        }
+        
+        /* Completion Modal */
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.5);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          z-index: 1000;
+          padding: 20px;
+        }
+        
+        .modal-content {
+          background: white;
+          border-radius: 12px;
+          width: 90%;
+          max-width: 600px;
+          max-height: 90vh;
+          overflow-y: auto;
+          box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .modal-content.modal-sm {
+          max-width: 500px;
+        }
+        
+        .modal-header {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          margin-bottom: 12px;
+          padding: 24px;
+          border-bottom: 1px solid #e2e8f0;
         }
         
-        .skill-header h4 {
-          font-size: 16px;
-          color: #111827;
+        .modal-header h2 {
+          font-size: 24px;
+          color: #2d3748;
           font-weight: 600;
         }
         
-        .strength-indicator {
-          padding: 4px 12px;
-          border-radius: 20px;
-          font-size: 12px;
+        .modal-close {
+          background: none;
+          border: none;
+          font-size: 28px;
+          color: #a0aec0;
+          cursor: pointer;
+          line-height: 1;
+        }
+        
+        .modal-body {
+          padding: 24px;
+        }
+        
+        .course-info {
+          background: #f7fafc;
+          padding: 16px;
+          border-radius: 8px;
+          margin-bottom: 24px;
+          border: 1px solid #e2e8f0;
+        }
+        
+        .course-info h4 {
+          font-size: 18px;
+          color: #2d3748;
+          margin-bottom: 8px;
           font-weight: 600;
         }
         
-        .strength-indicator.strength {
-          background: #d1fae5;
-          color: #065f46;
-        }
-        
-        .strength-indicator.weakness {
-          background: #fee2e2;
-          color: #991b1b;
-        }
-        
-        .skill-category {
-          font-size: 12px;
-          color: #9ca3af;
+        .upload-area {
+          border: 2px dashed #e2e8f0;
+          border-radius: 8px;
+          padding: 40px 20px;
+          text-align: center;
+          cursor: pointer;
+          transition: all 0.2s;
           margin-bottom: 16px;
         }
         
-        .skill-score {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          margin-bottom: 20px;
+        .upload-area:hover {
+          border-color: #4299e1;
+          background: #f7fafc;
         }
         
-        .score-value {
+        .upload-area svg {
+          width: 48px;
+          height: 48px;
+          color: #a0aec0;
+          margin-bottom: 12px;
+        }
+        
+        .upload-text {
+          color: #718096;
           font-size: 14px;
-          font-weight: 600;
-          color: #111827;
         }
         
-        .skill-actions {
-          display: flex;
-          gap: 8px;
-        }
-        
-        .btn-improve, .btn-certify {
-          flex: 1;
-          padding: 8px;
+        .upload-hint {
           font-size: 12px;
-          border: none;
-          border-radius: 4px;
-          cursor: pointer;
+          color: #a0aec0;
+          margin-top: 4px;
         }
         
-        .btn-improve {
-          background: #dbeafe;
-          color: #1e40af;
+        .file-input {
+          display: none;
         }
         
-        .btn-certify {
-          background: #e0e7ff;
-          color: #3730a3;
-        }
-        
-        .strengths-weaknesses {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 30px;
-        }
-        
-        .strengths-card, .weaknesses-card {
-          background: white;
-          border-radius: 12px;
-          padding: 24px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        }
-        
-        .strengths-card h3, .weaknesses-card h3 {
-          font-size: 18px;
-          color: #111827;
-          margin-bottom: 20px;
-          font-weight: 600;
-        }
-        
-        .strengths-list, .weaknesses-list {
-          padding-left: 20px;
-        }
-        
-        .strengths-list li {
-          color: #065f46;
-          margin-bottom: 12px;
-        }
-        
-        .weaknesses-list li {
-          color: #991b1b;
-          margin-bottom: 12px;
-        }
-        
-        /* Filter Styles */
-        .certification-filters, .skill-filters {
+        .file-preview {
           display: flex;
-          gap: 8px;
+          align-items: center;
+          justify-content: space-between;
+          padding: 12px;
+          background: #f0fff4;
+          border-radius: 6px;
+          border: 1px solid #c6f6d5;
+          margin-bottom: 16px;
         }
         
-        .filter-btn {
-          padding: 8px 16px;
-          background: white;
-          border: 1px solid #d1d5db;
-          border-radius: 6px;
+        .file-name {
           font-size: 14px;
-          color: #374151;
+          color: #22543d;
+          font-weight: 500;
+        }
+        
+        .btn-remove {
+          padding: 4px 8px;
+          background: #fed7d7;
+          color: #c53030;
+          border: 1px solid #fc8181;
+          border-radius: 4px;
+          font-size: 12px;
           cursor: pointer;
         }
         
-        .filter-btn.active {
-          background: #667eea;
-          color: white;
-          border-color: #667eea;
+        .form-input, .form-textarea {
+          width: 100%;
+          padding: 12px;
+          border: 1px solid #e2e8f0;
+          border-radius: 8px;
+          font-size: 14px;
+          color: #4a5568;
+          background: white;
         }
         
-        @media (max-width: 1024px) {
-          .content-grid,
-          .form-row,
-          .profile-grid,
-          .strengths-weaknesses {
-            grid-template-columns: 1fr;
-          }
-          
-          .courses-grid,
-          .certifications-grid,
-          .skills-grid {
-            grid-template-columns: 1fr;
-          }
-          
-          .progress-stats {
-            grid-template-columns: repeat(2, 1fr);
-          }
+        .form-textarea {
+          resize: vertical;
+          min-height: 80px;
+        }
+        
+        .important-note {
+          padding: 16px;
+          background: #fef3c7;
+          border-radius: 8px;
+          border: 1px solid #fde68a;
+          color: #744210;
+          font-size: 14px;
+          margin-top: 24px;
+        }
+        
+        .modal-actions {
+          display: flex;
+          gap: 12px;
+          justify-content: flex-end;
+          padding: 24px;
+          border-top: 1px solid #e2e8f0;
         }
         
         @media (max-width: 768px) {
@@ -2324,33 +2551,29 @@ function DashboardTrainee({ userData, onLogout }) {
             padding: 20px;
           }
           
-          .overview-header {
-            flex-direction: column;
-            gap: 20px;
-            align-items: stretch;
-          }
-          
-          .progress-stats {
-            grid-template-columns: 1fr;
-          }
-          
           .section-header {
             flex-direction: column;
             gap: 16px;
-            align-items: stretch;
           }
           
-          .course-actions,
-          .cert-actions,
-          .resume-actions,
-          .team-lead-actions,
-          .skill-actions {
+          .profile-grid, .courses-grid, .certifications-grid {
+            grid-template-columns: 1fr;
+          }
+          
+          .stats-grid {
+            grid-template-columns: 1fr;
+          }
+          
+          .course-actions, .cert-actions, .request-actions {
             flex-direction: column;
           }
           
-          .info-grid,
-          .performance-metrics {
-            grid-template-columns: 1fr;
+          .communication-actions {
+            flex-direction: column;
+          }
+          
+          .modal-content {
+            width: 95%;
           }
         }
       `}</style>
@@ -2368,17 +2591,23 @@ function DashboardTrainee({ userData, onLogout }) {
           <div className="header-title">
             <h1>Trainee Dashboard</h1>
             <div className="header-subtitle">
-              Welcome, {traineeData.name} | {traineeData.currentRole} | {traineeData.department} Department
+              Welcome, {traineeData.name} | {traineeData.currentRole} | TA: {traineeData.teamLead}
             </div>
           </div>
           <div className="header-actions">
             <button className="btn-primary">
-              Download Progress Report
+              <Icons.Download /> Download Progress Report
             </button>
           </div>
         </div>
         
-        {renderContent()}
+        {activeTab === 'progress' && renderProgressDashboard()}
+        {activeTab === 'ta-courses' && renderTARecommendedCourses()}
+        {activeTab === 'upskilling' && renderUpskillingRequests()}
+        {activeTab === 'certifications' && renderCertifications()}
+        {activeTab === 'profile' && renderProfile()}
+        
+        {showCompletionModal && renderCompletionModal()}
       </div>
     </div>
   );
