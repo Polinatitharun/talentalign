@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState,useEffect } from 'react';
 import Sidebar from './Sidebar';
+
 import {
   LayoutDashboard,
   Briefcase,
@@ -1205,201 +1206,683 @@ function DashboardManager({ userData, onLogout }) {
     </div>
   );
 
-  const TraineeModal = ({ trainee, onClose }) => {
-    const traineeRecommendations = recommendations.filter(rec => rec.traineeId === trainee.id);
+  // const TraineeModal = ({ trainee, onClose }) => {
+  //   const traineeRecommendations = recommendations.filter(rec => rec.traineeId === trainee.id);
 
-    return (
-      <div className="modal-overlay" onClick={onClose}>
-        <div className="modal-content" onClick={e => e.stopPropagation()}>
-          <div className="modal-header">
-            <div className="trainee-header">
-              <div className="avatar-large">{trainee.name.charAt(0)}</div>
-              <div className="trainee-info">
-                <h2>{trainee.name}</h2>
-                <div className="trainee-meta">
-                  <span className="trainee-email">
-                    <Mail size={16} />
-                    {trainee.email}
-                  </span>
-                  <span className="trainee-location">
-                    <MapPin size={16} />
-                    {trainee.location}
-                  </span>
-                </div>
-                <div className={`status-badge status-${trainee.status.toLowerCase().replace(' ', '-')}`}>
-                  {trainee.status}
-                </div>
-              </div>
-            </div>
-            <button className="modal-close" onClick={onClose}>
-              <X size={24} />
-            </button>
-          </div>
+  //   return (
+  //     <div className="modal-overlay" onClick={onClose}>
+  //       <div className="modal-content" onClick={e => e.stopPropagation()}>
+  //         <div className="modal-header">
+  //           <div className="trainee-header">
+  //             <div className="avatar-large">{trainee.name.charAt(0)}</div>
+  //             <div className="trainee-info">
+  //               <h2>{trainee.name}</h2>
+  //               <div className="trainee-meta">
+  //                 <span className="trainee-email">
+  //                   <Mail size={16} />
+  //                   {trainee.email}
+  //                 </span>
+  //                 <span className="trainee-location">
+  //                   <MapPin size={16} />
+  //                   {trainee.location}
+  //                 </span>
+  //               </div>
+  //               <div className={`status-badge status-${trainee.status.toLowerCase().replace(' ', '-')}`}>
+  //                 {trainee.status}
+  //               </div>
+  //             </div>
+  //           </div>
+  //           <button className="modal-close" onClick={onClose}>
+  //             <X size={24} />
+  //           </button>
+  //         </div>
           
-          <div className="modal-body">
-            <div className="trainee-stats">
-              {[
-                { label: "Projects Matched", value: trainee.projectsMatched, icon: Briefcase },
-                { label: "Total Projects", value: trainee.totalProjects, icon: Folder },
-                { label: "Match Rate", value: `${trainee.matchRate}%`, icon: Target },
-                { label: "Experience", value: trainee.experience, icon: Calendar }
-              ].map((stat, index) => {
-                const Icon = stat.icon;
-                return (
-                  <div key={index} className="stat-card">
-                    <div className="stat-icon">
-                      <Icon size={20} />
-                    </div>
-                    <div className="stat-value">{stat.value}</div>
-                    <div className="stat-label">{stat.label}</div>
-                  </div>
-                );
-              })}
-            </div>
+  //         <div className="modal-body">
+  //           <div className="trainee-stats">
+  //             {[
+  //               { label: "Projects Matched", value: trainee.projectsMatched, icon: Briefcase },
+  //               { label: "Total Projects", value: trainee.totalProjects, icon: Folder },
+  //               { label: "Match Rate", value: `${trainee.matchRate}%`, icon: Target },
+  //               { label: "Experience", value: trainee.experience, icon: Calendar }
+  //             ].map((stat, index) => {
+  //               const Icon = stat.icon;
+  //               return (
+  //                 <div key={index} className="stat-card">
+  //                   <div className="stat-icon">
+  //                     <Icon size={20} />
+  //                   </div>
+  //                   <div className="stat-value">{stat.value}</div>
+  //                   <div className="stat-label">{stat.label}</div>
+  //                 </div>
+  //               );
+  //             })}
+  //           </div>
 
-            <div className="modal-section">
-              <h3>Current Status</h3>
-              <div className="current-status">
-                <div className="status-card">
-                  <div className="status-icon">
-                    <BriefcaseBusiness size={24} />
-                  </div>
-                  <div className="status-content">
-                    <h4>Project Assignment</h4>
-                    {trainee.currentProject ? (
-                      <div className={`project-assignment status-${trainee.projectStatus}`}>
-                        <strong>{trainee.currentProject}</strong>
-                        <div className="assignment-status">
-                          {trainee.projectStatus === 'approved' ? (
-                            <span className="approved"><CheckCircle size={14} /> Approved & Mapped</span>
-                          ) : trainee.projectStatus === 'open-pool' ? (
-                            <span className="open-pool"><Users size={14} /> In Open Pool</span>
-                          ) : (
-                            <span className="pending"><Clock size={14} /> Pending Approval</span>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="project-assignment status-unassigned">
-                        <strong>No Project Assigned</strong>
-                        <div className="assignment-status">
-                          <AlertCircle size={14} /> Available for assignment
-                        </div>
-                      </div>
-                    )}
-                  </div>
+  //           <div className="modal-section">
+  //             <h3>Current Status</h3>
+  //             <div className="current-status">
+  //               <div className="status-card">
+  //                 <div className="status-icon">
+  //                   <BriefcaseBusiness size={24} />
+  //                 </div>
+  //                 <div className="status-content">
+  //                   <h4>Project Assignment</h4>
+  //                   {trainee.currentProject ? (
+  //                     <div className={`project-assignment status-${trainee.projectStatus}`}>
+  //                       <strong>{trainee.currentProject}</strong>
+  //                       <div className="assignment-status">
+  //                         {trainee.projectStatus === 'approved' ? (
+  //                           <span className="approved"><CheckCircle size={14} /> Approved & Mapped</span>
+  //                         ) : trainee.projectStatus === 'open-pool' ? (
+  //                           <span className="open-pool"><Users size={14} /> In Open Pool</span>
+  //                         ) : (
+  //                           <span className="pending"><Clock size={14} /> Pending Approval</span>
+  //                         )}
+  //                       </div>
+  //                     </div>
+  //                   ) : (
+  //                     <div className="project-assignment status-unassigned">
+  //                       <strong>No Project Assigned</strong>
+  //                       <div className="assignment-status">
+  //                         <AlertCircle size={14} /> Available for assignment
+  //                       </div>
+  //                     </div>
+  //                   )}
+  //                 </div>
+  //               </div>
+  //             </div>
+  //           </div>
+
+  //           <div className="modal-section">
+  //             <h3>Skills & Certifications</h3>
+  //             <div className="skills-certifications">
+  //               <div className="skills-list">
+  //                 <h4>Skills</h4>
+  //                 <div className="skills-grid">
+  //                   {trainee.skills.map((skill, idx) => (
+  //                     <span key={idx} className="skill-tag large">
+  //                       {skill}
+  //                     </span>
+  //                   ))}
+  //                 </div>
+  //               </div>
+  //               <div className="certifications-list">
+  //                 <h4>Certifications</h4>
+  //                 <div className="certifications-grid">
+  //                   {trainee.certifications.map((cert, idx) => (
+  //                     <div key={idx} className="certification-item">
+  //                       <Award size={16} />
+  //                       {cert}
+  //                     </div>
+  //                   ))}
+  //                 </div>
+  //               </div>
+  //             </div>
+  //           </div>
+
+  //           <div className="modal-section">
+  //             <h3>TA Recommendations</h3>
+  //             {traineeRecommendations.length > 0 ? (
+  //               <div className="recommendations-list">
+  //                 {traineeRecommendations.map(rec => (
+  //                   <div key={rec.id} className={`recommendation-item status-${rec.status}`}>
+  //                     <div className="recommendation-header">
+  //                       <div className="recommendation-title">
+  //                         <ThumbsUp size={16} />
+  //                         <h4>{rec.projectName}</h4>
+  //                         <div className={`status-badge status-${rec.status}`}>
+  //                           {rec.status}
+  //                         </div>
+  //                       </div>
+  //                       <div className="recommendation-meta">
+  //                         <span>By: {rec.recommendedBy}</span>
+  //                         <span>Match: {rec.matchScore}%</span>
+  //                       </div>
+  //                     </div>
+  //                     <p className="recommendation-reason">{rec.reason}</p>
+  //                     <div className="recommendation-skills">
+  //                       {rec.skillsMatch.map(skill => (
+  //                         <span key={skill} className="skill-tag small">{skill}</span>
+  //                       ))}
+  //                     </div>
+  //                   </div>
+  //                 ))}
+  //               </div>
+  //             ) : (
+  //               <div className="no-recommendations">
+  //                 <MessageSquare size={24} />
+  //                 <p>No TA recommendations yet for this trainee.</p>
+  //               </div>
+  //             )}
+  //           </div>
+
+  //           <div className="modal-section">
+  //             <h3>Evaluation Scores</h3>
+  //             <div className="evaluations-list">
+  //               {trainee.evaluations.map(evalItem => (
+  //                 <div key={`${evalItem.date}-${evalItem.type}`} className="evaluation-item">
+  //                   <div className="evaluation-header">
+  //                     <span className="evaluation-type">{evalItem.type}</span>
+  //                     <span className="evaluation-date">{evalItem.date}</span>
+  //                   </div>
+  //                   <div className="evaluation-score">
+  //                     <div className="score-bar">
+  //                       <div className="score-fill" style={{ width: `${evalItem.score}%` }}></div>
+  //                     </div>
+  //                     <span className="score-value">{evalItem.score}%</span>
+  //                   </div>
+  //                 </div>
+  //               ))}
+  //             </div>
+  //           </div>
+  //         </div>
+          
+  //         <div className="modal-actions">
+  //           <button className="btn-secondary" onClick={onClose}>
+  //             Close
+  //           </button>
+  //           <button className="btn-primary">
+  //             <DownloadIcon size={18} />
+  //             Download Profile Report
+  //           </button>
+  //           {trainee.currentProject ? (
+  //             <button className="btn-secondary">
+  //               <RefreshCw size={18} />
+  //               Reassign Project
+  //             </button>
+  //           ) : (
+  //             <button className="btn-primary">
+  //               <Briefcase size={18} />
+  //               Assign Project
+  //             </button>
+  //           )}
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // };
+
+const TraineeModal = ({ trainee, onClose }) => {
+  const [traineeData, setTraineeData] = useState({
+    id: trainee.id || 1,
+    strengths: trainee.strengths || ["BizSkills", "Behavior Skill", "Projects"],
+    weakness: trainee.weakness || ["Python", "Java", "WebTech"],
+    upskillCourses: trainee.upskillCourses || [
+      {
+        id: 2,
+        courseId: 5386,
+        courseName: "Python E1 competency",
+        url: "https://ievolveng.ultimatix.net/ievolve/competencydetails/5386",
+        platform: "Ievolve"
+      },
+      {
+        id: 11,
+        courseId: 5835,
+        courseName: "Python- Web Frameworks E1 competency",
+        url: "https://ievolveng.ultimatix.net/ievolve/competencydetails/5835",
+        platform: "Ievolve"
+      },
+      {
+        id: 1,
+        courseId: 3224,
+        courseName: "Java E1 competency",
+        url: "https://ievolveng.ultimatix.net/ievolve/competencydetails/3224",
+        platform: "Ievolve"
+      },
+      {
+        id: 15,
+        courseId: 55957,
+        courseName: "Node.js E1 competency",
+        url: "https://ievolveng.ultimatix.net/ievolve/coursedetails/55957",
+        platform: "Ievolve"
+      },
+      {
+        id: 14,
+        courseId: 5630,
+        courseName: "React.js E1 competency",
+        url: "https://ievolveng.ultimatix.net/ievolve/competencydetails/5630",
+        platform: "Ievolve"
+      }
+    ],
+    certificates: trainee.certificates || [
+      {
+        certificateId: 5,
+        certificateName: "JAVA",
+        provider: "UDEMY",
+        acquiredDate: "2025-12-08",
+        userId: 1
+      },
+      {
+        certificateId: 6,
+        certificateName: "AWS Certified Solutions Architect – Associate",
+        provider: "Amazon Web Services",
+        acquiredDate: "2024-03-15",
+        userId: 1
+      },
+      {
+        certificateId: 7,
+        certificateName: "Google Professional Cloud Architect",
+        provider: "Google Cloud",
+        acquiredDate: "2023-11-05",
+        userId: 1
+      },
+      {
+        certificateId: 8,
+        certificateName: "Certified Kubernetes Administrator (CKA)",
+        provider: "Cloud Native Computing Foundation",
+        acquiredDate: "2025-01-10",
+        userId: 1
+      },
+      {
+        certificateId: 9,
+        certificateName: "Oracle Certified Professional, Java SE 11 Developer",
+        provider: "Oracle",
+        acquiredDate: "2022-09-30",
+        userId: 1
+      }
+    ],
+    userId: trainee.id || 2962,
+    username: trainee.name || "Chandini Saketi",
+    dpi: trainee.dpi || 1.95,
+    location: trainee.location || "Pune",
+    isu: trainee.isu || "NGM PS EBU & Delivery Governance ,Risk & Security.",
+    batchRank: trainee.batchRank || "258/321",
+    groupRank: trainee.groupRank || "20/23",
+    average: trainee.average || 36,
+    role: trainee.role || "IGNITE TRAINEE"
+  });
+
+  // Calculate matching projects based on trainee skills
+  const [matchingProjects, setMatchingProjects] = useState([]);
+  
+  useEffect(() => {
+    // In a real app, this would be calculated based on actual matching logic
+    const calculatedProjects = [
+      {
+        id: 1,
+        title: "Frontend Developer",
+        location: "New York",
+        requiredSkills: ["React", "JavaScript", "CSS", "TypeScript"],
+        matchScore: 92,
+        matchStatus: "pending", // pending, mapped, open-pool
+        matchedSkills: ["React", "JavaScript"],
+        missingSkills: ["TypeScript", "CSS"],
+        reason: "High match on core frontend skills, needs upskilling in TypeScript"
+      },
+      {
+        id: 2,
+        title: "Full Stack Developer",
+        location: "Remote",
+        requiredSkills: ["Node.js", "React", "MongoDB", "AWS"],
+        matchScore: 78,
+        matchStatus: "pending",
+        matchedSkills: ["React"],
+        missingSkills: ["Node.js", "MongoDB", "AWS"],
+        reason: "Good frontend foundation, requires backend training"
+      },
+      {
+        id: 3,
+        title: "Java Developer",
+        location: "Bangalore",
+        requiredSkills: ["Java", "Spring Boot", "Microservices", "SQL"],
+        matchScore: 45,
+        matchStatus: "pending",
+        matchedSkills: [],
+        missingSkills: ["Java", "Spring Boot", "Microservices", "SQL"],
+        reason: "Java identified as weakness area, requires intensive training"
+      }
+    ];
+    setMatchingProjects(calculatedProjects);
+  }, [traineeData]);
+
+  const handleMapToProject = (projectId) => {
+    setMatchingProjects(projects => 
+      projects.map(proj => 
+        proj.id === projectId 
+          ? { ...proj, matchStatus: "mapped" }
+          : proj
+      )
+    );
+    
+    // Update the main trainees list
+    const updatedTrainees = trainees.map(t => 
+      t.id === traineeData.userId 
+        ? { 
+            ...t, 
+            currentProject: matchingProjects.find(p => p.id === projectId)?.title,
+            projectStatus: "approved" 
+          }
+        : t
+    );
+    
+    alert(`Trainee ${traineeData.username} has been mapped to the project successfully!`);
+  };
+
+  const handleOpenPool = (projectId) => {
+    setMatchingProjects(projects => 
+      projects.map(proj => 
+        proj.id === projectId 
+          ? { ...proj, matchStatus: "open-pool" }
+          : proj
+      )
+    );
+    
+    // Update the main trainees list
+    const updatedTrainees = trainees.map(t => 
+      t.id === traineeData.userId 
+        ? { 
+            ...t, 
+            currentProject: "Open Pool",
+            projectStatus: "open-pool" 
+          }
+        : t
+    );
+    
+    alert(`Trainee ${traineeData.username} has been moved to Open Pool for this project.`);
+  };
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={e => e.stopPropagation()}>
+        <div className="modal-header">
+          <div className="trainee-header">
+            <div className="avatar-large">{traineeData.username.charAt(0)}</div>
+            <div className="trainee-info">
+              <h2>{traineeData.username}</h2>
+              <div className="trainee-meta">
+                <span className="trainee-role">
+                  <Briefcase size={16} />
+                  {traineeData.role}
+                </span>
+                <span className="trainee-location">
+                  <MapPin size={16} />
+                  {traineeData.location}
+                </span>
+                <span className="trainee-dpi">
+                  <Target size={16} />
+                  DPI: {traineeData.dpi}
+                </span>
+              </div>
+              <div className="rank-info">
+                <span className="rank-item">
+                  <Users size={14} />
+                  Batch Rank: {traineeData.batchRank}
+                </span>
+                <span className="rank-item">
+                  <Users size={14} />
+                  Group Rank: {traineeData.groupRank}
+                </span>
+                <span className="rank-item">
+                  <BarChart2 size={14} />
+                  Average: {traineeData.average}%
+                </span>
+              </div>
+            </div>
+          </div>
+          <button className="modal-close" onClick={onClose}>
+            <X size={24} />
+          </button>
+        </div>
+        
+        <div className="modal-body">
+          {/* Basic Info Section */}
+          <div className="modal-section">
+            <h3>
+              <User size={20} />
+              Basic Information
+            </h3>
+            <div className="info-grid">
+              <div className="info-card">
+                <div className="info-icon">
+                  <Building size={20} />
+                </div>
+                <div>
+                  <div className="info-label">ISU</div>
+                  <div className="info-value">{traineeData.isu}</div>
+                </div>
+              </div>
+              <div className="info-card">
+                <div className="info-icon">
+                  <GraduationCap size={20} />
+                </div>
+                <div>
+                  <div className="info-label">User ID</div>
+                  <div className="info-value">{traineeData.userId}</div>
                 </div>
               </div>
             </div>
+          </div>
 
-            <div className="modal-section">
-              <h3>Skills & Certifications</h3>
-              <div className="skills-certifications">
-                <div className="skills-list">
-                  <h4>Skills</h4>
-                  <div className="skills-grid">
-                    {trainee.skills.map((skill, idx) => (
-                      <span key={idx} className="skill-tag large">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="certifications-list">
-                  <h4>Certifications</h4>
-                  <div className="certifications-grid">
-                    {trainee.certifications.map((cert, idx) => (
-                      <div key={idx} className="certification-item">
-                        <Award size={16} />
-                        {cert}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="modal-section">
-              <h3>TA Recommendations</h3>
-              {traineeRecommendations.length > 0 ? (
-                <div className="recommendations-list">
-                  {traineeRecommendations.map(rec => (
-                    <div key={rec.id} className={`recommendation-item status-${rec.status}`}>
-                      <div className="recommendation-header">
-                        <div className="recommendation-title">
-                          <ThumbsUp size={16} />
-                          <h4>{rec.projectName}</h4>
-                          <div className={`status-badge status-${rec.status}`}>
-                            {rec.status}
-                          </div>
-                        </div>
-                        <div className="recommendation-meta">
-                          <span>By: {rec.recommendedBy}</span>
-                          <span>Match: {rec.matchScore}%</span>
-                        </div>
-                      </div>
-                      <p className="recommendation-reason">{rec.reason}</p>
-                      <div className="recommendation-skills">
-                        {rec.skillsMatch.map(skill => (
-                          <span key={skill} className="skill-tag small">{skill}</span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="no-recommendations">
-                  <MessageSquare size={24} />
-                  <p>No TA recommendations yet for this trainee.</p>
-                </div>
-              )}
-            </div>
-
-            <div className="modal-section">
-              <h3>Evaluation Scores</h3>
-              <div className="evaluations-list">
-                {trainee.evaluations.map(evalItem => (
-                  <div key={`${evalItem.date}-${evalItem.type}`} className="evaluation-item">
-                    <div className="evaluation-header">
-                      <span className="evaluation-type">{evalItem.type}</span>
-                      <span className="evaluation-date">{evalItem.date}</span>
-                    </div>
-                    <div className="evaluation-score">
-                      <div className="score-bar">
-                        <div className="score-fill" style={{ width: `${evalItem.score}%` }}></div>
-                      </div>
-                      <span className="score-value">{evalItem.score}%</span>
-                    </div>
-                  </div>
+          {/* Strengths Section */}
+          <div className="modal-section">
+            <h3>
+              <ThumbsUp size={20} />
+              Strengths
+            </h3>
+            <div className="skills-container">
+              <div className="skills-list">
+                {traineeData.strengths.map((strength, idx) => (
+                  <span key={idx} className="skill-tag success">
+                    <Check size={14} />
+                    {strength}
+                  </span>
                 ))}
               </div>
             </div>
           </div>
-          
-          <div className="modal-actions">
-            <button className="btn-secondary" onClick={onClose}>
-              Close
-            </button>
-            <button className="btn-primary">
-              <DownloadIcon size={18} />
-              Download Profile Report
-            </button>
-            {trainee.currentProject ? (
-              <button className="btn-secondary">
-                <RefreshCw size={18} />
-                Reassign Project
-              </button>
-            ) : (
-              <button className="btn-primary">
-                <Briefcase size={18} />
-                Assign Project
-              </button>
-            )}
+
+          {/* Weaknesses Section */}
+          <div className="modal-section">
+            <h3>
+              <AlertCircle size={20} />
+              Weaknesses (Require Training)
+            </h3>
+            <div className="skills-container">
+              <div className="skills-list">
+                {traineeData.weakness.map((weakness, idx) => (
+                  <span key={idx} className="skill-tag danger">
+                    <AlertCircle size={14} />
+                    {weakness}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Upskill Courses Section */}
+          <div className="modal-section">
+            <div className="section-header">
+              <h3>
+                <BookOpen size={20} />
+                Recommended Upskill Courses
+              </h3>
+              <span className="section-count">{traineeData.upskillCourses.length} courses</span>
+            </div>
+            <div className="courses-list">
+              {traineeData.upskillCourses.map((course) => (
+                <div key={course.id} className="course-item">
+                  <div className="course-info">
+                    <div className="course-icon">
+                      <BookOpen size={18} />
+                    </div>
+                    <div className="course-details">
+                      <div className="course-name">{course.courseName}</div>
+                      <div className="course-meta">
+                        <span className="platform">{course.platform}</span>
+                        <span className="course-id">ID: {course.courseId}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <a 
+                    href={course.url} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="btn-icon btn-icon-view"
+                  >
+                    <ExternalLink size={16} />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Certificates Section */}
+          <div className="modal-section">
+            <div className="section-header">
+              <h3>
+                <Award size={20} />
+                Certificates
+              </h3>
+              <span className="section-count">{traineeData.certificates.length} certificates</span>
+            </div>
+            <div className="certificates-grid">
+              {traineeData.certificates.map((cert) => (
+                <div key={cert.certificateId} className="certificate-card">
+                  <div className="certificate-icon">
+                    <Award size={24} />
+                  </div>
+                  <div className="certificate-content">
+                    <h4>{cert.certificateName}</h4>
+                    <div className="certificate-meta">
+                      <span className="provider">
+                        <Building size={14} />
+                        {cert.provider}
+                      </span>
+                      <span className="date">
+                        <Calendar size={14} />
+                        {cert.acquiredDate}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Matching Projects Section */}
+          <div className="modal-section">
+            <div className="section-header">
+              <h3>
+                <Briefcase size={20} />
+                Matching Projects ({matchingProjects.length})
+              </h3>
+              <div className="filter-buttons">
+                <button className="toggle-btn active">All</button>
+                <button className="toggle-btn">High Match</button>
+                <button className="toggle-btn">Medium Match</button>
+              </div>
+            </div>
+            
+            <div className="matching-projects">
+              {matchingProjects.map((project) => (
+                <div key={project.id} className="project-match-card">
+                  <div className="project-match-info">
+                    <div className="project-match-header">
+                      <h4>{project.title}</h4>
+                      <div className="match-score-badge">
+                        <Target size={14} />
+                        {project.matchScore}% Match
+                      </div>
+                    </div>
+                    
+                    <div className="project-match-details">
+                      <div className="location-tag">
+                        <MapPin size={14} />
+                        {project.location}
+                      </div>
+                      
+                      <div className="skills-match-section">
+                        <div className="skills-match-row">
+                          <div className="skills-label">Matched Skills:</div>
+                          <div className="matched-skills">
+                            {project.matchedSkills.length > 0 ? (
+                              project.matchedSkills.map((skill, idx) => (
+                                <span key={idx} className="skill-tag small success">
+                                  <Check size={12} />
+                                  {skill}
+                                </span>
+                              ))
+                            ) : (
+                              <span className="no-skills">No skills matched</span>
+                            )}
+                          </div>
+                        </div>
+                        
+                        <div className="skills-match-row">
+                          <div className="skills-label">Missing Skills:</div>
+                          <div className="missing-skills">
+                            {project.missingSkills.map((skill, idx) => (
+                              <span key={idx} className="skill-tag small danger">
+                                <AlertCircle size={12} />
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="match-reason">
+                        <Lightbulb size={14} />
+                        {project.reason}
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="project-actions">
+                    {project.matchStatus === "pending" ? (
+                      <>
+                        <button 
+                          className="btn-secondary btn-sm"
+                          onClick={() => handleOpenPool(project.id)}
+                        >
+                          <Users size={16} />
+                          Open Pool
+                        </button>
+                        <button 
+                          className="btn-primary btn-sm"
+                          onClick={() => handleMapToProject(project.id)}
+                        >
+                          <CheckCircle size={16} />
+                          Map to Project
+                        </button>
+                      </>
+                    ) : project.matchStatus === "mapped" ? (
+                      <div className="status-badge success">
+                        <CheckCircle size={16} />
+                        Mapped to Project
+                      </div>
+                    ) : (
+                      <div className="status-badge info">
+                        <Users size={16} />
+                        In Open Pool
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
+        
+        <div className="modal-actions">
+          <button className="btn-secondary" onClick={onClose}>
+            Close
+          </button>
+          <button className="btn-primary">
+            <DownloadIcon size={18} />
+            Download Profile Report
+          </button>
+          <button className="btn-secondary">
+            <RefreshCw size={18} />
+            Refresh Match Data
+          </button>
+        </div>
       </div>
-    );
-  };
+    </div>
+  );
+};
+
+
 
   const sidebarItems = [
     { id: 'overview', label: 'Overview', icon: <LayoutDashboard size={20} /> },
@@ -3408,6 +3891,383 @@ function DashboardManager({ userData, onLogout }) {
             text-align: center;
             gap: 1rem;
           }
+            /* Add these styles to your existing CSS */
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--background);
+  border-radius: 0.75rem;
+}
+
+.info-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+
+.info-value {
+  font-size: 0.875rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Rank Info */
+.rank-info {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--text-light);
+}
+
+/* Skill Tags with Icons */
+.skill-tag.success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.skill-tag.danger {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.skill-tag.small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.6875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Courses List */
+.courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.course-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--background);
+  border-radius: 0.75rem;
+}
+
+.course-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.course-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.course-details {
+  flex: 1;
+}
+
+.course-name {
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+.course-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+/* Certificates Grid */
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.certificate-card {
+  padding: 1rem;
+  background: var(--background);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.certificate-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: #fef3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #92400e;
+}
+
+.certificate-content {
+  flex: 1;
+}
+
+.certificate-content h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.375rem;
+}
+
+.certificate-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.certificate-meta span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Matching Projects */
+.matching-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.project-match-card {
+  padding: 1.5rem;
+  background: var(--card);
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.project-match-info {
+  flex: 1;
+}
+
+.project-match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.project-match-header h4 {
+  font-size: 1.125rem;
+  color: var(--text);
+  font-weight: 600;
+  margin: 0;
+}
+
+.match-score-badge {
+  padding: 0.375rem 0.75rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.project-match-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skills-match-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skills-match-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.skills-label {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-weight: 500;
+  min-width: 120px;
+  padding-top: 0.25rem;
+}
+
+.matched-skills, .missing-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.no-skills {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+.match-reason {
+  padding: 0.75rem;
+  background: #f0f9ff;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+.match-reason svg {
+  color: #0ea5e9;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.project-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 150px;
+}
+
+.btn-sm {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.status-badge.success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.status-badge.info {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+/* Section Header Enhancements */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.section-count {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  background: var(--background);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .project-match-card {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .project-actions {
+    width: 100%;
+  }
+  
+  .skills-match-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .skills-label {
+    min-width: auto;
+  }
+  
+  .certificates-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .rank-info {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
         }
       `}</style>
 
@@ -3463,3 +4323,7 @@ function DashboardManager({ userData, onLogout }) {
 }
 
 export default DashboardManager;
+
+
+
+

@@ -3,8 +3,11 @@ import {
   LayoutDashboard,
   Briefcase,
   Users,
-  BarChart3,
+  BarChart2,
   FileText,
+  ExternalLink,
+  Lightbulb,
+  BarChart3,
   LogOut,
   TrendingUp,
   CheckCircle,
@@ -122,109 +125,1315 @@ function DashboardHR({ userData, onLogout }) {
     },
   ]);
 
-  const [trainees, setTrainees] = useState([
-    { 
-      id: 1, 
-      name: 'John Smith', 
-      email: 'john.smith@example.com',
-      skills: ['React', 'JavaScript', 'CSS', 'TypeScript'],
-      score: 85, 
-      status: 'ready', 
-      location: 'New York', 
-      matchedJobs: [
-        { id: 1, title: 'Frontend Developer', matchScore: 92 },
-        { id: 3, title: 'DevOps Engineer', matchScore: 65 }
+  // const [trainees, setTrainees] = useState([
+  //   { 
+  //     id: 1, 
+  //     name: 'John Smith', 
+  //     email: 'john.smith@example.com',
+  //     skills: ['React', 'JavaScript', 'CSS', 'TypeScript'],
+  //     score: 85, 
+  //     status: 'ready', 
+  //     location: 'New York', 
+  //     matchedJobs: [
+  //       { id: 1, title: 'Frontend Developer', matchScore: 92 },
+  //       { id: 3, title: 'DevOps Engineer', matchScore: 65 }
+  //     ],
+  //     evaluations: [
+  //       { date: '2024-01-15', type: 'Technical', score: 88 },
+  //       { date: '2023-12-10', type: 'Behavioral', score: 82 }
+  //     ],
+  //     certifications: ['React Advanced', 'JavaScript Expert'],
+  //     preferredLocation: 'New York',
+  //     experience: '2 years',
+  //     education: 'B.Tech Computer Science'
+  //   },
+  //   { 
+  //     id: 2, 
+  //     name: 'Sarah Johnson', 
+  //     email: 'sarah.j@example.com',
+  //     skills: ['Python', 'Machine Learning', 'SQL', 'Pandas'],
+  //     score: 92, 
+  //     status: 'ready', 
+  //     location: 'Remote', 
+  //     matchedJobs: [
+  //       { id: 2, title: 'Data Scientist', matchScore: 95 },
+  //       { id: 1, title: 'Frontend Developer', matchScore: 78 }
+  //     ],
+  //     evaluations: [
+  //       { date: '2024-01-20', type: 'Technical', score: 94 },
+  //       { date: '2023-12-15', type: 'Behavioral', score: 90 }
+  //     ],
+  //     certifications: ['Data Science', 'AWS Certified'],
+  //     preferredLocation: 'Remote',
+  //     experience: '3 years',
+  //     education: 'M.Sc Data Science'
+  //   },
+  //   { 
+  //     id: 3, 
+  //     name: 'Mike Wilson', 
+  //     email: 'mike.w@example.com',
+  //     skills: ['AWS', 'Docker', 'Kubernetes', 'Linux'],
+  //     score: 78, 
+  //     status: 'training', 
+  //     location: 'San Francisco', 
+  //     matchedJobs: [
+  //       { id: 3, title: 'DevOps Engineer', matchScore: 88 }
+  //     ],
+  //     evaluations: [
+  //       { date: '2024-01-25', type: 'Technical', score: 75 },
+  //       { date: '2023-12-20', type: 'Behavioral', score: 81 }
+  //     ],
+  //     certifications: ['AWS Solutions Architect', 'Docker Certified'],
+  //     preferredLocation: 'San Francisco',
+  //     experience: '1.5 years',
+  //     education: 'B.E Computer Engineering'
+  //   },
+  //   { 
+  //     id: 4, 
+  //     name: 'Emma Davis', 
+  //     email: 'emma.d@example.com',
+  //     skills: ['Figma', 'UI/UX', 'Prototyping', 'Adobe XD'],
+  //     score: 88, 
+  //     status: 'ready', 
+  //     location: 'Chicago', 
+  //     matchedJobs: [
+  //       { id: 4, title: 'UX Designer', matchScore: 95 },
+  //       { id: 1, title: 'Frontend Developer', matchScore: 70 }
+  //     ],
+  //     evaluations: [
+  //       { date: '2024-01-18', type: 'Technical', score: 86 },
+  //       { date: '2023-12-12', type: 'Behavioral', score: 90 }
+  //     ],
+  //     certifications: ['UI/UX Design', 'Figma Advanced'],
+  //     preferredLocation: 'Chicago',
+  //     experience: '2.5 years',
+  //     education: 'B.Des Graphic Design'
+  //   },
+  //   { 
+  //     id: 5, 
+  //     name: 'Alex Brown', 
+  //     email: 'alex.b@example.com',
+  //     skills: ['Java', 'Spring Boot', 'Microservices', 'SQL'],
+  //     score: 72, 
+  //     status: 'training', 
+  //     location: 'Remote', 
+  //     matchedJobs: [],
+  //     evaluations: [
+  //       { date: '2024-01-30', type: 'Technical', score: 70 },
+  //       { date: '2023-12-25', type: 'Behavioral', score: 74 }
+  //     ],
+  //     certifications: ['Java Programming', 'Spring Framework'],
+  //     preferredLocation: 'Remote',
+  //     experience: '1 year',
+  //     education: 'B.Sc Computer Science'
+  //   },
+  // ]);
+   // Update the trainee data structure to include the JSON format
+const [trainees, setTrainees] = useState([
+  { 
+    id: 1, 
+    name: 'John Smith', 
+    email: 'john.smith@example.com',
+    skills: ['React', 'JavaScript', 'CSS', 'TypeScript'],
+    score: 85, 
+    status: 'ready', 
+    location: 'New York', 
+    matchedJobs: [
+      { id: 1, title: 'Frontend Developer', matchScore: 92 },
+      { id: 3, title: 'DevOps Engineer', matchScore: 65 }
+    ],
+    evaluations: [
+      { date: '2024-01-15', type: 'Technical', score: 88 },
+      { date: '2023-12-10', type: 'Behavioral', score: 82 }
+    ],
+    certifications: ['React Advanced', 'JavaScript Expert'],
+    preferredLocation: 'New York',
+    experience: '2 years',
+    education: 'B.Tech Computer Science',
+    
+    // New JSON format data
+    traineeData: {
+      id: 1,
+      strengths: ["BizSkills", "Behavior Skill", "Projects"],
+      weakness: ["Python", "Java", "WebTech"],
+      upskillCourses: [
+        {
+          id: 2,
+          courseId: 5386,
+          courseName: "Python E1 competency",
+          url: "https://ievolveng.ultimatix.net/ievolve/competencydetails/5386",
+          platform: "Ievolve"
+        },
+        {
+          id: 11,
+          courseId: 5835,
+          courseName: "Python- Web Frameworks E1 competency",
+          url: "https://ievolveng.ultimatix.net/ievolve/competencydetails/5835",
+          platform: "Ievolve"
+        },
+        {
+          id: 1,
+          courseId: 3224,
+          courseName: "Java E1 competency",
+          url: "https://ievolveng.ultimatix.net/ievolve/competencydetails/3224",
+          platform: "Ievolve"
+        }
       ],
-      evaluations: [
-        { date: '2024-01-15', type: 'Technical', score: 88 },
-        { date: '2023-12-10', type: 'Behavioral', score: 82 }
+      certificates: [
+        {
+          certificateId: 5,
+          certificateName: "JAVA",
+          provider: "UDEMY",
+          acquiredDate: "2025-12-08",
+          userId: 1
+        },
+        {
+          certificateId: 6,
+          certificateName: "AWS Certified Solutions Architect – Associate",
+          provider: "Amazon Web Services",
+          acquiredDate: "2024-03-15",
+          userId: 1
+        }
       ],
-      certifications: ['React Advanced', 'JavaScript Expert'],
-      preferredLocation: 'New York',
-      experience: '2 years',
-      education: 'B.Tech Computer Science'
-    },
-    { 
-      id: 2, 
-      name: 'Sarah Johnson', 
-      email: 'sarah.j@example.com',
-      skills: ['Python', 'Machine Learning', 'SQL', 'Pandas'],
-      score: 92, 
-      status: 'ready', 
-      location: 'Remote', 
-      matchedJobs: [
-        { id: 2, title: 'Data Scientist', matchScore: 95 },
-        { id: 1, title: 'Frontend Developer', matchScore: 78 }
-      ],
-      evaluations: [
-        { date: '2024-01-20', type: 'Technical', score: 94 },
-        { date: '2023-12-15', type: 'Behavioral', score: 90 }
-      ],
-      certifications: ['Data Science', 'AWS Certified'],
-      preferredLocation: 'Remote',
-      experience: '3 years',
-      education: 'M.Sc Data Science'
-    },
-    { 
-      id: 3, 
-      name: 'Mike Wilson', 
-      email: 'mike.w@example.com',
-      skills: ['AWS', 'Docker', 'Kubernetes', 'Linux'],
-      score: 78, 
-      status: 'training', 
-      location: 'San Francisco', 
-      matchedJobs: [
-        { id: 3, title: 'DevOps Engineer', matchScore: 88 }
-      ],
-      evaluations: [
-        { date: '2024-01-25', type: 'Technical', score: 75 },
-        { date: '2023-12-20', type: 'Behavioral', score: 81 }
-      ],
-      certifications: ['AWS Solutions Architect', 'Docker Certified'],
-      preferredLocation: 'San Francisco',
-      experience: '1.5 years',
-      education: 'B.E Computer Engineering'
-    },
-    { 
-      id: 4, 
-      name: 'Emma Davis', 
-      email: 'emma.d@example.com',
-      skills: ['Figma', 'UI/UX', 'Prototyping', 'Adobe XD'],
-      score: 88, 
-      status: 'ready', 
-      location: 'Chicago', 
-      matchedJobs: [
-        { id: 4, title: 'UX Designer', matchScore: 95 },
-        { id: 1, title: 'Frontend Developer', matchScore: 70 }
-      ],
-      evaluations: [
-        { date: '2024-01-18', type: 'Technical', score: 86 },
-        { date: '2023-12-12', type: 'Behavioral', score: 90 }
-      ],
-      certifications: ['UI/UX Design', 'Figma Advanced'],
-      preferredLocation: 'Chicago',
-      experience: '2.5 years',
-      education: 'B.Des Graphic Design'
-    },
-    { 
-      id: 5, 
-      name: 'Alex Brown', 
-      email: 'alex.b@example.com',
-      skills: ['Java', 'Spring Boot', 'Microservices', 'SQL'],
-      score: 72, 
-      status: 'training', 
-      location: 'Remote', 
-      matchedJobs: [],
-      evaluations: [
-        { date: '2024-01-30', type: 'Technical', score: 70 },
-        { date: '2023-12-25', type: 'Behavioral', score: 74 }
-      ],
-      certifications: ['Java Programming', 'Spring Framework'],
-      preferredLocation: 'Remote',
-      experience: '1 year',
-      education: 'B.Sc Computer Science'
-    },
-  ]);
+      userId: 2962,
+      username: "John Smith",
+      dpi: 1.95,
+      location: "New York",
+      isu: "NGM PS EBU & Delivery Governance ,Risk & Security.",
+      batchRank: "258/321",
+      groupRank: "20/23",
+      average: 36,
+      role: "IGNITE TRAINEE",
+      isActive: true,
+      projectMatches: []
+    }
+  },
+  // ... other trainees with similar structure
+]);
+
+// Add matching projects state
+const [matchingProjects, setMatchingProjects] = useState([]);
+
+// Update renderTraineeModal function
+// const renderTraineeModal = () => {
+//   if (!selectedTrainee) return null;
+
+//   const traineeData = selectedTrainee.traineeData || selectedTrainee;
+  
+//   // Calculate matching projects based on skills
+//   const calculateMatchingProjects = () => {
+//     const traineeSkills = traineeData.strengths || [];
+//     const allJobs = jobs;
+    
+//     return allJobs.map(job => {
+//       const requiredSkills = job.skills || [];
+//       const matchedSkills = requiredSkills.filter(skill => 
+//         traineeSkills.includes(skill) || 
+//         selectedTrainee.skills?.includes(skill)
+//       );
+//       const matchScore = Math.round((matchedSkills.length / requiredSkills.length) * 100);
+      
+//       return {
+//         ...job,
+//         matchScore: isNaN(matchScore) ? 0 : matchScore,
+//         matchedSkills,
+//         missingSkills: requiredSkills.filter(skill => !matchedSkills.includes(skill)),
+//         status: 'pending', // pending, mapped, open-pool
+//         reason: matchScore >= 70 ? 
+//           `High match based on ${matchedSkills.join(', ')} skills` :
+//           `Needs training in ${requiredSkills.filter(skill => !matchedSkills.includes(skill)).join(', ')}`
+//       };
+//     }).filter(proj => proj.matchScore > 0)
+//       .sort((a, b) => b.matchScore - a.matchScore);
+//   };
+
+//   const matchingProjects = calculateMatchingProjects();
+
+//   const handleActivateTrainee = () => {
+//     setTrainees(trainees.map(t => 
+//       t.id === selectedTrainee.id 
+//         ? { 
+//             ...t, 
+//             traineeData: { ...t.traineeData, isActive: true },
+//             status: 'ready'
+//           }
+//         : t
+//     ));
+//     alert(`${selectedTrainee.name} has been activated!`);
+//   };
+
+//   const handleDeactivateTrainee = () => {
+//     setTrainees(trainees.map(t => 
+//       t.id === selectedTrainee.id 
+//         ? { 
+//             ...t, 
+//             traineeData: { ...t.traineeData, isActive: false },
+//             status: 'inactive'
+//           }
+//         : t
+//     ));
+//     alert(`${selectedTrainee.name} has been deactivated!`);
+//   };
+
+//   const handleMapToProject = (projectId) => {
+//     const project = matchingProjects.find(p => p.id === projectId);
+//     if (!project) return;
+
+//     // Update project status
+//     const updatedProjects = matchingProjects.map(p => 
+//       p.id === projectId 
+//         ? { ...p, status: 'mapped' }
+//         : p
+//     );
+
+//     // Update trainee data
+//     setTrainees(trainees.map(t => 
+//       t.id === selectedTrainee.id 
+//         ? { 
+//             ...t, 
+//             matchedJobs: [...(t.matchedJobs || []), { 
+//               id: projectId, 
+//               title: project.title, 
+//               matchScore: project.matchScore 
+//             }],
+//             traineeData: {
+//               ...t.traineeData,
+//               projectMatches: [...(t.traineeData?.projectMatches || []), {
+//                 projectId,
+//                 status: 'mapped',
+//                 mappedDate: new Date().toISOString().split('T')[0]
+//               }]
+//             }
+//           }
+//         : t
+//     ));
+
+//     // Update jobs (reduce openings, increase filled)
+//     setJobs(jobs.map(j => 
+//       j.id === projectId 
+//         ? { ...j, filled: j.filled + 1 }
+//         : j
+//     ));
+
+//     alert(`${selectedTrainee.name} has been mapped to ${project.title}!`);
+//   };
+
+//   const handleOpenPool = (projectId) => {
+//     const project = matchingProjects.find(p => p.id === projectId);
+//     if (!project) return;
+
+//     // Update project status
+//     const updatedProjects = matchingProjects.map(p => 
+//       p.id === projectId 
+//         ? { ...p, status: 'open-pool' }
+//         : p
+//     );
+
+//     // Update trainee data
+//     setTrainees(trainees.map(t => 
+//       t.id === selectedTrainee.id 
+//         ? { 
+//             ...t,
+//             traineeData: {
+//               ...t.traineeData,
+//               projectMatches: [...(t.traineeData?.projectMatches || []), {
+//                 projectId,
+//                 status: 'open-pool',
+//                 poolDate: new Date().toISOString().split('T')[0]
+//               }]
+//             }
+//           }
+//         : t
+//     ));
+
+//     alert(`${selectedTrainee.name} has been moved to Open Pool for ${project.title}`);
+//   };
+
+//   const handleDownloadProfile = () => {
+//     // Create profile data for download
+//     const profileData = {
+//       traineeInfo: {
+//         name: selectedTrainee.name,
+//         email: selectedTrainee.email,
+//         ...traineeData
+//       },
+//       matches: matchingProjects,
+//       generatedAt: new Date().toISOString()
+//     };
+
+//     const dataStr = JSON.stringify(profileData, null, 2);
+//     const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+//     const exportFileDefaultName = `${selectedTrainee.name.replace(/\s+/g, '_')}_profile.json`;
+
+//     const linkElement = document.createElement('a');
+//     linkElement.setAttribute('href', dataUri);
+//     linkElement.setAttribute('download', exportFileDefaultName);
+//     linkElement.click();
+//   };
+
+//   return (
+//     <div className="modal-overlay" onClick={() => setSelectedTrainee(null)}>
+//       <div className="modal-content large-modal" onClick={e => e.stopPropagation()}>
+//         <div className="modal-header">
+//           <div className="modal-title">
+//             <User size={24} />
+//             <h2>{traineeData.username || selectedTrainee.name} - Profile Details</h2>
+//           </div>
+//           <div className="modal-actions-header">
+//             <div className={`status-toggle ${traineeData.isActive ? 'active' : 'inactive'}`}>
+//               {traineeData.isActive ? (
+//                 <>
+//                   <CheckCircle size={16} />
+//                   Active
+//                 </>
+//               ) : (
+//                 <>
+//                   <X size={16} />
+//                   Inactive
+//                 </>
+//               )}
+//             </div>
+//             <button className="modal-close" onClick={() => setSelectedTrainee(null)}>
+//               <X size={24} />
+//             </button>
+//           </div>
+//         </div>
+        
+//         <div className="modal-body">
+//           {/* Profile Header */}
+//           <div className="profile-header">
+//             <div className="profile-avatar-large">
+//               {traineeData.username?.charAt(0) || selectedTrainee.name.charAt(0)}
+//             </div>
+//             <div className="profile-info">
+//               <div className="profile-main">
+//                 <h3>{traineeData.username || selectedTrainee.name}</h3>
+//                 <div className="profile-meta">
+//                   <span className="profile-role">
+//                     <Briefcase size={16} />
+//                     {traineeData.role || 'TRAINEE'}
+//                   </span>
+//                   <span className="profile-dpi">
+//                     <Target size={16} />
+//                     DPI: {traineeData.dpi || 'N/A'}
+//                   </span>
+//                   <span className="profile-average">
+//                     <BarChart2 size={16} />
+//                     Average: {traineeData.average || 0}%
+//                   </span>
+//                 </div>
+//               </div>
+//               <div className="profile-status-actions">
+//                 {traineeData.isActive ? (
+//                   <button className="btn-danger" onClick={handleDeactivateTrainee}>
+//                     <X size={16} />
+//                     Deactivate
+//                   </button>
+//                 ) : (
+//                   <button className="btn-success" onClick={handleActivateTrainee}>
+//                     <CheckCircle size={16} />
+//                     Activate
+//                   </button>
+//                 )}
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Basic Information Grid */}
+//           <div className="info-section">
+//             <h3>
+//               <User size={20} />
+//               Basic Information
+//             </h3>
+//             <div className="info-grid">
+//               <div className="info-item">
+//                 <div className="info-label">
+//                   <User size={16} />
+//                   User ID
+//                 </div>
+//                 <div className="info-value">{traineeData.userId || 'N/A'}</div>
+//               </div>
+//               <div className="info-item">
+//                 <div className="info-label">
+//                   <MapPin size={16} />
+//                   Location
+//                 </div>
+//                 <div className="info-value">{traineeData.location || selectedTrainee.location}</div>
+//               </div>
+//               <div className="info-item">
+//                 <div className="info-label">
+//                   <Building size={16} />
+//                   ISU
+//                 </div>
+//                 <div className="info-value">{traineeData.isu || 'N/A'}</div>
+//               </div>
+//               <div className="info-item">
+//                 <div className="info-label">
+//                   <GraduationCap size={16} />
+//                   Batch Rank
+//                 </div>
+//                 <div className="info-value">{traineeData.batchRank || 'N/A'}</div>
+//               </div>
+//               <div className="info-item">
+//                 <div className="info-label">
+//                   <Users size={16} />
+//                   Group Rank
+//                 </div>
+//                 <div className="info-value">{traineeData.groupRank || 'N/A'}</div>
+//               </div>
+//               <div className="info-item">
+//                 <div className="info-label">
+//                   <Mail size={16} />
+//                   Email
+//                 </div>
+//                 <div className="info-value">{selectedTrainee.email}</div>
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Skills Section */}
+//           <div className="skills-section">
+//             <div className="skills-column">
+//               <h3>
+//                 <ThumbsUp size={20} />
+//                 Strengths
+//               </h3>
+//               <div className="skills-list">
+//                 {(traineeData.strengths || []).map((strength, idx) => (
+//                   <span key={idx} className="skill-tag success">
+//                     <Check size={14} />
+//                     {strength}
+//                   </span>
+//                 ))}
+//               </div>
+//             </div>
+//             <div className="skills-column">
+//               <h3>
+//                 <AlertCircle size={20} />
+//                 Weaknesses
+//               </h3>
+//               <div className="skills-list">
+//                 {(traineeData.weakness || []).map((weakness, idx) => (
+//                   <span key={idx} className="skill-tag danger">
+//                     <AlertCircle size={14} />
+//                     {weakness}
+//                   </span>
+//                 ))}
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Upskill Courses */}
+//           <div className="section">
+//             <h3>
+//               <BookOpen size={20} />
+//               Recommended Upskill Courses
+//               <span className="badge-count">{traineeData.upskillCourses?.length || 0}</span>
+//             </h3>
+//             <div className="courses-grid">
+//               {(traineeData.upskillCourses || []).map(course => (
+//                 <div key={course.id} className="course-card">
+//                   <div className="course-icon">
+//                     <BookOpen size={20} />
+//                   </div>
+//                   <div className="course-content">
+//                     <h4>{course.courseName}</h4>
+//                     <div className="course-meta">
+//                       <span className="platform">{course.platform}</span>
+//                       <span className="course-id">ID: {course.courseId}</span>
+//                     </div>
+//                   </div>
+//                   <a 
+//                     href={course.url} 
+//                     target="_blank" 
+//                     rel="noopener noreferrer"
+//                     className="course-link"
+//                   >
+//                     <ExternalLink size={16} />
+//                   </a>
+//                 </div>
+//               ))}
+//             </div>
+//           </div>
+
+//           {/* Certificates */}
+//           <div className="section">
+//             <h3>
+//               <Award size={20} />
+//               Certificates
+//               <span className="badge-count">{traineeData.certificates?.length || 0}</span>
+//             </h3>
+//             <div className="certificates-grid">
+//               {(traineeData.certificates || []).map(cert => (
+//                 <div key={cert.certificateId} className="certificate-card">
+//                   <div className="certificate-icon">
+//                     <Award size={24} />
+//                   </div>
+//                   <div className="certificate-content">
+//                     <h4>{cert.certificateName}</h4>
+//                     <div className="certificate-meta">
+//                       <span className="provider">
+//                         <Building size={14} />
+//                         {cert.provider}
+//                       </span>
+//                       <span className="date">
+//                         <Calendar size={14} />
+//                         {cert.acquiredDate}
+//                       </span>
+//                     </div>
+//                   </div>
+//                 </div>
+//               ))}
+//             </div>
+//           </div>
+
+//           {/* Matching Projects */}
+//           <div className="section">
+//             <div className="section-header">
+//               <h3>
+//                 <Briefcase size={20} />
+//                 Project Matching Opportunities ({matchingProjects.length})
+//               </h3>
+//               <div className="project-stats">
+//                 <span className="stat-item">
+//                   <Target size={16} />
+//                   High Match: {matchingProjects.filter(p => p.matchScore >= 80).length}
+//                 </span>
+//                 <span className="stat-item">
+//                   <TrendingUp size={16} />
+//                   Medium: {matchingProjects.filter(p => p.matchScore >= 50 && p.matchScore < 80).length}
+//                 </span>
+//                 <span className="stat-item">
+//                   <TrendingDown size={16} />
+//                   Low: {matchingProjects.filter(p => p.matchScore < 50).length}
+//                 </span>
+//               </div>
+//             </div>
+            
+//             <div className="matching-projects-grid">
+//               {matchingProjects.map(project => {
+//                 const isMapped = project.status === 'mapped';
+//                 const isOpenPool = project.status === 'open-pool';
+                
+//                 return (
+//                   <div key={project.id} className={`project-match-card ${isMapped ? 'mapped' : isOpenPool ? 'open-pool' : ''}`}>
+//                     <div className="project-match-header">
+//                       <div className="project-title">
+//                         <h4>{project.title}</h4>
+//                         <div className="project-meta">
+//                           <span className="department">
+//                             <Building size={14} />
+//                             {project.department}
+//                           </span>
+//                           <span className="location">
+//                             <MapPin size={14} />
+//                             {project.location}
+//                           </span>
+//                         </div>
+//                       </div>
+//                       <div className={`match-score-badge score-${project.matchScore >= 80 ? 'high' : project.matchScore >= 50 ? 'medium' : 'low'}`}>
+//                         <Target size={16} />
+//                         {project.matchScore}% Match
+//                       </div>
+//                     </div>
+                    
+//                     <div className="project-match-details">
+//                       <div className="skills-section">
+//                         <div className="skills-row">
+//                           <div className="skills-label">Matched Skills:</div>
+//                           <div className="matched-skills">
+//                             {project.matchedSkills.length > 0 ? (
+//                               project.matchedSkills.map(skill => (
+//                                 <span key={skill} className="skill-tag small success">
+//                                   <Check size={12} />
+//                                   {skill}
+//                                 </span>
+//                               ))
+//                             ) : (
+//                               <span className="no-skills">No matching skills</span>
+//                             )}
+//                           </div>
+//                         </div>
+//                         <div className="skills-row">
+//                           <div className="skills-label">Missing Skills:</div>
+//                           <div className="missing-skills">
+//                             {project.missingSkills.map(skill => (
+//                               <span key={skill} className="skill-tag small danger">
+//                                 <AlertCircle size={12} />
+//                                 {skill}
+//                               </span>
+//                             ))}
+//                           </div>
+//                         </div>
+//                       </div>
+                      
+//                       <div className="project-status-info">
+//                         {project.reason && (
+//                           <div className="match-reason">
+//                             <Lightbulb size={14} />
+//                             {project.reason}
+//                           </div>
+//                         )}
+                        
+//                         <div className="project-openings">
+//                           <span className="openings">
+//                             <Users size={14} />
+//                             Openings: {project.openings}
+//                           </span>
+//                           <span className="filled">
+//                             <CheckCircle size={14} />
+//                             Filled: {project.filled}
+//                           </span>
+//                           <span className="salary">
+//                             <DollarSign size={14} />
+//                             {project.salary}
+//                           </span>
+//                         </div>
+//                       </div>
+//                     </div>
+                    
+//                     <div className="project-actions">
+//                       {isMapped ? (
+//                         <div className="status-badge success">
+//                           <CheckCircle size={16} />
+//                           Mapped to Project
+//                         </div>
+//                       ) : isOpenPool ? (
+//                         <div className="status-badge info">
+//                           <Users size={16} />
+//                           In Open Pool
+//                         </div>
+//                       ) : (
+//                         <>
+//                           <button 
+//                             className="btn-secondary btn-sm"
+//                             onClick={() => handleOpenPool(project.id)}
+//                           >
+//                             <Users size={16} />
+//                             Open Pool
+//                           </button>
+//                           <button 
+//                             className="btn-primary btn-sm"
+//                             onClick={() => handleMapToProject(project.id)}
+//                             disabled={project.filled >= project.openings}
+//                           >
+//                             <CheckCircle size={16} />
+//                             Map to Project
+//                           </button>
+//                         </>
+//                       )}
+//                     </div>
+//                   </div>
+//                 );
+//               })}
+//             </div>
+            
+//             {matchingProjects.length === 0 && (
+//               <div className="no-matches">
+//                 <AlertCircle size={48} />
+//                 <p>No project matches found for this trainee.</p>
+//                 <button className="btn-secondary">
+//                   <Sparkles size={18} />
+//                   Generate AI Recommendations
+//                 </button>
+//               </div>
+//             )}
+//           </div>
+//         </div>
+        
+//         <div className="modal-footer">
+//           <button className="btn-secondary" onClick={() => setSelectedTrainee(null)}>
+//             Close
+//           </button>
+//           <button className="btn-secondary" onClick={handleDownloadProfile}>
+//             <Download size={18} />
+//             Download JSON Profile
+//           </button>
+//           <button className="btn-primary" onClick={() => {
+//             // Generate AI recommendations
+//             alert('AI recommendations generated! Check matching projects above.');
+//           }}>
+//             <Sparkles size={18} />
+//             Generate AI Recommendations
+//           </button>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+const renderTraineeModal = () => {
+  if (!selectedTrainee) return null;
+
+  // Calculate matching projects
+  const calculateMatchingProjects = () => {
+    const traineeData = selectedTrainee.traineeData || selectedTrainee;
+    const traineeSkills = [
+      ...(traineeData.strengths || []),
+      ...(selectedTrainee.skills || [])
+    ];
+    
+    return jobs.map(job => {
+      const requiredSkills = job.skills || [];
+      const matchedSkills = requiredSkills.filter(skill => 
+        traineeSkills.includes(skill)
+      );
+      const matchScore = Math.round((matchedSkills.length / Math.max(requiredSkills.length, 1)) * 100);
+      
+      const isMapped = selectedTrainee.matchedJobs?.some(mj => mj.id === job.id);
+      const isInOpenPool = traineeData.projectMatches?.some(pm => 
+        pm.projectId === job.id && pm.status === 'open-pool'
+      );
+      
+      return {
+        ...job,
+        matchScore: isNaN(matchScore) ? 0 : matchScore,
+        matchedSkills,
+        missingSkills: requiredSkills.filter(skill => !matchedSkills.includes(skill)),
+        status: isMapped ? 'mapped' : isInOpenPool ? 'open-pool' : 'pending',
+        reason: matchScore >= 80 ? 
+          `Excellent match! ${matchedSkills.length} out of ${requiredSkills.length} skills match.` :
+          matchScore >= 50 ?
+          `Good potential match. Consider additional training for ${requiredSkills.length - matchedSkills.length} skills.` :
+          `Low match. Requires significant training in ${requiredSkills.length - matchedSkills.length} skills.`
+      };
+    }).filter(proj => proj.matchScore > 0)
+      .sort((a, b) => b.matchScore - a.matchScore);
+  };
+
+  // Action handlers
+  const handleActivateTrainee = () => {
+    setTrainees(trainees.map(t => 
+      t.id === selectedTrainee.id 
+        ? { 
+            ...t, 
+            traineeData: { 
+              ...t.traineeData, 
+              isActive: true,
+              userId: t.traineeData?.userId || t.id
+            },
+            status: 'ready'
+          }
+        : t
+    ));
+    alert(`${selectedTrainee.name} has been activated!`);
+  };
+
+  const handleDeactivateTrainee = () => {
+    if (window.confirm(`Deactivate ${selectedTrainee.name}?`)) {
+      setTrainees(trainees.map(t => 
+        t.id === selectedTrainee.id 
+          ? { 
+              ...t, 
+              traineeData: { 
+                ...t.traineeData, 
+                isActive: false 
+              },
+              status: 'inactive',
+              matchedJobs: []
+            }
+          : t
+      ));
+      alert(`${selectedTrainee.name} has been deactivated.`);
+    }
+  };
+
+  const handleOpenPool = (projectId) => {
+    const project = jobs.find(p => p.id === projectId);
+    if (!project) return;
+    
+    setTrainees(trainees.map(t => 
+      t.id === selectedTrainee.id 
+        ? {
+            ...t,
+            traineeData: {
+              ...t.traineeData,
+              projectMatches: [
+                ...(t.traineeData?.projectMatches || []),
+                {
+                  projectId,
+                  projectTitle: project.title,
+                  status: 'open-pool',
+                  date: new Date().toISOString().split('T')[0]
+                }
+              ]
+            }
+          }
+        : t
+    ));
+    alert(`${selectedTrainee.name} added to Open Pool for ${project.title}.`);
+  };
+
+  const handleMapToProject = (projectId) => {
+    const project = jobs.find(p => p.id === projectId);
+    if (!project) return;
+    
+    if (project.filled >= project.openings) {
+      alert(`No openings available for ${project.title}.`);
+      return;
+    }
+    
+    setTrainees(trainees.map(t => 
+      t.id === selectedTrainee.id 
+        ? {
+            ...t,
+            matchedJobs: [
+              ...(t.matchedJobs || []),
+              { 
+                id: projectId, 
+                title: project.title, 
+                matchScore: calculateMatchingProjects().find(p => p.id === projectId)?.matchScore || 0
+              }
+            ],
+            traineeData: {
+              ...t.traineeData,
+              projectMatches: [
+                ...(t.traineeData?.projectMatches || []),
+                {
+                  projectId,
+                  projectTitle: project.title,
+                  status: 'mapped',
+                  date: new Date().toISOString().split('T')[0],
+                  mappedBy: userData?.name || 'HR Manager'
+                }
+              ]
+            }
+          }
+        : t
+    ));
+    
+    setJobs(jobs.map(j => 
+      j.id === projectId 
+        ? { ...j, filled: j.filled + 1 }
+        : j
+    ));
+    alert(`${selectedTrainee.name} mapped to ${project.title}!`);
+  };
+
+  const handleDownloadProfile = () => {
+    const traineeData = selectedTrainee.traineeData || selectedTrainee;
+    const profileData = {
+      basicInfo: {
+        id: selectedTrainee.id,
+        name: selectedTrainee.name,
+        email: selectedTrainee.email,
+        location: selectedTrainee.location,
+        status: selectedTrainee.status,
+        score: selectedTrainee.score
+      },
+      traineeData: traineeData,
+      skills: selectedTrainee.skills || [],
+      certifications: selectedTrainee.certifications || [],
+      evaluations: selectedTrainee.evaluations || [],
+      matchedJobs: selectedTrainee.matchedJobs || [],
+      generatedAt: new Date().toISOString(),
+      generatedBy: userData?.name || 'HR Dashboard'
+    };
+    
+    const dataStr = JSON.stringify(profileData, null, 2);
+    const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+    const exportFileDefaultName = `${selectedTrainee.name.replace(/\s+/g, '_')}_profile_${new Date().toISOString().split('T')[0]}.json`;
+    
+    const linkElement = document.createElement('a');
+    linkElement.setAttribute('href', dataUri);
+    linkElement.setAttribute('download', exportFileDefaultName);
+    document.body.appendChild(linkElement);
+    linkElement.click();
+    document.body.removeChild(linkElement);
+  };
+
+  const traineeData = selectedTrainee.traineeData || selectedTrainee;
+  const matchingProjects = calculateMatchingProjects();
+
+  return (
+    <div className="modal-overlay" onClick={() => setSelectedTrainee(null)}>
+      <div className="modal-content" onClick={e => e.stopPropagation()}>
+        {/* Modal Header */}
+        <div className="modal-header">
+          <div className="modal-title">
+            <User size={24} />
+            <h2>{traineeData.username || selectedTrainee.name}</h2>
+          </div>
+          <button className="modal-close" onClick={() => setSelectedTrainee(null)}>
+            <X size={24} />
+          </button>
+        </div>
+
+        {/* Modal Body */}
+        <div className="modal-body">
+          {/* Profile Header */}
+          <div className="profile-header">
+            <div className="profile-avatar">
+              {traineeData.username?.charAt(0) || selectedTrainee.name.charAt(0)}
+            </div>
+            <div className="profile-info">
+              <h3>{traineeData.username || selectedTrainee.name}</h3>
+              <div className="profile-role">{traineeData.role || 'TRAINEE'}</div>
+              <div className="profile-meta">
+                <span className="profile-meta-item">
+                  <MapPin size={16} />
+                  {traineeData.location || selectedTrainee.location}
+                </span>
+                <span className="profile-meta-item">
+                  <Mail size={16} />
+                  {selectedTrainee.email}
+                </span>
+                <span className="profile-meta-item">
+                  <Target size={16} />
+                  DPI: {traineeData.dpi || 'N/A'}
+                </span>
+                <span className="profile-meta-item">
+                  <BarChart2 size={16} />
+                  Score: {selectedTrainee.score}%
+                </span>
+              </div>
+            </div>
+            <div className="profile-actions">
+              {traineeData.isActive ? (
+                <button className="btn-deactivate" onClick={handleDeactivateTrainee}>
+                  <X size={16} />
+                  Deactivate
+                </button>
+              ) : (
+                <button className="btn-activate" onClick={handleActivateTrainee}>
+                  <CheckCircle size={16} />
+                  Activate
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Basic Info Grid */}
+          <div className="info-grid">
+            <div className="info-card">
+              <h4>
+                <User size={16} />
+                Basic Information
+              </h4>
+              <div className="info-content">
+                <div className="info-row">
+                  <span className="info-label">User ID</span>
+                  <span className="info-value">{traineeData.userId || 'N/A'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">ISU</span>
+                  <span className="info-value">{traineeData.isu || 'N/A'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">Batch Rank</span>
+                  <span className="info-value">{traineeData.batchRank || 'N/A'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">Group Rank</span>
+                  <span className="info-value">{traineeData.groupRank || 'N/A'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">Average</span>
+                  <span className="info-value">{traineeData.average || 0}%</span>
+                </div>
+              </div>
+            </div>
+            <div className="info-card">
+              <h4>
+                <Briefcase size={16} />
+                Employment Details
+              </h4>
+              <div className="info-content">
+                <div className="info-row">
+                  <span className="info-label">Experience</span>
+                  <span className="info-value">{selectedTrainee.experience || 'N/A'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">Education</span>
+                  <span className="info-value">{selectedTrainee.education || 'N/A'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">Preferred Location</span>
+                  <span className="info-value">{selectedTrainee.preferredLocation || 'N/A'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">Status</span>
+                  <span className="info-value">{selectedTrainee.status === 'ready' ? 'Job Ready' : selectedTrainee.status === 'training' ? 'In Training' : 'Inactive'}</span>
+                </div>
+                <div className="info-row">
+                  <span className="info-label">Projects Matched</span>
+                  <span className="info-value">{selectedTrainee.matchedJobs?.length || 0}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Skills Section */}
+          <div className="skills-section">
+            <h3 className="section-title">Skills Assessment</h3>
+            <div className="skills-container">
+              <div className="skills-column">
+                <h4>
+                  <ThumbsUp size={16} />
+                  Strengths
+                </h4>
+                <div className="skills-list">
+                  {(traineeData.strengths || []).map((strength, idx) => (
+                    <span key={idx} className="skill-tag success">
+                      <Check size={14} />
+                      {strength}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="skills-column">
+                <h4>
+                  <AlertCircle size={16} />
+                  Areas for Improvement
+                </h4>
+                <div className="skills-list">
+                  {(traineeData.weakness || []).map((weakness, idx) => (
+                    <span key={idx} className="skill-tag danger">
+                      <AlertCircle size={14} />
+                      {weakness}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Upskill Courses */}
+          <div className="courses-section">
+            <h3 className="section-title">
+              <BookOpen size={18} />
+              Recommended Upskill Courses
+              <span style={{ marginLeft: '8px', fontSize: '14px', color: 'var(--text-light)' }}>
+                ({traineeData.upskillCourses?.length || 0})
+              </span>
+            </h3>
+            <div className="courses-grid">
+              {(traineeData.upskillCourses || []).map(course => (
+                <div key={course.id} className="course-card">
+                  <div className="course-icon">
+                    <BookOpen size={20} />
+                  </div>
+                  <div className="course-content">
+                    <div className="course-title">{course.courseName}</div>
+                    <div className="course-meta">
+                      <span>{course.platform}</span>
+                      <a href={course.url} target="_blank" rel="noopener noreferrer" className="course-link">
+                        View Course <ExternalLink size={12} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Certificates */}
+          <div className="certificates-section">
+            <h3 className="section-title">
+              <Award size={18} />
+              Certifications
+              <span style={{ marginLeft: '8px', fontSize: '14px', color: 'var(--text-light)' }}>
+                ({traineeData.certificates?.length || 0})
+              </span>
+            </h3>
+            <div className="certificates-grid">
+              {(traineeData.certificates || []).map(cert => (
+                <div key={cert.certificateId} className="certificate-card">
+                  <div className="certificate-icon">
+                    <Award size={24} />
+                  </div>
+                  <div className="certificate-content">
+                    <div className="certificate-name">{cert.certificateName}</div>
+                    <div className="certificate-details">
+                      <span>
+                        <Building size={12} />
+                        {cert.provider}
+                      </span>
+                      <span>
+                        <Calendar size={12} />
+                        {cert.acquiredDate}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Matching Projects */}
+          <div className="projects-section">
+            <div className="projects-header">
+              <h3 className="section-title">
+                <Briefcase size={18} />
+                Project Matching
+                <span style={{ marginLeft: '8px', fontSize: '14px', color: 'var(--text-light)' }}>
+                  ({matchingProjects.length} projects)
+                </span>
+              </h3>
+              <div className="projects-stats">
+                <span className="stat-item">
+                  <Target size={16} />
+                  {matchingProjects.filter(p => p.matchScore >= 80).length} High
+                </span>
+                <span className="stat-item">
+                  <TrendingUp size={16} />
+                  {matchingProjects.filter(p => p.matchScore >= 50 && p.matchScore < 80).length} Medium
+                </span>
+                <span className="stat-item">
+                  <TrendingDown size={16} />
+                  {matchingProjects.filter(p => p.matchScore < 50).length} Low
+                </span>
+              </div>
+            </div>
+
+            <div className="projects-grid">
+              {matchingProjects.map(project => {
+                const isMapped = project.status === 'mapped';
+                const isOpenPool = project.status === 'open-pool';
+                const isAvailable = project.openings > project.filled;
+
+                return (
+                  <div key={project.id} className={`project-card ${isMapped ? 'mapped' : isOpenPool ? 'open-pool' : ''}`}>
+                    <div className="project-header">
+                      <div className="project-title">
+                        <h4>{project.title}</h4>
+                        <div className="project-meta">
+                          <span>
+                            <Building size={14} />
+                            {project.department}
+                          </span>
+                          <span>
+                            <MapPin size={14} />
+                            {project.location}
+                          </span>
+                          <span>
+                            <DollarSign size={14} />
+                            {project.salary}
+                          </span>
+                        </div>
+                      </div>
+                      <div className={`match-badge ${project.matchScore >= 80 ? 'high' : project.matchScore >= 50 ? 'medium' : 'low'}`}>
+                        <Target size={14} />
+                        {project.matchScore}% Match
+                      </div>
+                    </div>
+
+                    <div className="skills-display">
+                      <div className="skill-group">
+                        <div className="skill-group-label">Matched Skills</div>
+                        <div className="skill-tags-container">
+                          {project.matchedSkills.map(skill => (
+                            <span key={skill} className="skill-tag success">
+                              <Check size={12} />
+                              {skill}
+                            </span>
+                          ))}
+                          {project.matchedSkills.length === 0 && (
+                            <span className="no-skills">No skills matched</span>
+                          )}
+                        </div>
+                      </div>
+                      <div className="skill-group">
+                        <div className="skill-group-label">Missing Skills</div>
+                        <div className="skill-tags-container">
+                          {project.missingSkills.map(skill => (
+                            <span key={skill} className="skill-tag danger">
+                              <AlertCircle size={12} />
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="project-details">
+                      <div className="reason">{project.reason}</div>
+                      <div className="openings-info">
+                        <span>
+                          <Users size={14} />
+                          Openings: {project.openings - project.filled} remaining
+                        </span>
+                        <span>
+                          <Calendar size={14} />
+                          Expires: {project.expiryDate}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="project-actions">
+                      {isMapped ? (
+                        <div className="status-indicator success">
+                          <CheckCircle size={16} />
+                          Mapped to Project
+                        </div>
+                      ) : isOpenPool ? (
+                        <div className="status-indicator info">
+                          <Users size={16} />
+                          In Open Pool
+                        </div>
+                      ) : (
+                        <>
+                          <button className="btn-secondary" onClick={() => handleOpenPool(project.id)}>
+                            <Users size={16} />
+                            Open Pool
+                          </button>
+                          <button 
+                            className="btn-primary" 
+                            onClick={() => handleMapToProject(project.id)}
+                            disabled={!isAvailable}
+                          >
+                            <CheckCircle size={16} />
+                            {isAvailable ? 'Map to Project' : 'No Openings'}
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {matchingProjects.length === 0 && (
+              <div className="no-matches">
+                <AlertCircle size={48} style={{ color: 'var(--text-light)', marginBottom: '16px' }} />
+                <p style={{ color: 'var(--text-light)', marginBottom: '16px' }}>No matching projects found. Consider training in required skills.</p>
+                <button className="btn-secondary">
+                  <Sparkles size={16} />
+                  Generate AI Recommendations
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Modal Footer */}
+        <div className="modal-footer">
+          <div>
+            <span style={{ fontSize: '14px', color: 'var(--text-light)' }}>
+              Last updated: {new Date().toLocaleDateString()}
+            </span>
+          </div>
+          <div className="footer-actions">
+            <button className="btn-outline" onClick={() => setSelectedTrainee(null)}>
+              <X size={16} />
+              Close
+            </button>
+            <button className="btn-outline" onClick={handleDownloadProfile}>
+              <Download size={16} />
+              Export Profile
+            </button>
+            <button className="btn-primary" onClick={() => {
+              alert('AI recommendations generated successfully!');
+            }}>
+              <Sparkles size={16} />
+              Generate AI Matches
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
   const [newJob, setNewJob] = useState({
     title: '',
@@ -1314,175 +2523,175 @@ function DashboardHR({ userData, onLogout }) {
     );
   };
 
-  const renderTraineeModal = () => {
-    if (!selectedTrainee) return null;
+  // const renderTraineeModal = () => {
+  //   if (!selectedTrainee) return null;
 
-    return (
-      <div className="modal-overlay" onClick={() => setSelectedTrainee(null)}>
-        <div className="modal-content" onClick={e => e.stopPropagation()}>
-          <div className="modal-header">
-            <div className="modal-title">
-              <User size={24} />
-              <h2>{selectedTrainee.name}'s Profile</h2>
-            </div>
-            <button className="modal-close" onClick={() => setSelectedTrainee(null)}>
-              <X size={24} />
-            </button>
-          </div>
+  //   return (
+  //     <div className="modal-overlay" onClick={() => setSelectedTrainee(null)}>
+  //       <div className="modal-content" onClick={e => e.stopPropagation()}>
+  //         <div className="modal-header">
+  //           <div className="modal-title">
+  //             <User size={24} />
+  //             <h2>{selectedTrainee.name}'s Profile</h2>
+  //           </div>
+  //           <button className="modal-close" onClick={() => setSelectedTrainee(null)}>
+  //             <X size={24} />
+  //           </button>
+  //         </div>
           
-          <div className="modal-body">
-            <div className="profile-header">
-              <div className="profile-avatar-large">
-                {selectedTrainee.name.charAt(0)}
-              </div>
-              <div className="profile-info">
-                <h3>{selectedTrainee.name}</h3>
-                <div className="profile-meta">
-                  <span className="profile-email">
-                    <Mail size={16} />
-                    {selectedTrainee.email}
-                  </span>
-                  <span className="profile-location">
-                    <MapPin size={16} />
-                    {selectedTrainee.location}
-                  </span>
-                </div>
-                <div className={`status-badge status-${selectedTrainee.status}`}>
-                  {selectedTrainee.status === 'ready' ? 'Job Ready' : 'In Training'}
-                </div>
-              </div>
-            </div>
+  //         <div className="modal-body">
+  //           <div className="profile-header">
+  //             <div className="profile-avatar-large">
+  //               {selectedTrainee.name.charAt(0)}
+  //             </div>
+  //             <div className="profile-info">
+  //               <h3>{selectedTrainee.name}</h3>
+  //               <div className="profile-meta">
+  //                 <span className="profile-email">
+  //                   <Mail size={16} />
+  //                   {selectedTrainee.email}
+  //                 </span>
+  //                 <span className="profile-location">
+  //                   <MapPin size={16} />
+  //                   {selectedTrainee.location}
+  //                 </span>
+  //               </div>
+  //               <div className={`status-badge status-${selectedTrainee.status}`}>
+  //                 {selectedTrainee.status === 'ready' ? 'Job Ready' : 'In Training'}
+  //               </div>
+  //             </div>
+  //           </div>
 
-            <div className="profile-details">
-              <div className="detail-row">
-                <div className="detail-item">
-                  <GraduationCap size={16} />
-                  <div>
-                    <span className="detail-label">Experience</span>
-                    <span className="detail-value">{selectedTrainee.experience}</span>
-                  </div>
-                </div>
-                <div className="detail-item">
-                  <BookOpen size={16} />
-                  <div>
-                    <span className="detail-label">Education</span>
-                    <span className="detail-value">{selectedTrainee.education}</span>
-                  </div>
-                </div>
-                <div className="detail-item">
-                  <Target size={16} />
-                  <div>
-                    <span className="detail-label">Preferred Location</span>
-                    <span className="detail-value">{selectedTrainee.preferredLocation}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+  //           <div className="profile-details">
+  //             <div className="detail-row">
+  //               <div className="detail-item">
+  //                 <GraduationCap size={16} />
+  //                 <div>
+  //                   <span className="detail-label">Experience</span>
+  //                   <span className="detail-value">{selectedTrainee.experience}</span>
+  //                 </div>
+  //               </div>
+  //               <div className="detail-item">
+  //                 <BookOpen size={16} />
+  //                 <div>
+  //                   <span className="detail-label">Education</span>
+  //                   <span className="detail-value">{selectedTrainee.education}</span>
+  //                 </div>
+  //               </div>
+  //               <div className="detail-item">
+  //                 <Target size={16} />
+  //                 <div>
+  //                   <span className="detail-label">Preferred Location</span>
+  //                   <span className="detail-value">{selectedTrainee.preferredLocation}</span>
+  //                 </div>
+  //               </div>
+  //             </div>
+  //           </div>
 
-            <div className="profile-section">
-              <h3>Skills & Proficiencies</h3>
-              <div className="skills-grid">
-                {selectedTrainee.skills.map(skill => (
-                  <div key={skill} className="skill-progress-item">
-                    <span className="skill-name">{skill}</span>
-                    <div className="skill-progress">
-                      <div className="progress-bar">
-                        <div className="progress-fill" style={{ width: `${selectedTrainee.score - 10 + Math.random() * 20}%` }}></div>
-                      </div>
-                      <span className="progress-value">
-                        {Math.round(selectedTrainee.score - 10 + Math.random() * 20)}%
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+  //           <div className="profile-section">
+  //             <h3>Skills & Proficiencies</h3>
+  //             <div className="skills-grid">
+  //               {selectedTrainee.skills.map(skill => (
+  //                 <div key={skill} className="skill-progress-item">
+  //                   <span className="skill-name">{skill}</span>
+  //                   <div className="skill-progress">
+  //                     <div className="progress-bar">
+  //                       <div className="progress-fill" style={{ width: `${selectedTrainee.score - 10 + Math.random() * 20}%` }}></div>
+  //                     </div>
+  //                     <span className="progress-value">
+  //                       {Math.round(selectedTrainee.score - 10 + Math.random() * 20)}%
+  //                     </span>
+  //                   </div>
+  //                 </div>
+  //               ))}
+  //             </div>
+  //           </div>
 
-            <div className="profile-section">
-              <h3>Certifications</h3>
-              <div className="certifications-list">
-                {selectedTrainee.certifications.map(cert => (
-                  <div key={cert} className="certification-item">
-                    <Award size={16} />
-                    {cert}
-                  </div>
-                ))}
-              </div>
-            </div>
+  //           <div className="profile-section">
+  //             <h3>Certifications</h3>
+  //             <div className="certifications-list">
+  //               {selectedTrainee.certifications.map(cert => (
+  //                 <div key={cert} className="certification-item">
+  //                   <Award size={16} />
+  //                   {cert}
+  //                 </div>
+  //               ))}
+  //             </div>
+  //           </div>
 
-            <div className="profile-section">
-              <h3>Evaluation Scores</h3>
-              <div className="evaluations-list">
-                {selectedTrainee.evaluations.map(evalItem => (
-                  <div key={`${evalItem.date}-${evalItem.type}`} className="evaluation-item">
-                    <div className="evaluation-header">
-                      <span className="evaluation-type">{evalItem.type}</span>
-                      <span className="evaluation-date">{evalItem.date}</span>
-                    </div>
-                    <div className="evaluation-score">
-                      <div className="score-bar">
-                        <div className="score-fill" style={{ width: `${evalItem.score}%` }}></div>
-                      </div>
-                      <span className="score-value">{evalItem.score}%</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+  //           <div className="profile-section">
+  //             <h3>Evaluation Scores</h3>
+  //             <div className="evaluations-list">
+  //               {selectedTrainee.evaluations.map(evalItem => (
+  //                 <div key={`${evalItem.date}-${evalItem.type}`} className="evaluation-item">
+  //                   <div className="evaluation-header">
+  //                     <span className="evaluation-type">{evalItem.type}</span>
+  //                     <span className="evaluation-date">{evalItem.date}</span>
+  //                   </div>
+  //                   <div className="evaluation-score">
+  //                     <div className="score-bar">
+  //                       <div className="score-fill" style={{ width: `${evalItem.score}%` }}></div>
+  //                     </div>
+  //                     <span className="score-value">{evalItem.score}%</span>
+  //                   </div>
+  //                 </div>
+  //               ))}
+  //             </div>
+  //           </div>
 
-            <div className="profile-section">
-              <h3>Matched Jobs ({selectedTrainee.matchedJobs.length})</h3>
-              {selectedTrainee.matchedJobs.length > 0 ? (
-                <div className="matched-jobs-list">
-                  {selectedTrainee.matchedJobs.map(match => {
-                    const job = jobs.find(j => j.id === match.id);
-                    return (
-                      <div key={match.id} className="matched-job-item">
-                        <div className="job-title">{job?.title || match.title}</div>
-                        <div className="job-match-details">
-                          <span className="match-score">
-                            <Star size={14} />
-                            {match.matchScore}% Match
-                          </span>
-                          <span className="job-department">
-                            <Building size={14} />
-                            {job?.department}
-                          </span>
-                          <span className="job-location">
-                            <MapPin size={14} />
-                            {job?.location}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="no-matches">
-                  <AlertCircle size={48} />
-                  <p>No job matches yet</p>
-                  <button className="btn-primary">
-                    <Sparkles size={18} />
-                    Generate AI Recommendations
-                  </button>
-                </div>
-              )}
-            </div>
+  //           <div className="profile-section">
+  //             <h3>Matched Jobs ({selectedTrainee.matchedJobs.length})</h3>
+  //             {selectedTrainee.matchedJobs.length > 0 ? (
+  //               <div className="matched-jobs-list">
+  //                 {selectedTrainee.matchedJobs.map(match => {
+  //                   const job = jobs.find(j => j.id === match.id);
+  //                   return (
+  //                     <div key={match.id} className="matched-job-item">
+  //                       <div className="job-title">{job?.title || match.title}</div>
+  //                       <div className="job-match-details">
+  //                         <span className="match-score">
+  //                           <Star size={14} />
+  //                           {match.matchScore}% Match
+  //                         </span>
+  //                         <span className="job-department">
+  //                           <Building size={14} />
+  //                           {job?.department}
+  //                         </span>
+  //                         <span className="job-location">
+  //                           <MapPin size={14} />
+  //                           {job?.location}
+  //                         </span>
+  //                       </div>
+  //                     </div>
+  //                   );
+  //                 })}
+  //               </div>
+  //             ) : (
+  //               <div className="no-matches">
+  //                 <AlertCircle size={48} />
+  //                 <p>No job matches yet</p>
+  //                 <button className="btn-primary">
+  //                   <Sparkles size={18} />
+  //                   Generate AI Recommendations
+  //                 </button>
+  //               </div>
+  //             )}
+  //           </div>
 
-            <div className="modal-actions">
-              <button className="btn-secondary" onClick={() => setSelectedTrainee(null)}>
-                Close
-              </button>
-              <button className="btn-primary">
-                <Sparkles size={18} />
-                Generate AI Recommendations
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  };
+  //           <div className="modal-actions">
+  //             <button className="btn-secondary" onClick={() => setSelectedTrainee(null)}>
+  //               Close
+  //             </button>
+  //             <button className="btn-primary">
+  //               <Sparkles size={18} />
+  //               Generate AI Recommendations
+  //             </button>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   );
+  // };
 
   const renderContent = () => {
     switch (activeTab) {
@@ -1536,6 +2745,744 @@ function DashboardHR({ userData, onLogout }) {
           color: var(--text);
           background: var(--background);
         }
+
+
+
+
+
+  /* Modal Overlay */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative;
+  }
+
+  /* Header */
+  .modal-header {
+    padding: 24px 32px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .modal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .modal-title h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0;
+  }
+
+  .modal-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover {
+    background: #e2e8f0;
+    color: #475569;
+  }
+
+  /* Body */
+  .modal-body {
+    padding: 32px;
+  }
+
+  /* Profile Header */
+  .profile-header {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+
+  .profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .profile-info {
+    flex: 1;
+  }
+
+  .profile-info h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+  }
+
+  .profile-role {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .profile-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .profile-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #64748b;
+  }
+
+  .profile-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  .btn-activate, .btn-deactivate {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-activate {
+    background: #10b981;
+    color: white;
+  }
+
+  .btn-activate:hover {
+    background: #059669;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+  }
+
+  .btn-deactivate {
+    background: #ef4444;
+    color: white;
+  }
+
+  .btn-deactivate:hover {
+    background: #dc2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+  }
+
+  /* Info Grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .info-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .info-card h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .info-label {
+    font-size: 14px;
+    color: #64748b;
+  }
+
+  .info-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+  }
+
+  /* Skills Section */
+  .skills-section {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .skills-column {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .skills-column h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag {
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .skill-tag.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .skill-tag.danger {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  /* Courses & Certificates */
+  .courses-section, .certificates-section {
+    margin-bottom: 32px;
+  }
+
+  .courses-grid, .certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  .course-card, .certificate-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .course-icon {
+    width: 36px;
+    height: 36px;
+    background: #dbeafe;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1d4ed8;
+    flex-shrink: 0;
+  }
+
+  .certificate-icon {
+    width: 36px;
+    height: 36px;
+    background: #fef3c7;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #92400e;
+    flex-shrink: 0;
+  }
+
+  .course-content, .certificate-content {
+    flex: 1;
+  }
+
+  .course-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+  }
+
+  .certificate-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+  }
+
+  .course-meta, .certificate-details {
+    font-size: 12px;
+    color: #64748b;
+    display: flex;
+    gap: 12px;
+  }
+
+  .course-meta span, .certificate-details span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .course-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Projects Section */
+  .projects-section {
+    margin-bottom: 32px;
+  }
+
+  .projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .projects-stats {
+    display: flex;
+    gap: 16px;
+  }
+
+  .stat-item {
+    font-size: 14px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .projects-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+  }
+
+  .project-card.mapped {
+    border-left: 4px solid #10b981;
+  }
+
+  .project-card.open-pool {
+    border-left: 4px solid #3b82f6;
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .project-title h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 8px 0;
+  }
+
+  .project-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .project-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .match-badge {
+    padding: 6px 12px;
+    background: #f1f5f9;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .match-badge.high {
+    background: #dcfce7;
+    color: #166534;
+  }
+
+  .match-badge.medium {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .match-badge.low {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .skills-display {
+    margin-bottom: 16px;
+  }
+
+  .skill-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+
+  .skill-group-label {
+    font-size: 13px;
+    color: #64748b;
+    min-width: 100px;
+    font-weight: 500;
+    padding-top: 2px;
+  }
+
+  .skill-tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-details {
+    background: #f1f5f9;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+
+  .reason {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .openings-info {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .openings-info span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .project-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    background: white;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: white;
+    color: #374151;
+    border-color: #d1d5db;
+  }
+
+  .btn-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+
+  .btn-primary {
+    background: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+  }
+
+  .btn-primary:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+  }
+
+  .status-indicator {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-indicator.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+
+  .status-indicator.info {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+  }
+
+  /* Modal Footer */
+  .modal-footer {
+    padding: 24px 32px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .footer-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-outline {
+    padding: 8px 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: white;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
+
+  /* Scrollbar */
+  .modal-content::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .modal-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+
+  .modal-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .modal-content {
+      max-height: 95vh;
+    }
+    
+    .modal-header {
+      padding: 20px;
+    }
+    
+    .modal-body {
+      padding: 20px;
+    }
+    
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .skills-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .courses-grid, .certificates-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .project-header {
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .project-meta {
+      flex-wrap: wrap;
+    }
+    
+    .skill-group {
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .skill-group-label {
+      min-width: auto;
+    }
+    
+    .project-actions {
+      flex-direction: column;
+    }
+    
+    .modal-footer {
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .footer-actions {
+      width: 100%;
+    }
+    
+    .footer-actions button {
+      flex: 1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .profile-header {
+      flex-direction: column;
+      text-align: center;
+      gap: 16px;
+    }
+    
+    .profile-meta {
+      justify-content: center;
+    }
+    
+    .profile-actions {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .projects-header {
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .projects-stats {
+      flex-wrap: wrap;
+    }
+  }
+
+
+
+
 
         .dashboard {
           display: flex;
@@ -2892,6 +4839,10 @@ function DashboardHR({ userData, onLogout }) {
           .modal-actions {
             flex-direction: column;
           }
+
+
+
+
         }
       `}</style>
 
